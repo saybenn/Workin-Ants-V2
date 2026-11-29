@@ -1,0 +1,26 @@
+{
+  "bindings": {
+    "all_sources_sha256": "34b8e134440815df7c1cec97b89cf795edc65e082b9219cdc5741ca38532eafa",
+    "assertion_id": "positive.wa_app_runtime.insert",
+    "case_id": "P0C-TABLE-PrivacyRequest-ALLOW",
+    "exact_submitted_draft_sha256": "145c956f00da90bda730cd0bbbfa84a9f2617f4c2fb68e6881ca74f54ccdb2cd",
+    "missing_proof_guard_sha256": "7fa57ed09c3d34adf1e69ae068c0ca2bcea5d1e4b6ccf94313545c6610380f5d",
+    "nested_plan_sha256": "51861cb6e5cd8d4f6484fae6fc2c90b3b4552b05fbb3d2eb90ff042e3eb9dcf9",
+    "operation_run_id": "dafba375-4c8c-4167-9a2d-1f31e59cd6d6",
+    "packet_sha256": "52269fa8b3ccaa5705d6c944124bbc5a9972ba48a40d1744aba0d30259a0fa8a",
+    "prior_app_closure_sha256": "39eb70917db0bffe61f2f6e0fb6f4f0741f7292d00ca4b73e31387ed7b71329a",
+    "source_archive_sha256": "b7092334099c03853b4c6836a7373b9d0fbc4687f948ecb9e25f9c47b1aef03b",
+    "source_commit": "1496f8d8f594d8e271aa5eff3a452b63bb31f6f5",
+    "source_tree": "c949e723a689e623c06bdd5ccb3d3f8a8922a08f",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/age_review",
+  "schema": "workinants.cloud-f0-privacy-submitted-source-review.v1",
+  "scopes": [
+    "exact_source8_and_registered_sh049_only",
+    "one_submitted_insert_and_missing_proof_rollback",
+    "restricted_app_issuer_and_native_full8_cleanup"
+  ],
+  "source_author": "/root/recovery_contract"
+}

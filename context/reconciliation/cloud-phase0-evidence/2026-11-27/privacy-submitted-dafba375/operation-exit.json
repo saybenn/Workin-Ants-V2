@@ -1,0 +1,14 @@
+{
+  "cleanup_verified": true,
+  "evidence_complete": true,
+  "exit_code": 0,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observer": "/root",
+  "outer_evidence_sha256": "8d427b15541e21c7e677af7f6f42d99fb3b6663968c8ad242d5b69091b4cb05d",
+  "packet_sha256": "52269fa8b3ccaa5705d6c944124bbc5a9972ba48a40d1744aba0d30259a0fa8a",
+  "privacy_status": "PASS_EXACT_SUBMITTED_PRIVACY_INSERT_AND_MISSING_PROOF_ROLLBACK_ONLY",
+  "run_id": "dafba375-4c8c-4167-9a2d-1f31e59cd6d6",
+  "source_commit": "1496f8d8f594d8e271aa5eff3a452b63bb31f6f5",
+  "source_tree": "c949e723a689e623c06bdd5ccb3d3f8a8922a08f",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

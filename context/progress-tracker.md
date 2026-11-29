@@ -42,6 +42,8 @@ The restricted App received four native permission denials on attempts to rewrit
 
 The compiled known local Identity binding read returned one Boolean marker under the exact SH-001 grant. A separate issuer revoked the second grant before the protected read. That read returned zero rows in the same bound App transaction. Independent review checked six database checkpoints, both migration records and cleanup. Verified provider credentials and a unique provider-to-local actor mapping are still needed for P0-E actor qualification. [Known Identity acceptance](reconciliation/cloud-phase0-evidence/2026-11-27/known-identity-1666ebe6/acceptance.json)
 
+The restricted App committed one submitted Privacy request with its command result digest and exact owner evidence in the same transaction. PostgreSQL's deferred guard rejected a separate request missing its proof. Its business rows rolled back and its separate issuer grant remained. Independent review verified four 42-table checkpoints, native and migration parity, and exact cleanup. The verified-generation transition and owner execution remain open. [Submitted request acceptance](reconciliation/cloud-phase0-evidence/2026-11-27/privacy-submitted-dafba375/acceptance.json) · [First-M1 Privacy entry](reconciliation/first-m1-privacy-entry.md)
+
 See the [execution checklist](reconciliation/cloud-phase0-execution.md), [starting Cloud results](reconciliation/cloud-phase0-evidence/2026-11-27/baseline.json), and [reviewed P0-B update](reconciliation/cloud-phase0-evidence/2026-11-27/p0b-requalification.json).
 
 ---
