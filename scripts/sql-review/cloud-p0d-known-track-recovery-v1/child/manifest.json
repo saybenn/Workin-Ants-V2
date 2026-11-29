@@ -149,8 +149,8 @@
       "sha256": "3eba3b6b3dce407f2a881dd2597adb582984cb2c78c1ec60e98a4cbc7600e136"
     },
     "prepare.py": {
-      "bytes": 9912,
-      "sha256": "cde57379ee17835f09add001cb3e8a78239d4a55a3c626c549bf908677ee2472"
+      "bytes": 9837,
+      "sha256": "17752ad809f2e2197779704ccea5310e14f1e21e4d86c90602c15ab73d4e16df"
     },
     "test-child.mjs": {
       "bytes": 15982,

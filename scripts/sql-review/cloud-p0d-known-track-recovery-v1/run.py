@@ -28,7 +28,7 @@ ORIGINAL_PINS = {
 }
 ACCEPTED = "context/reconciliation/cloud-phase0-evidence/2026-11-27/known-track-fcb1f25d"
 ACCEPTANCE_SHA = "bce502f66bb3be669af1de1d18ea8c2760cb2d1ec8af17876e71ac8b47f5c069"
-CHILD_SHA = "734cd4b5b636fc05f47c102666b7f23281a2afefad585f199c1dd024eb8eac04"
+CHILD_SHA = "5155be5cd72bfcddf0a8db99b252bded518fe5228d96596fe700b1b3751ca9a1"
 EXECUTE = "--execute-reviewed-cloud-p0d-known-track-recovery-v1"
 PACKET = "workinants.cloud-p0d-known-track-recovery-operation.v1"
 SOURCE_SCHEMA = "workinants.cloud-p0d-known-track-recovery-source-review.v1"

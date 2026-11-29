@@ -125,8 +125,8 @@ def main():
     support = {name: source_member(here, name, stored).read_bytes() for name, stored in SUPPORT.items()}
     assert support["emit.cjs"] == pinned[EMIT]
     raw_child = source_member(here, CHILD, CHILD + ".txt").read_bytes()
-    fixture = source_member(here, FIXTURE, FIXTURE).read_bytes()
-    assert sha(fixture) == FIXTURE_SHA and fixture == pinned[f"{TRACK}/track-fixture.json"]
+    fixture = pinned[f"{TRACK}/{FIXTURE}"]
+    assert sha(fixture) == FIXTURE_SHA
     track = json.loads(fixture)
     known_customers = json.loads(pinned[CUSTOMER])["cases"]
     assert all(case["customer"] == known_customers[name] for name, case in track["cases"].items())
