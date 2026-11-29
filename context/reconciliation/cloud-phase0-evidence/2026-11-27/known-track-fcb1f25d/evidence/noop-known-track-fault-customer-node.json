@@ -1,0 +1,21 @@
+{
+  "issuer": {
+    "grant_id": "baf4d891-fd5e-4ed9-97f1-cd1f1da25990",
+    "pid": 1891,
+    "terminal": "commit",
+    "xid": "797"
+  },
+  "lease": null,
+  "outcome": "created",
+  "phase": "FAULT_CUSTOMER",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1890,
+    "terminal": "commit",
+    "xid": "796"
+  },
+  "schema": "workinants.p0d-known-track-node.v1",
+  "sequence": 6,
+  "status": "PHASE_PASS",
+  "track": null
+}

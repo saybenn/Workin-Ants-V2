@@ -1,0 +1,21 @@
+{
+  "issuer": {
+    "grant_id": "565af12f-4f2a-457c-8ad1-36123ddb9574",
+    "pid": 1663,
+    "terminal": "commit",
+    "xid": "776"
+  },
+  "lease": null,
+  "outcome": "created",
+  "phase": "CUSTOMER",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1662,
+    "terminal": "commit",
+    "xid": "775"
+  },
+  "schema": "workinants.p0d-known-track-node.v1",
+  "sequence": 1,
+  "status": "PHASE_PASS",
+  "track": null
+}

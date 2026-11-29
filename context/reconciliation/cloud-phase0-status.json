@@ -46,7 +46,8 @@
     "restart_and_terminal_receipt_assessment": "context/reconciliation/cloud-phase0-evidence/2026-11-27/p0d-bounded-entry/restart-terminal-read-assessment.json",
     "first_free_track_application_source": "features/track_subscription_entitlement/application/assign-default-free-track.ts",
     "first_free_track_application_source_review": "context/reconciliation/cloud-phase0-evidence/2026-11-27/p0d-bounded-entry/first-free-track-application-review.json",
-    "first_free_track_application_runtime_qualification": "NOT_RUN",
+    "first_free_track_application_runtime_qualification": "PASS_FINITE_KNOWN_TRACK_ENROLLMENT_REPLAY_ROLLBACK_RETRY_STALE_ONLY",
+    "first_free_track_application_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/known-track-fcb1f25d/acceptance.json",
     "integrated_runtime_qualification": "NOT_RUN"
   },
   "P0_E": "NOT_QUALIFIED",

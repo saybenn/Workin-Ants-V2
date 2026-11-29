@@ -1,0 +1,21 @@
+{
+  "issuer": {
+    "grant_id": "11871ee8-def8-4052-938c-005975a0c520",
+    "pid": 1928,
+    "terminal": "commit",
+    "xid": "799"
+  },
+  "lease": null,
+  "outcome": "scheduled",
+  "phase": "FAULT_SCHEDULE",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1927,
+    "terminal": "commit",
+    "xid": "798"
+  },
+  "schema": "workinants.p0d-known-track-node.v1",
+  "sequence": 7,
+  "status": "PHASE_PASS",
+  "track": null
+}

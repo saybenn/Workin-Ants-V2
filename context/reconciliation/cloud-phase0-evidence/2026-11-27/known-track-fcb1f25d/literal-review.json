@@ -1,0 +1,126 @@
+{
+  "bindings": {
+    "all_sources_sha256": "5fe003546dacaa97a1d3eaae8dc23c0604444d7998f9bd3e74ddc7a713adc0e5",
+    "child_manifest_sha256": "899dd89081f7f9fa78d506bccb99a7345ae10bbb0d78e074faaca650b8495998",
+    "daemon": {
+      "architecture": "amd64",
+      "daemon_id": "e6fda295-df2c-493f-b082-a5f20dab7392",
+      "docker_binary_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+      "os": "linux",
+      "rootless": true,
+      "socket": {
+        "device": 32,
+        "gid": 1000,
+        "inode": 31,
+        "mode": 432,
+        "real_path": "/run/codex-docker/docker.sock",
+        "uid": 65534
+      },
+      "version": "29.9.2"
+    },
+    "driver_sha256": "dc0924068d659b4b1090eb57afbf22f573f8c320de228a6a8049542ee4708381",
+    "entry_sha256": "c0ea8a44c742015958acba3c95da16e984d946105b652624519b6c4a1262909d",
+    "image": {
+      "architecture": "amd64",
+      "config_digest": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+      "image_id": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+      "image_store_identity": "CONFIG",
+      "manifest_content_hash_verified": true,
+      "os": "linux",
+      "pg_version": "17.11-1.pgdg13+2",
+      "pinned_repo_digest_verified": true,
+      "pulled_this_run": false,
+      "reference": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+      "removed": false
+    },
+    "nested_plan_sha256": "ce3f56022f83f5d6db999cf018c2dc79181d61e40b6c0b3447ad53cd5f9d0e3c",
+    "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+    "operation_run_id": "fcb1f25d-c112-414f-b570-fd38a815dc86",
+    "packet_sha256": "081eeeeaa30f66573695421780307739eda073162fa8ca3f844aa4f00a973804",
+    "prior_customer_acceptance_sha256": "f5d1e9db08fb6d8651a9b064bed8aad958e5bad509cbc7900abadd1e950b9d59",
+    "prior_work_acceptance_sha256": "25b706e727eacf8304ce38dfafabd351875ae7a2ca8f4b2e2691d929d0ceabc8",
+    "runtime_files": {
+      "compiled/features/customer_buyer_profile/application/resolve-customer-actor.js": {
+        "bytes": 5301,
+        "sha256": "68d598781f3cd5c2aa5292568c3836b9e23b62faa3d02b7f0999465064d0ecd1"
+      },
+      "compiled/features/customer_buyer_profile/infrastructure/customer-repository.js": {
+        "bytes": 3473,
+        "sha256": "17d3bdd62ef3c5430df2ff9a01c2a34d722be3718b0bec4d96e0d833537e7dde"
+      },
+      "compiled/features/track_subscription_entitlement/application/assign-default-free-track.js": {
+        "bytes": 5455,
+        "sha256": "7c6b56012747a129f5c7a8d0062f9fed8b39b307ac3c82a9dc1bbb8f230ef658"
+      },
+      "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-repository.js": {
+        "bytes": 16662,
+        "sha256": "b85550b9e097667d8605003cda72df2c111b12945343197173641c387eef163e"
+      },
+      "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-scope.js": {
+        "bytes": 7277,
+        "sha256": "e20418e95961295204b97a095766a141eeb5034e1ded07316399722df79dfb4f"
+      },
+      "compiled/package.json": {
+        "bytes": 35,
+        "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+      },
+      "compiled/server/platform/persistence/owner-transaction.js": {
+        "bytes": 9946,
+        "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+      },
+      "compiled/server/platform/runtime/command-receipts.js": {
+        "bytes": 2748,
+        "sha256": "7a9163373638187746b8c08cdfe98923a2291f52c3ef2e53efdf943f97bb17a6"
+      },
+      "compiled/server/platform/runtime/outbox.js": {
+        "bytes": 1285,
+        "sha256": "568d7721f90e7a07979e12f556e21c381399817e2808ccd4ead125f9c16e8224"
+      },
+      "compiled/server/platform/runtime/work-leases.js": {
+        "bytes": 8671,
+        "sha256": "2b36dec832364d3818f74d6baab8024a11508e0bcd5b5d67ffa7884d32db17a9"
+      },
+      "known-track-child.mjs": {
+        "bytes": 29658,
+        "sha256": "07ca1f2eebbbf8694f403beaf09348548afb3bc60beb8fcec86241b2a5792521"
+      },
+      "track-fixture.json": {
+        "bytes": 37526,
+        "sha256": "317c7ad3bc5066fd90cf24c809453663dcc25ac3281411651380d286470bc1cb"
+      }
+    },
+    "source_archive_sha256": "fd33441d0a62331741257eedc4268c0ce20e887b496229db682e7d0b4a3f0c5d",
+    "source_commit": "48f533229f9c0747f97bf4944b4bfb272a7f4b85",
+    "source_review_sha256": "2551ea518248a7a2e6d05711c86e210b387553aaf164deb6a63b7ec0fa9004d1",
+    "source_tree": "ff45a00f7813b4d63495d47659f207ba3508f32b",
+    "target": {
+      "bootstrap": {
+        "container_path": "/run/wa-secrets/bootstrap-password",
+        "startup_gate_sha256": "2cbfda9bca8a7f2f4970eb49cbec3270dfc12310adfec5ef5dd6c4870a96793b",
+        "tmpfs_options": "rw,nosuid,nodev,noexec,mode=0700,size=8m",
+        "transport": "exact_container_stdin_to_private_tmpfs",
+        "write_gate_sha256": "7402460740b59686578fd8389a713fd5ce237c07452d64d8a2b017fbabcd37da"
+      },
+      "container_name": "wa-p0c-cloud-two-history-fcb1f25d-c112-414f-b570-fd38a815dc86",
+      "database": "wa_p0c_rehearsal",
+      "image": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+      "labels": {
+        "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+        "workinants.rehearsal.run": "fcb1f25d-c112-414f-b570-fd38a815dc86"
+      },
+      "network": "none",
+      "volume_name": "wa-p0c-cloud-two-history-fcb1f25d-c112-414f-b570-fd38a815dc86-data"
+    },
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/track_review",
+  "schema": "workinants.cloud-p0d-known-track-literal-review.v1",
+  "scopes": [
+    "fresh_managed_daemon_pinned_pg17_image_and_exact_owned_absence",
+    "exact_packet_reviewed_source8_tools_compiled_child_and_fixture_bindings",
+    "restricted_app_worker_separate_issuer_protected_stdin_bounded_phase_protocol",
+    "sticky_failure_no_followup_sql_and_exact_owned_cleanup"
+  ],
+  "source_author": "/root/track_owner"
+}

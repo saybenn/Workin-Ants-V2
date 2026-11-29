@@ -1,0 +1,33 @@
+{
+  "cleanup_stdout_status": "PASS",
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_status": "PASS_FINITE_KNOWN_TRACK_ENROLLMENT_REPLAY_ROLLBACK_RETRY_STALE_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "d6a271f7a5da6ed349c95ff7ea9e104b3bf46bb043d3082dd0424d35dbfa24e3",
+  "packet_sha256": "081eeeeaa30f66573695421780307739eda073162fa8ca3f844aa4f00a973804",
+  "persistence_failure": false,
+  "phase_sha256": {
+    "CLAIM": "56b1e1529c6847f61a392b0733b626de6ef766fc1c5b0285ad8fbe4776bc1aef",
+    "CUSTOMER": "df6dfc5ad471e181cbdd24e095f26089e1234ae680cfeaf0c2125e0056300cd8",
+    "ENROLL": "a46f70976dc377be078330975b673e1df9ef1f1a33a226866d6c1ed666af35fc",
+    "FAULT_CLAIM": "0f240b2e941af3e4eaf3a1c080aaaa7cacdc6fdacb1f2db371405db883cb7c48",
+    "FAULT_CUSTOMER": "71160b40bbcb38d45de17671409140b0bb6a3167551d7b5b8f16e948eda8957d",
+    "FAULT_SCHEDULE": "c3a2fce8a2f2ae805c09dfd180c067fdcee6c97816c78a842e8769157f5642e3",
+    "FINISH": "fc0be3f660cf7d736d6ad7e388ad0651292bded12a4f3c7f26ce77246c3faeb8",
+    "INIT": "348f7ced649af59c22d36062335282a3e867640cf84f4f98b16469c1c10dc332",
+    "LATE_FAILURE": "018960897828281903d1ac6229f3cc08ecbef817d4deadc0b55763b65a347be3",
+    "REPLAY": "9b9e39f4f5fce0e4fab7350b7ad533d94315708e1d3af18a94145d6d1687e069",
+    "RETRY": "e608b65d35bfd2898d08fb3c9f14f71700d7d77044f151932e5c8ebeac5c67ec",
+    "SCHEDULE": "7c32686037773663aad78f0793e515a2eea69ac115486a4e33a60e3165579a44",
+    "STALE": "6e23222266dba40a25a057e4b5475f294a4f9680143bf2ff3ff82baaa517b2d9"
+  },
+  "recorded_at_utc": "2026-11-29T02:00:08.398543+00:00",
+  "run_id": "fcb1f25d-c112-414f-b570-fd38a815dc86",
+  "schema": "workinants.cloud-p0d-known-track-exit-observation.v1",
+  "source_commit": "48f533229f9c0747f97bf4944b4bfb272a7f4b85",
+  "source_tree": "ff45a00f7813b4d63495d47659f207ba3508f32b",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}
