@@ -125,10 +125,12 @@ def compile_bundle(S, P, node, blobs, material):
     source = {path: path for path in SHARED}
     source.update({(HERE / 'adapter' / f'{name}.txt').relative_to(ROOT).as_posix(): f'{FEATURE}/{name}' for name in CANDIDATE})
     inputs = json.dumps({'source': source, 'compiler': {'sha256': COMPILER_SHA}})
+    compiler = S.pinned(ROOT, COMPILER, COMPILER_SHA)
     with tempfile.TemporaryDirectory(dir=P.SCRATCH, prefix='wa-retained-emit-') as folder:
         directory = Path(folder)
+        P.write_source(directory / 'input', {COMPILER: compiler, **{name: blobs[name] for name in source}})
         P.write_new(directory / 'emit.cjs', blobs[EMITTER])
-        command = [str(node), str(directory / 'emit.cjs'), str(ROOT), str(directory / 'compiled'), inputs]
+        command = [str(node), str(directory / 'emit.cjs'), str(directory / 'input'), str(directory / 'compiled'), inputs]
         result = subprocess.run(command, check=True, capture_output=True, timeout=30,
                                 env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'})
         metadata = proof.unique_json(result.stdout)
