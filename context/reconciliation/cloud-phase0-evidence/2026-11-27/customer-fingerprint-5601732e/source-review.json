@@ -1,0 +1,102 @@
+{
+  "bindings": {
+    "all_sources_sha256": "0bc47f0c7fd2ecd0a334ce8de2bc4c12e7797e9e952b3a65f9139f97aaa7c187",
+    "bounded_entry_sha256": "968f10aebc657eaf6653303d5ea6d56b9aaaf6a1746012a52768927e30d49987",
+    "compiled_manifest_sha256": "1c7cc96c7dc1255a1605f4859700517abac76faae5e1edf70fea42616f609bb6",
+    "driver_sha256": "dc0924068d659b4b1090eb57afbf22f573f8c320de228a6a8049542ee4708381",
+    "fixture": {
+      "application_fingerprint": "7299619aea58ddc7969b1e92da224f65597c5fe70455bfdf3c7dbfffb3dce099",
+      "customer_id": "cdfa190f-3235-5c98-b217-bf27a5d03d66",
+      "known_user": "8136b2ae-cea6-5c8d-a04e-9bd70784c943",
+      "node_allowed_fields_sha256": "684bc408a16638003b12e3a6b19e5dc17e0da1d7f728d12af237c0e396e6f3ec",
+      "node_policy": "wa-p0d-customer-proof.v1",
+      "observer_sha256": "1343bf8604157772b649f0100b4c947750f70509a3da902a89e9f4034aac4451",
+      "only_fixture_identity_trigger_toggles": true,
+      "r1_allowed_fields_sha256": "10901bb4fccfd450f2049df71a74f2d41d0d537f09e33fc5dd1a1f8ee9cb90ea",
+      "r1_fixture_sql_sha256": "f056d0efdf8fbe70302c291b7d1d644fa069fb99fd926b7ec06eb5f2bacd8273",
+      "r1_policy": "ctx01-source-fixture.v1",
+      "receipt_id": "ebc5b1de-0496-567d-820a-12499c92d32d",
+      "security_policy_changes": false,
+      "semantic_key": "customer-controls-app-write-two-genuine-sh004",
+      "stored_fingerprint": "c4fdd595f8bee058923d096f94b21b2a18f87bf64d2836fd162ba4be218fa446"
+    },
+    "nested_plan_sha256": "cf747fed6a2116f7e6803da0663b90274cba9615abb61ac910c60e576eeeeb54",
+    "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+    "operation_run_id": "5601732e-9dca-464b-ac4f-ca1a4f31e15b",
+    "packet_sha256": "08ceae6f1a4effe6d01dd065b944f81f316e822de748a6d14f6b158773f86a55",
+    "prior_independently_accepted_owner_sha256": "e913b361e228f277e3a2af392d894ddd03ebfcd66a2e6df76cd0b53dd2e085b3",
+    "prior_operations": {
+      "app": {
+        "acceptance_sha256": "af7258881decbf7d78f1c413a4283f64d7b0235d48c3c7f2200f8b683a69f7cc",
+        "artifact_map_sha256": "0dd9dd91bbc1877b2b7f4a707e69d4af434d73de3fc487fb8f3e4c37be9ed0b0",
+        "cleanup_sha256": "39eb70917db0bffe61f2f6e0fb6f4f0741f7292d00ca4b73e31387ed7b71329a",
+        "run_id": "2e59e073-ef6e-4895-bf05-f920767d8543",
+        "source": {
+          "commit": "9fd12ffb882fd7704ab7b428c2073a6fead03296",
+          "tree": "a1b2974622afa55cf41b5416ccf24195d6956f22"
+        },
+        "verified_artifacts": 41
+      },
+      "customer": {
+        "acceptance_sha256": "f5d1e9db08fb6d8651a9b064bed8aad958e5bad509cbc7900abadd1e950b9d59",
+        "artifact_map_sha256": "4b9d0d6da8a927536eb8508cd82cf9315d54647ebfa1e34fe72f650463548816",
+        "cleanup_sha256": "db4091fed596545aa3cef9310b630d81fa72ddc69d20da6194ec5cc0906babb7",
+        "run_id": "1ce88caf-d3e8-41e3-a9d2-7b82c5df21b2",
+        "source": {
+          "commit": "2625b2c2f77e2b484797149758aff782504edd79",
+          "tree": "0eab1c8b833d95e4a743bc4f94c7808b33cbebab"
+        },
+        "verified_artifacts": 56
+      }
+    },
+    "proof_sha256": "f6898e214209ccd0431bcf8ed9c2d45219a0bb5d9250b030907d28e64564f0b7",
+    "runtime_files": {
+      "compiled/features/customer_buyer_profile/application/resolve-customer-actor.js": {
+        "bytes": 5301,
+        "sha256": "68d598781f3cd5c2aa5292568c3836b9e23b62faa3d02b7f0999465064d0ecd1"
+      },
+      "compiled/features/customer_buyer_profile/infrastructure/customer-repository.js": {
+        "bytes": 3473,
+        "sha256": "17d3bdd62ef3c5430df2ff9a01c2a34d722be3718b0bec4d96e0d833537e7dde"
+      },
+      "compiled/package.json": {
+        "bytes": 35,
+        "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+      },
+      "compiled/server/platform/persistence/owner-transaction.js": {
+        "bytes": 9946,
+        "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+      },
+      "compiled/server/platform/runtime/command-receipts.js": {
+        "bytes": 2748,
+        "sha256": "7a9163373638187746b8c08cdfe98923a2291f52c3ef2e53efdf943f97bb17a6"
+      },
+      "compiled/server/platform/runtime/outbox.js": {
+        "bytes": 1285,
+        "sha256": "568d7721f90e7a07979e12f556e21c381399817e2808ccd4ead125f9c16e8224"
+      },
+      "customer-proof.cjs": {
+        "bytes": 20009,
+        "sha256": "b6f73323c65de04b255fb0e762915604b852f8b83e4cf179c6ddb85c5653de03"
+      },
+      "fixture.json": {
+        "bytes": 37339,
+        "sha256": "1b73d5682f7aec460911d2c12ef42f54d9c6642fcccc6afcee2aef7df26a5d14"
+      }
+    },
+    "source_archive_sha256": "d22c99b984b01be317a8161f540b61237aa19796439f8db960327a6a9f72dcab",
+    "source_commit": "b31ae2a946aed05993503cf450503c1c01601ec5",
+    "source_tree": "fca16721c997730374b29922bdd5a1525c659cf5",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/track_review",
+  "schema": "workinants.cloud-p0d-customer-fingerprint-source-review.v1",
+  "scopes": [
+    "exact_accepted_R1_sql_and_identity_source_effect_observers",
+    "committed_unchanged_compiled_known_customer_prior_fingerprint_mode",
+    "one_exact_restricted_read_conflict_and_separate_new_grant",
+    "same_source8_global_backend_native_full42_full8_parity"
+  ],
+  "source_author": "/root/track_owner"
+}

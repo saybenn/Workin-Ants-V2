@@ -1,0 +1,29 @@
+{
+  "issuer": {
+    "grant_id": "9fb896cd-3bc8-4115-add3-05f2037ab501",
+    "pid": 1942,
+    "terminal": "commit",
+    "xid": "797"
+  },
+  "lease": null,
+  "outcome": "unavailable",
+  "phase": "OLD_FENCE",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1941,
+    "terminal": "commit",
+    "xid": "796"
+  },
+  "schema": "workinants.p0d-known-track-recovery-node.v1",
+  "sequence": 6,
+  "status": "PHASE_PASS",
+  "track": {
+    "attachment_rows": 0,
+    "attempt_insert_count": 0,
+    "completion_rows": 0,
+    "injected_after_attachment": false,
+    "live_work_at_ms": null,
+    "live_work_rows": 0,
+    "result_sha256": null
+  }
+}

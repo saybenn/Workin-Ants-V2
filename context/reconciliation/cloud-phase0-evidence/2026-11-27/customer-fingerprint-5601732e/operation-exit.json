@@ -1,0 +1,18 @@
+{
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_receipt_sha256": "75ad92e87340a94e0e4892ed32d6edde63001b02a9734ab0a85ba3646e0fd6ee",
+  "node_status": "PASS_FINITE_KNOWN_CUSTOMER_PRIOR_FINGERPRINT_CONFLICT_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "c3d065477ad3415d8368edac0a5a3c6fcb909052a32e64a10b1fa4e872873c44",
+  "packet_sha256": "08ceae6f1a4effe6d01dd065b944f81f316e822de748a6d14f6b158773f86a55",
+  "persistence_failure": false,
+  "recorded_at_utc": "2026-11-29T02:59:42.603888+00:00",
+  "run_id": "5601732e-9dca-464b-ac4f-ca1a4f31e15b",
+  "schema": "workinants.cloud-p0d-customer-fingerprint-exit-observation.v1",
+  "source_commit": "b31ae2a946aed05993503cf450503c1c01601ec5",
+  "source_tree": "fca16721c997730374b29922bdd5a1525c659cf5",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

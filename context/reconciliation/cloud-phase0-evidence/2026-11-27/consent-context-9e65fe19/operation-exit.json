@@ -1,0 +1,17 @@
+{
+  "consent_status": "PASS_FOUR_EXACT_CONSENT_CONTEXT_ROLLBACK_DENIALS_ONLY",
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observer": "/root",
+  "outer_evidence_sha256": "f4585bf9edfd8f4ceddbe045e5829eac15e1f754ec991c54adc900bd7cf61c5d",
+  "packet_sha256": "2db1d87c975a8790a65b60faaa8f26070824ee9e0912c45ad24316cd2c4d16c1",
+  "persistence_failure": false,
+  "recorded_at_utc": "2026-11-29T02:57:12.061828+00:00",
+  "run_id": "9e65fe19-d9a3-401a-9fed-afb719a3a9bb",
+  "schema": "workinants.cloud-consent-context-adversarial-exit-observation.v1",
+  "source_commit": "b31ae2a946aed05993503cf450503c1c01601ec5",
+  "source_tree": "fca16721c997730374b29922bdd5a1525c659cf5",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

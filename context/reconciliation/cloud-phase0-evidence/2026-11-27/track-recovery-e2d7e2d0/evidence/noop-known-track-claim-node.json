@@ -1,0 +1,25 @@
+{
+  "issuer": {
+    "grant_id": "cfe64823-724e-44b4-8749-2bc102babf2f",
+    "pid": 1771,
+    "terminal": "commit",
+    "xid": "780"
+  },
+  "lease": {
+    "deadline_ms": 1795921507583,
+    "fence": 1,
+    "lease_digest_sha256": "ae58025f2d10a2b7cb8941d643313ea269c5ed918021b73ed508c5f3a6c3bad9"
+  },
+  "outcome": "claimed",
+  "phase": "CLAIM",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1770,
+    "terminal": "commit",
+    "xid": "779"
+  },
+  "schema": "workinants.p0d-known-track-recovery-node.v1",
+  "sequence": 3,
+  "status": "PHASE_PASS",
+  "track": null
+}

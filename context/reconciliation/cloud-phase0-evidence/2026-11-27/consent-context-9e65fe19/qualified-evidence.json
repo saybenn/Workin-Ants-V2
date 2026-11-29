@@ -1,0 +1,172 @@
+{
+  "actual_result": "DERIVED_REVIEWED_CLOUD_CONSENT_CONTEXT_ADVERSARIAL_ASSERTION_ONLY",
+  "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+  "claims": [
+    {
+      "assertion_id": "vector.CONSENT-EMPTY.adversarial",
+      "case_id": "P0C-IMMUTABLE-01",
+      "expected_assertion_sha256": "9986d460a1bc26c77838b77e39df1f78a614386369c64ea7bc30caa9b1dec8e0",
+      "matched_rollback_controls": [
+        {
+          "app_and_issuer_closed": true,
+          "case": "null-context",
+          "diagnostic": {
+            "before_marker_only": true,
+            "exact_source_diagnostic": true,
+            "no_success_acknowledgment": true,
+            "source_body_line": 17,
+            "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+            "sqlstate": "P0001",
+            "terminal_client_exit_3": true
+          },
+          "exact_consent_residue_zero": true,
+          "issued_grants_exact": 3,
+          "native_catalog_unchanged": true,
+          "original_triggers_verified": 100,
+          "single_guard_factor": "empty_unregistered_context",
+          "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+          "tables_unchanged": 42
+        },
+        {
+          "app_and_issuer_closed": true,
+          "case": "empty-context",
+          "diagnostic": {
+            "before_marker_only": true,
+            "exact_source_diagnostic": true,
+            "no_success_acknowledgment": true,
+            "source_body_line": 17,
+            "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+            "sqlstate": "P0001",
+            "terminal_client_exit_3": true
+          },
+          "exact_consent_residue_zero": true,
+          "issued_grants_exact": 6,
+          "native_catalog_unchanged": true,
+          "original_triggers_verified": 100,
+          "single_guard_factor": "empty_unregistered_context",
+          "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+          "tables_unchanged": 42
+        },
+        {
+          "app_and_issuer_closed": true,
+          "case": "wrong-action",
+          "diagnostic": {
+            "before_marker_only": true,
+            "exact_source_diagnostic": true,
+            "no_success_acknowledgment": true,
+            "source_body_line": 17,
+            "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+            "sqlstate": "P0001",
+            "terminal_client_exit_3": true
+          },
+          "exact_consent_residue_zero": true,
+          "issued_grants_exact": 9,
+          "native_catalog_unchanged": true,
+          "original_triggers_verified": 100,
+          "single_guard_factor": "action_mismatch",
+          "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+          "tables_unchanged": 42
+        },
+        {
+          "app_and_issuer_closed": true,
+          "case": "wrong-context-kind",
+          "diagnostic": {
+            "before_marker_only": true,
+            "exact_source_diagnostic": true,
+            "no_success_acknowledgment": true,
+            "source_body_line": 17,
+            "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+            "sqlstate": "P0001",
+            "terminal_client_exit_3": true
+          },
+          "exact_consent_residue_zero": true,
+          "issued_grants_exact": 12,
+          "native_catalog_unchanged": true,
+          "original_triggers_verified": 100,
+          "single_guard_factor": "context_kind_mismatch",
+          "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+          "tables_unchanged": 42
+        }
+      ],
+      "qualification_limit": "Only the four synthetic guard rollback controls qualify. The 42-table fingerprints exclude the 12 separately committed issuer grants, verified independently of the rolled-back App transactions.",
+      "qualification_scope": "Four restricted Consent proof denials on Cloud PostgreSQL source8 for NULL context, empty context, wrong action, and wrong context kind.",
+      "status": "PASS"
+    }
+  ],
+  "database_posture": "D",
+  "evidence_limit": "Only the four synthetic guard rollback controls qualify. The 42-table fingerprints exclude the 12 separately committed issuer grants, verified independently of the rolled-back App transactions.",
+  "input_files_sha256": {
+    "acceptance.json": "7ca748f16b8292bc8a32d138b76bc17afdfb7a8840389648feb4404d41fb718f",
+    "attempt.json": "e28e481bda06ae51e9a7ee2bd57929c8a4aae29043fbd1f46af387a0c8de9f2c",
+    "created-container.json": "8c18d3c3791dbe1617ee4a6511cdeb5f1c52ea6912dcd9ed33fd7b1c0839ab8b",
+    "created-volume.json": "35861a1495d253067c05bf9056f58a0d75041727f00a66b5bfa05ffc8afa4341",
+    "evidence/initial-acl-preflight.json": "9c4512f14956c11adbc1f7182bcba9f43baac2025a3f4d5e874e06b02815ba66",
+    "evidence/initial-after-noop-fingerprints.json": "9bbe6aeb53b7916589d8899d37d2438e3407cea5c9b8c121c248aef0e823f8a3",
+    "evidence/initial-before-noop-fingerprints.json": "9bbe6aeb53b7916589d8899d37d2438e3407cea5c9b8c121c248aef0e823f8a3",
+    "evidence/initial-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/initial-ledger-comparison.json": "348ff985f3ce9d04fdfc120faca3fe3b05f07827124a5462b8e49e661142f197",
+    "evidence/initial-ledger-evidence.json": "a99e67422c0585548942fb744fe1b8309797b99add264cd24ee34bb786a0abeb",
+    "evidence/initial-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/initial-ledger-registration.json": "aa27f7a9121ab1ddfc8dd861bfe07a189c80f95ca44da4a45db8060e655b3c13",
+    "evidence/initial-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-after-oracle.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-oracle-closure.json": "37600f840b4c617ff853558baa8902773e645ce937e2f19318513649c29ab112",
+    "evidence/initial-oracle-evidence.json": "f85292f21cf47955189f692bc867b1701f8fcfb904a6ce8973e50bd242c4cef5",
+    "evidence/initial-oracle-preflight.json": "cef8ce63dddadfc4dda47ffa928cd942e97a0639a213d5383e0dcb032c64bfc5",
+    "evidence/initial-oracle-results.json": "c0997279c5d95544aeb998da487ea4771bab08238a36e8d63ff2a62378c2c14a",
+    "evidence/initial-text-preflight.json": "6a211a9dc2c830d3e8efaa0f2b385082444a537ad0b7c0a0d9ea72b2c773465a",
+    "evidence/noop-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/noop-consent-after-fingerprints.json": "9bbe6aeb53b7916589d8899d37d2438e3407cea5c9b8c121c248aef0e823f8a3",
+    "evidence/noop-consent-after-ledger-evidence.json": "a99e67422c0585548942fb744fe1b8309797b99add264cd24ee34bb786a0abeb",
+    "evidence/noop-consent-context-adversarial-results.json": "f86330500901f9826405dc53e45dfed2834075612895fca5cf664a8981c9cd55",
+    "evidence/noop-consent-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-consent-native-after.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-ledger-comparison.json": "348ff985f3ce9d04fdfc120faca3fe3b05f07827124a5462b8e49e661142f197",
+    "evidence/noop-ledger-evidence.json": "a99e67422c0585548942fb744fe1b8309797b99add264cd24ee34bb786a0abeb",
+    "evidence/noop-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/noop-ledger-registration.json": "aa27f7a9121ab1ddfc8dd861bfe07a189c80f95ca44da4a45db8060e655b3c13",
+    "evidence/noop-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-ledger-evidence.json": "a99e67422c0585548942fb744fe1b8309797b99add264cd24ee34bb786a0abeb",
+    "evidence/pre-activation-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/run-evidence.json": "f4585bf9edfd8f4ceddbe045e5829eac15e1f754ec991c54adc900bd7cf61c5d",
+    "evidence/two-history-results.json": "ebc9c8fe549d34746bccd9effbb1980363cab581f2b012d83a8d9645f4e3606d",
+    "independent-closed-metadata.json": "f86e3d90e5a1060781763dd5e08e879b974c2d84eb7174423918c467691b164c",
+    "independent-closure.json": "f4128bea58784c8fb678849cf719bdf00245f3d85e44ce686cb08a37a40e2193",
+    "independent-fresh-metadata.json": "ac7afd227ab10611f07ba356f6abf35004dba8236d8205429d31b695d64bcf5e",
+    "independent-live-metadata.json": "1f993ffd76ee3b032e7ff83377662f2421302d9ec28f9367e319e9da07a89504",
+    "literal-review.json": "552672687fb6b42e53a3858685201af2a068573602ea91c6b5d45ca403af740b",
+    "operation-exit.json": "1388aa0c938624915d403e44b76e0d2cf876ecb4d03ad879e5c8a4b05ed71033",
+    "operation.json": "2db1d87c975a8790a65b60faaa8f26070824ee9e0912c45ad24316cd2c4d16c1",
+    "run-manifest.json": "8d17efa993a8b6ddc953e19546f59e0e759562add88ab427d7fe1cc2f7e368c8",
+    "source-review.json": "815f1c27b2c07d997edcad3cb15569981cdaf21193acb59fdd7db6336aa98a49"
+  },
+  "migration_history": [
+    "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+    "49c3345c281d8ef62355d5392d02085d5fdfa71f7193e7e0bd4264562c33cfb7"
+  ],
+  "native_and_ledger": {
+    "complete_native_snapshots_identical": true,
+    "expected_catalog_sha256": "cfb1c1cc9855e72978eadcd9e4902174e2e97a39383d480a71133c1fb07360c4",
+    "expression_observations_revalidated": 416,
+    "full8_fingerprint_file_sha256": "9bbe6aeb53b7916589d8899d37d2438e3407cea5c9b8c121c248aef0e823f8a3",
+    "full8_ledger_fingerprints_unchanged_through_consent": true,
+    "initial_and_append_checksums": [
+      "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+      "49c3345c281d8ef62355d5392d02085d5fdfa71f7193e7e0bd4264562c33cfb7"
+    ],
+    "ledger_checks_replayed": 22,
+    "native_catalog_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+    "native_checks_replayed": 29089,
+    "native_snapshot_count": 9,
+    "real_migration_history_rows": 2
+  },
+  "packet_sha256": "2db1d87c975a8790a65b60faaa8f26070824ee9e0912c45ad24316cd2c4d16c1",
+  "raw_runtime_result": "PASS_FOUR_EXACT_CONSENT_CONTEXT_ROLLBACK_DENIALS_ONLY",
+  "run_id": "9e65fe19-d9a3-401a-9fed-afb719a3a9bb",
+  "schema": "workinants.cloud-consent-context-adversarial-qualified-evidence.v1",
+  "source_commit": "b31ae2a946aed05993503cf450503c1c01601ec5",
+  "source_tree": "fca16721c997730374b29922bdd5a1525c659cf5"
+}

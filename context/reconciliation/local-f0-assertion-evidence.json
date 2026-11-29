@@ -12056,6 +12056,22 @@
       "json_pointer": "/claims/0",
       "qualification_scope": "Two restricted Consent proof denials with matching null or empty contexts on the reviewed Cloud source8 history.",
       "qualification_limit": "The pinned child issued exact 42-table application data parity checks and retained typed results and zero-residue outcomes. Per-table application fingerprints were unretained. The 42 native catalog relation rows and complete retained ledger/catalog artifacts were independently replayed."
+    },
+    {
+      "run_id": "9e65fe19-d9a3-401a-9fed-afb719a3a9bb",
+      "source_commit": "b31ae2a946aed05993503cf450503c1c01601ec5",
+      "source_tree": "fca16721c997730374b29922bdd5a1525c659cf5",
+      "packet_sha256": "2db1d87c975a8790a65b60faaa8f26070824ee9e0912c45ad24316cd2c4d16c1",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-context-9e65fe19/qualified-evidence.json",
+      "evidence_sha256": "f7b217bbe1529946b3ce279c139658861b0afeed0d219ed512961ff615f7886c",
+      "qualification_scope": "Four restricted Consent proof denials on Cloud PostgreSQL source8 for NULL context, empty context, wrong action, and wrong context kind.",
+      "case_id": "P0C-IMMUTABLE-01",
+      "assertion_id": "vector.CONSENT-EMPTY.adversarial",
+      "status": "PASS",
+      "expected_assertion_sha256": "9986d460a1bc26c77838b77e39df1f78a614386369c64ea7bc30caa9b1dec8e0",
+      "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+      "json_pointer": "/claims/0",
+      "qualification_limit": "Only the four synthetic guard rollback controls qualify. The 42-table fingerprints exclude the 12 separately committed issuer grants, verified independently of the rolled-back App transactions."
     }
   ],
   "executions": [
@@ -12276,6 +12292,16 @@
       "evidence_sha256": "362b3fefa50a74ed07755660e3030f028a65cf8ea258f45b287ce9e126366933",
       "actual_result": "DERIVED_REVIEWED_CLOUD_CONSENT_EMPTY_CONTEXT_ASSERTION_ONLY",
       "qualification_scope": "Two restricted Consent proof denials with matching null or empty contexts on the reviewed Cloud source8 history."
+    },
+    {
+      "run_id": "9e65fe19-d9a3-401a-9fed-afb719a3a9bb",
+      "source_commit": "b31ae2a946aed05993503cf450503c1c01601ec5",
+      "source_tree": "fca16721c997730374b29922bdd5a1525c659cf5",
+      "packet_sha256": "2db1d87c975a8790a65b60faaa8f26070824ee9e0912c45ad24316cd2c4d16c1",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-context-9e65fe19/qualified-evidence.json",
+      "evidence_sha256": "f7b217bbe1529946b3ce279c139658861b0afeed0d219ed512961ff615f7886c",
+      "qualification_scope": "Four restricted Consent proof denials on Cloud PostgreSQL source8 for NULL context, empty context, wrong action, and wrong context kind.",
+      "actual_result": "DERIVED_REVIEWED_CLOUD_CONSENT_CONTEXT_ADVERSARIAL_ASSERTION_ONLY"
     }
   ],
   "scope": "EXACT_ASSERTION_LINKS_NOT_WHOLE_CASE_PROMOTION"

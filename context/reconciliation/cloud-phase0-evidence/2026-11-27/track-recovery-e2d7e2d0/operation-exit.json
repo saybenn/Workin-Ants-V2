@@ -1,0 +1,29 @@
+{
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_status": "PASS_FINITE_KNOWN_TRACK_HIGHER_FENCE_COMPLETION_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "e07982dbf47fc0a9efe61f773876d97f6d3724d2f921a4572c2b112b9e284d58",
+  "packet_sha256": "846aaebddb3dd5237027f72a537faa72edeea30a5c390b76be6db2d5be58d36c",
+  "persistence_failure": false,
+  "phase_sha256": {
+    "CLAIM": "e71a8e71a40420082a85cb791ddf4706ae5b22df4bcb46d395253fc344b56136",
+    "COMPLETE": "4f098a34b214d582d520f44bc615ab966fe45119ed4243daeeb24d7ffab0edaf",
+    "COMPLETE_AGAIN": "d9eb0a9df16daea4934f6eed4add04a649663cda38245fee84ca2381ea8a1d3c",
+    "CUSTOMER": "8fddaad9581b690afb073c506e83ea9f30ffdcd4297609cecf9891b6428e063b",
+    "ENROLL": "7fdd93376a9cb5cdae6cc476f69df1b234fe7142e741923331997e77cc668f24",
+    "FINISH": "2d92a0ee40655513d531e33a9a59534ecbb1f23329bf5c5ba0918654341575e0",
+    "INIT": "5b2164ded73758254e39261e016a86e251c8d1c177c258259037bef27021c7de",
+    "OLD_FENCE": "e0e30fd87602afb6dc006f734e7b7ca99f281f96860d2df8af71a94746efaadc",
+    "RECLAIM": "441984d48b4e57305a876f8765b5e97e5a6a31909bee102fff6cff0b2cb89ff8",
+    "SCHEDULE": "bad9f185edf021d5dc0df03c0089b80d226c45718404126cc3745eef7b758baf"
+  },
+  "recorded_at_utc": "2026-11-29T03:06:07.339201+00:00",
+  "run_id": "e2d7e2d0-bb60-46f9-88ab-cc5a8847cc00",
+  "schema": "workinants.cloud-p0d-known-track-recovery-exit-observation.v1",
+  "source_commit": "28d57ae66bc5d343fc4af5cadbd82f035af9ba0c",
+  "source_tree": "bb195da11f2273fe5b60a661c0df537a62cb2e9e",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}
