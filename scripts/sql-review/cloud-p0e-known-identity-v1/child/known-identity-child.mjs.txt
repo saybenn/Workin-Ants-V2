@@ -1,0 +1,436 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { stdin, stdout } from "node:process";
+import { pathToFileURL } from "node:url";
+import owner from "./compiled/server/platform/persistence/owner-transaction.js";
+import identity from "./compiled/proof/confirm-known-provider-account.js";
+
+const schema = "workinants.p0e-known-identity-node.v1";
+const database = "wa_p0c_rehearsal";
+const driverPath = "/run/wa-f0-tools/node_modules/postgres/src/index.js";
+const account = Object.freeze({
+  accountId: "e8181c41-caad-5c3d-bacc-4b07ec218909",
+  userId: "8a9a4b27-ce71-52f9-aa47-c45f09f71952",
+  securityProfileId: "24bb1d93-a33d-5de1-aee2-0a6844186ce0",
+  sourceGeneration: 0n, securityGeneration: 0n,
+});
+const route = Object.freeze({
+  owner: "identity_access", action: "SH-001.v1", purpose: "owner:resolveAuthenticatedActor",
+  targetKind: "AuthProviderAccount", targetId: account.accountId, policyVersion: "scoped-read-companion.v1",
+});
+const fieldsSha = "5a777a31ee4f8a6f7ed35b53b1a23dd5dd0c647e169cefaf4f7e479e790cd8e1";
+const phases = ["ACTIVE", "BOUND_GRANT_REVOKED"];
+const roleName = { runtime: "wa_app_runtime", issuer: "wa_context_issuer", revocation: "wa_context_issuer" };
+const trace = {
+  runtime: ["RUNTIME_BACKEND", "RUNTIME_BACKEND", "REQUEST_BIND", "KNOWN_ACCOUNT_READ", "RUNTIME_BACKEND"],
+  issuer: ["ISSUER_BACKEND", "ISSUER_GRANT", "ISSUER_BACKEND"],
+  revocation: ["REVOCATION_BACKEND", "REVOCATION_READ", "REVOCATION_UPDATE", "REVOCATION_BACKEND"],
+};
+const backendStep = { runtime: "RUNTIME_BACKEND", issuer: "ISSUER_BACKEND", revocation: "REVOCATION_BACKEND" };
+const ownerCodes = {
+  target_mismatch: "OWNER_TARGET_MISMATCH", context_denied: "OWNER_CONTEXT_DENIED",
+  transaction_closed: "OWNER_TRANSACTION_CLOSED", rolled_back: "OWNER_ROLLED_BACK",
+  database_unavailable: "OWNER_DATABASE_UNAVAILABLE", commit_unconfirmed: "OWNER_COMMIT_UNCONFIRMED",
+};
+const uncertain = new Set(["TRANSACTION_UNCONFIRMED", "OBSERVATION_UNCONFIRMED", "OUTCOME_UNCONFIRMED",
+  "UNEXPECTED_FAILURE", "OWNER_DATABASE_UNAVAILABLE", "OWNER_COMMIT_UNCONFIRMED"]);
+const hash = (value) => createHash("sha256").update(value).digest("hex");
+const hex = /^[0-9a-f]{64}$/;
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const xid = /^[1-9][0-9]{0,19}$/;
+const epoch = /^[1-9][0-9]{0,11}\.[0-9]{6}$/;
+const timestamp = /^[1-9][0-9]{12}$/;
+const sqlstate = /^[0-9A-Z]{5}$/;
+const backendQuery = "885677c1cd8a53b6e9ce8a4bac09d0837d1841b64766d48996ef8af4cb9898bf";
+// Detect only exact normalized templates, independently of their sensitive bind values.
+const statements = new Map([
+  ["d0bb5d285ae001034e278cbbe9cd378b0ab12d12cdfa326ba64e42e89614cd1a", "ISSUER_GRANT"],
+  ["f683d67a3dbb2adeedb5dd5046ef74223b37f7b1939ab47a036e28f7ede0dbf7", "REQUEST_BIND"],
+  ["633864048eb8134c554f1a5eed3b3dcd7dc8bc04a6e179b6cc0c2ac6d33a9b36", "KNOWN_ACCOUNT_READ"],
+  ["7a104462d354c46d847378c7cb31e16f3f116f0bcf066171a2a37ad23640670b", "REVOCATION_READ"],
+  ["1a4f7d4869908304b7534609b3c74b8e4c4c3bfa65093a2b306c321c7c88bcb7", "REVOCATION_UPDATE"],
+]);
+
+class ProofFailure extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+}
+function need(condition, code = "OBSERVATION_UNCONFIRMED") {
+  if (!condition) throw new ProofFailure(code);
+}
+
+function failureCode(error) {
+  if (error instanceof ProofFailure) return error.code;
+  if (error instanceof owner.OwnerTransactionFailure && Object.hasOwn(ownerCodes, error.code)) return ownerCodes[error.code];
+  return "UNEXPECTED_FAILURE";
+}
+
+async function* readLines(stream) {
+  const buffer = Buffer.alloc(1024);
+  let length = 0;
+  try {
+    for await (const chunk of stream) {
+      need(Buffer.isBuffer(chunk), "INPUT_FORMAT");
+      for (const byte of chunk) {
+        if (byte === 10) {
+          need(length > 0, "INPUT_FORMAT");
+          const line = buffer.toString("ascii", 0, length);
+          buffer.fill(0, 0, length);
+          length = 0;
+          yield line;
+        } else {
+          need(byte >= 32 && byte <= 126 && length < buffer.length, "INPUT_FORMAT");
+          buffer[length++] = byte;
+        }
+      }
+    }
+    need(length === 0, "INPUT_FORMAT");
+  } finally {
+    buffer.fill(0);
+  }
+}
+
+function credentials(line) {
+  const match = /^\{"phase":"INIT","app":"([0-9a-f]{64})","issuer":"([0-9a-f]{64})"\}$/.exec(line ?? "");
+  need(match && match[1] !== match[2], "CREDENTIAL_FORMAT");
+  return { runtime: match[1], issuer: match[2], revocation: match[2] };
+}
+
+function actionContext(now) {
+  const allowedFields = identity.knownProviderAccountFields(account);
+  need(allowedFields.length === 17 && hash(allowedFields.join("\n")) === fieldsSha, "FIXTURE_UNCONFIRMED");
+  return { ...route, principal: { userId: account.userId }, allowedFields,
+    sourceGeneration: account.sourceGeneration, securityGeneration: account.securityGeneration,
+    expiresAt: new Date(now() + 120000) };
+}
+
+function txAudit() {
+  return { backend: null, checked: 0, terminals: [], settled: null };
+}
+
+function mark(audit, step, rows) {
+  audit.diagnostic = { step, rows, sqlstate: audit.diagnostic?.sqlstate ?? null };
+}
+
+function driverFailure(audit, side, error) {
+  if (error?.name !== "PostgresError" || typeof error.code !== "string" || !sqlstate.test(error.code)) return;
+  if (!audit.diagnostic) mark(audit, backendStep[side], null);
+  if (audit.diagnostic.sqlstate === null) audit.diagnostic.sqlstate = error.code;
+}
+
+function commandRows(rows, verb, count) {
+  need(rows.command === verb && rows.count === count && rows.length === count);
+}
+
+function acknowledgeBackend(audit, side, rows) {
+  commandRows(rows, "SELECT", 1);
+  const row = rows[0];
+  const current = audit[side];
+  const login = roleName[side];
+  need(row.login === login && row.role === login && row.database === database && row.isolation === "read committed"
+    && row.serverAddress === "127.0.0.1/32" && row.serverPort === 5432
+    && Number.isSafeInteger(row.pid) && row.pid > 0 && row.pid < 2 ** 31
+    && typeof row.xid === "string" && xid.test(row.xid)
+    && typeof row.backendStart === "string" && epoch.test(row.backendStart)
+    && typeof row.serverStart === "string" && epoch.test(row.serverStart));
+  const prior = current.backend;
+  need(!prior || ["pid", "xid", "backendStart", "serverStart"].every((field) => prior[field] === row[field]));
+  current.backend = row;
+}
+
+function sameBindings(actual, expected) {
+  return actual.length === expected.length && expected.every((value, index) => actual[index] === value);
+}
+
+function observeIssuedGrant(audit, rows, values) {
+  commandRows(rows, "INSERT", 1);
+  const id = rows[0]?.id;
+  const { context, issuer, runtime } = audit;
+  const allowed = values[10]?.value;
+  need(runtime.backend && issuer.backend && audit.grantId === null && typeof id === "string" && uuid.test(id)
+    && values.length === 17 && values[0] === id && typeof values[1] === "string" && hex.test(values[1])
+    && sameBindings(values.slice(2, 10), [account.userId, null, roleName.runtime, context.owner, context.action,
+      context.purpose, context.targetKind, context.targetId])
+    && Array.isArray(allowed) && sameBindings(allowed, context.allowedFields)
+    && sameBindings(values.slice(11), [context.policyVersion, "0", "0", runtime.backend.pid, runtime.backend.xid,
+      context.expiresAt.toISOString()]));
+  audit.grantId = id;
+}
+
+function observeRevocationRead(audit, rows, values) {
+  commandRows(rows, "SELECT", 1);
+  const row = rows[0];
+  const { runtime, issuer, revocation, context } = audit;
+  need(runtime.backend && issuer.backend && revocation.backend && audit.bound && audit.grantId
+    && sameBindings(values, [audit.grantId, runtime.backend.pid, runtime.backend.xid, issuer.backend.xid,
+      account.userId, context.owner, context.action, context.purpose, context.targetKind, context.targetId,
+      context.policyVersion, fieldsSha])
+    && row.id === audit.grantId && row.mutation_xid === issuer.backend.xid
+    && typeof row.immutable_sha256 === "string" && hex.test(row.immutable_sha256));
+  audit.originalGrantDigest = row.immutable_sha256;
+}
+
+function observeRevocationUpdate(audit, rows, values) {
+  commandRows(rows, "UPDATE", 1);
+  const row = rows[0];
+  const { runtime, issuer, revocation } = audit;
+  need(audit.originalGrantDigest && sameBindings(values, [audit.grantId, runtime.backend.pid, runtime.backend.xid,
+    issuer.backend.xid, audit.originalGrantDigest])
+    && row.id === audit.grantId && row.mutation_xid === revocation.backend.xid
+    && row.immutable_sha256 === audit.originalGrantDigest
+    && typeof row.revoked_at_ms === "string" && timestamp.test(row.revoked_at_ms));
+  audit.revokedAtMs = Number(row.revoked_at_ms);
+}
+
+function committed(audit, side) {
+  const tx = audit[side];
+  need(tx.backend && tx.checked === trace[side].length && tx.terminals.length === 1 && tx.terminals[0] === "commit"
+    && tx.settled === "fulfilled", "TRANSACTION_UNCONFIRMED");
+  return { pid: tx.backend.pid, xid: tx.backend.xid, terminal: "commit" };
+}
+
+function observeAccount(audit, rows, values) {
+  const revoked = audit.phase === "BOUND_GRANT_REVOKED";
+  need(audit.bound && (!revoked || audit.revocationClosed)
+    && sameBindings(values, [account.accountId, account.userId, account.securityProfileId, "0"]));
+  commandRows(rows, "SELECT", revoked ? 0 : 1);
+  if (!revoked) need(rows[0]?.exact_active_binding === true);
+  audit.readRows = rows.length;
+}
+
+async function observeQuery(audit, side, tx, parts, values) {
+  const digest = hash(parts.join("?").trim().replace(/\s+/g, " "));
+  const step = digest === backendQuery ? backendStep[side] : statements.get(digest);
+  const current = audit[side];
+  need(step && trace[side][current.checked] === step);
+  mark(audit, step, null);
+  let rows;
+  try {
+    rows = await tx(parts, ...values);
+  } catch (error) {
+    driverFailure(audit, side, error);
+    throw error;
+  }
+  mark(audit, step, Number.isInteger(rows.length) && rows.length >= 0 && rows.length <= 32 ? rows.length : null);
+  current.checked += 1;
+  if (step === backendStep[side]) {
+    acknowledgeBackend(audit, side, rows);
+  } else if (step === "ISSUER_GRANT") {
+    observeIssuedGrant(audit, rows, values);
+  } else if (step === "REQUEST_BIND") {
+    commandRows(rows, "SELECT", 1);
+    committed(audit, "issuer");
+    need(typeof values[0] === "string" && values.length === 1 && hex.test(values[0]) && audit.grantId);
+    audit.bound = true;
+    if (audit.phase === "BOUND_GRANT_REVOKED") await audit.revokeAfterBind();
+  } else if (step === "REVOCATION_READ") {
+    observeRevocationRead(audit, rows, values);
+  } else if (step === "REVOCATION_UPDATE") {
+    observeRevocationUpdate(audit, rows, values);
+  } else {
+    observeAccount(audit, rows, values);
+  }
+  return rows;
+}
+
+function openPool(audit, side, secret, createPool) {
+  const tx = audit[side];
+  const raw = createPool({
+    host: "127.0.0.1", port: 5432, database, username: roleName[side], password: secret, ssl: false,
+    max: 1, idle_timeout: 0, max_lifetime: 0, connect_timeout: 5, fetch_types: true, prepare: false,
+    onnotice: () => {},
+    debug(_connection, sql) {
+      const verb = sql.trim().toLowerCase();
+      if (verb === "commit" || verb === "rollback") tx.terminals.push(verb);
+    },
+    connection: { application_name: "wa_p0e_known_identity_" + side, TimeZone: "UTC",
+      statement_timeout: 5000, lock_timeout: 1000, idle_in_transaction_session_timeout: 15000 },
+  });
+  let ended = false;
+  return {
+    async begin(level, callback) {
+      need(level === "isolation level read committed" && tx.settled === null && !ended);
+      try {
+        const result = await raw.begin(level, (actual) => {
+          const checked = (parts, ...values) => observeQuery(audit, side, actual, parts, values);
+          if (side === "issuer") checked.array = (...args) => actual.array(...args);
+          return callback(checked);
+        });
+        tx.settled = "fulfilled";
+        return result;
+      } catch (error) {
+        tx.settled = "rejected";
+        driverFailure(audit, side, error);
+        throw error;
+      }
+    },
+    async end(options) {
+      if (!ended) {
+        await raw.end(options);
+        ended = true;
+      }
+    },
+  };
+}
+
+async function revocationBackend(query) {
+  await query`
+    SELECT session_user::text AS login, current_user::text AS role,
+           pg_catalog.current_database()::text AS database,
+           pg_catalog.current_setting('transaction_isolation') AS isolation,
+           pg_catalog.pg_backend_pid() AS pid, pg_catalog.pg_current_xact_id()::text AS xid,
+           extract(epoch FROM activity.backend_start)::text AS "backendStart",
+           extract(epoch FROM pg_catalog.pg_postmaster_start_time())::text AS "serverStart",
+           pg_catalog.inet_server_addr()::text AS "serverAddress",
+           pg_catalog.inet_server_port() AS "serverPort"
+    FROM pg_catalog.pg_stat_activity AS activity
+    WHERE activity.pid = pg_catalog.pg_backend_pid()
+  `;
+}
+
+function distinctBackends(audit, sides) {
+  const backends = sides.map((side) => audit[side].backend);
+  need(backends.every((row) => row && row.serverStart === backends[0].serverStart)
+    && ["pid", "xid"].every((field) => new Set(backends.map((row) => row[field])).size === sides.length),
+    "TRANSACTION_UNCONFIRMED");
+}
+
+async function revokeBoundGrant(audit, revocation) {
+  const { runtime, issuer, grantId } = audit;
+  await revocation.begin("isolation level read committed", async (query) => {
+    await revocationBackend(query);
+    distinctBackends(audit, ["runtime", "issuer", "revocation"]);
+    await query`
+      SELECT g.id::text, g.mutation_transaction_id::text AS mutation_xid,
+        encode(sha256(convert_to((to_jsonb(g)-ARRAY['revoked_at','mutation_transaction_id'])::text,'UTF8')),'hex') AS immutable_sha256
+      FROM platform.database_action_grant g
+      WHERE g.id = ${grantId}::uuid AND g.backend_pid = ${runtime.backend.pid}::integer
+        AND g.transaction_id = ${runtime.backend.xid}::text AND g.mutation_transaction_id = ${issuer.backend.xid}::text
+        AND g.principal_user_id = ${account.userId}::uuid AND g.service_principal IS NULL
+        AND g.issuer_service = session_user::text AND g.database_login_role = 'wa_app_runtime'
+        AND g.owner_module_id = ${route.owner} AND g.action = ${route.action} AND g.purpose = ${route.purpose}
+        AND g.target_kind = ${route.targetKind} AND g.target_id = ${route.targetId}
+        AND g.policy_version = ${route.policyVersion} AND g.security_generation = 0 AND g.source_generation = 0
+        AND cardinality(g.allowed_fields) = 17
+        AND encode(sha256(convert_to(array_to_string(g.allowed_fields,chr(10)),'UTF8')),'hex') = ${fieldsSha}
+        AND g.revoked_at IS NULL AND g.expires_at > pg_catalog.clock_timestamp()
+    `;
+    await query`
+      UPDATE platform.database_action_grant AS g SET revoked_at = pg_catalog.clock_timestamp()
+      WHERE g.id = ${grantId}::uuid AND g.backend_pid = ${runtime.backend.pid}::integer
+        AND g.transaction_id = ${runtime.backend.xid}::text AND g.mutation_transaction_id = ${issuer.backend.xid}::text
+        AND g.issuer_service = session_user::text AND g.revoked_at IS NULL AND g.expires_at > pg_catalog.clock_timestamp()
+        AND encode(sha256(convert_to((to_jsonb(g)-ARRAY['revoked_at','mutation_transaction_id'])::text,'UTF8')),'hex') = ${audit.originalGrantDigest}
+      RETURNING g.id::text, g.mutation_transaction_id::text AS mutation_xid,
+        encode(sha256(convert_to((to_jsonb(g)-ARRAY['revoked_at','mutation_transaction_id'])::text,'UTF8')),'hex') AS immutable_sha256,
+        floor(extract(epoch FROM g.revoked_at)*1000)::bigint::text AS revoked_at_ms
+    `;
+    await revocationBackend(query);
+  });
+  committed(audit, "revocation");
+  await revocation.end({ timeout: 3 });
+  audit.revocationClosed = true;
+}
+
+function phaseReceipt(audit, status) {
+  const revoked = audit.phase === "BOUND_GRANT_REVOKED";
+  const expected = revoked ? "unavailable" : "confirmed";
+  need(status === expected, "OUTCOME_UNCONFIRMED");
+  need(audit.grantId && audit.bound && audit.readRows === (revoked ? 0 : 1) && audit.diagnostic?.sqlstate === null
+    && (revoked ? audit.revocationClosed && audit.originalGrantDigest && Number.isSafeInteger(audit.revokedAtMs)
+      : audit.revocation.checked === 0 && !audit.revocationClosed), "OBSERVATION_UNCONFIRMED");
+  distinctBackends(audit, revoked ? ["runtime", "issuer", "revocation"] : ["runtime", "issuer"]);
+  const runtime = committed(audit, "runtime");
+  const issuer = { ...committed(audit, "issuer"), grant_id: audit.grantId };
+  const revocation = revoked ? { ...committed(audit, "revocation"), grant_id: audit.grantId,
+    immutable_sha256: audit.originalGrantDigest, revoked_at_ms: audit.revokedAtMs } : null;
+  return { outcome: status, runtime, issuer, revocation, read_rows: audit.readRows, bound: true };
+}
+
+export async function runKnownIdentityProof(stream, send, createPool, now = Date.now) {
+  const lines = readLines(stream);
+  let phase = "INIT";
+  let sequence = 0;
+  let closed = true;
+  let secret;
+  let audit;
+  const report = (status, detail) => send({ schema, phase, sequence, status, pools_closed: closed, ...detail });
+  try {
+    secret = credentials((await lines.next()).value);
+    actionContext(now);
+    report("READY", {});
+    for (const next of phases) {
+      phase = next;
+      sequence += 1;
+      audit = undefined;
+      need((await lines.next()).value === JSON.stringify({ phase }), "PHASE_ORDER");
+      const context = actionContext(now);
+      const pools = [];
+      audit = { phase, context, runtime: txAudit(), issuer: txAudit(), revocation: txAudit(),
+        bound: false, revocationClosed: false, grantId: null, readRows: null, originalGrantDigest: null,
+        revokedAtMs: null, diagnostic: null };
+      function open(side) {
+        const pool = openPool(audit, side, secret[side], createPool);
+        closed = false;
+        pools.push(pool);
+        return pool;
+      }
+      audit.revokeAfterBind = () => revokeBoundGrant(audit, open("revocation"));
+      let result;
+      try {
+        const target = { runtime: open("runtime"), issuer: open("issuer"),
+          runtimeLogin: roleName.runtime, expectedDatabase: database };
+        result = await identity.confirmKnownProviderAccount(target, context, account);
+      } finally {
+        const ended = await Promise.allSettled(pools.map(async (pool) => pool.end({ timeout: 3 })));
+        closed = ended.every((item) => item.status === "fulfilled");
+      }
+      need(closed, "POOL_CLOSE_UNCONFIRMED");
+      report("PHASE_PASS", phaseReceipt(audit, result?.status));
+    }
+    phase = "FINISH";
+    sequence += 1;
+    audit = undefined;
+    need((await lines.next()).value === JSON.stringify({ phase }), "PHASE_ORDER");
+    need((await lines.next()).done, "PHASE_ORDER");
+    report("PASS", { assertion_promotions: 0 });
+    return 0;
+  } catch (error) {
+    const code = failureCode(error);
+    report("STOPPED", { code, outcome_unconfirmed: !closed || uncertain.has(code), diagnostic: audit?.diagnostic ?? null });
+    return 1;
+  } finally {
+    secret = undefined;
+    audit = undefined;
+    await lines.return();
+  }
+}
+
+async function main() {
+  const send = (value) => {
+    const ack = ["READY", "PHASE_PASS"].includes(value.status) ? "WA_P0E_IDENTITY_ACK|" + value.phase + "\n" : "";
+    stdout.write(JSON.stringify(value) + "\n" + ack);
+  };
+  const timer = setTimeout(() => stdin.destroy(new ProofFailure("SESSION_DEADLINE")), 90000);
+  try {
+    need(process.argv.length === 3 && process.argv[2] === driverPath && process.version === "v24.22.1", "DRIVER_IDENTITY");
+    const driver = pathToFileURL(driverPath);
+    const manifest = JSON.parse(await readFile(new URL("../package.json", driver), "utf8"));
+    need(manifest.name === "postgres" && manifest.version === "3.4.7", "DRIVER_IDENTITY");
+    const { default: createPool } = await import(driver.href);
+    need(typeof createPool === "function", "DRIVER_IDENTITY");
+    actionContext(Date.now);
+    return await runKnownIdentityProof(stdin, send, createPool);
+  } catch (error) {
+    send({ schema, phase: "ENTRY", sequence: 0, status: "STOPPED", pools_closed: true, code: failureCode(error),
+      outcome_unconfirmed: false, diagnostic: null });
+    return 1;
+  } finally {
+    clearTimeout(timer);
+    stdin.destroy();
+  }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) process.exitCode = await main();

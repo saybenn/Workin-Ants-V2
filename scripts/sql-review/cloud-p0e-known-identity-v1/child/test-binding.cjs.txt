@@ -1,0 +1,106 @@
+const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
+const { confirmKnownProviderAccount, knownProviderAccountFields } = require("./compiled/proof/confirm-known-provider-account.js");
+
+const account = {
+  accountId: "e8181c41-caad-5c3d-bacc-4b07ec218909",
+  userId: "8a9a4b27-ce71-52f9-aa47-c45f09f71952",
+  securityProfileId: "24bb1d93-a33d-5de1-aee2-0a6844186ce0",
+  sourceGeneration: 0n, securityGeneration: 0n,
+};
+const context = {
+  owner: "identity_access", action: "SH-001.v1", purpose: "owner:resolveAuthenticatedActor",
+  targetKind: "AuthProviderAccount", targetId: account.accountId, principal: { userId: account.userId },
+  sourceGeneration: 0n, securityGeneration: 0n, policyVersion: "scoped-read-companion.v1",
+  expiresAt: new Date(Date.now() + 120000), allowedFields: knownProviderAccountFields(account),
+};
+
+function scenario(mode) {
+  const events = [];
+  const expectedDatabase = "wa_p0c_rehearsal";
+  const runtimeLogin = "wa_app_runtime";
+  let revoked = false;
+  function pool(login, pid, xid) {
+    return {
+      async begin(isolation, execute) {
+        assert.equal(isolation, "isolation level read committed");
+        async function tx(parts, ...bindings) {
+          const sql = parts.join("?").trim().replace(/\s+/g, " ");
+          if (sql.includes("pg_catalog.pg_stat_activity")) {
+            return [{ login, role: login, database: expectedDatabase, isolation: "read committed", pid, xid,
+              backendStart: "1795900100.000000", serverStart: "1795900000.000000",
+              serverAddress: "127.0.0.1/32", serverPort: 5432 }];
+          }
+          if (sql.startsWith("INSERT INTO platform.database_action_grant")) {
+            assert.equal(login, "wa_context_issuer");
+            assert.equal(bindings[2], account.userId);
+            assert.deepEqual(bindings.slice(5, 10), ["identity_access", "SH-001.v1", "owner:resolveAuthenticatedActor",
+              "AuthProviderAccount", account.accountId]);
+            assert.deepEqual(bindings[10].value, context.allowedFields);
+            events.push("grant");
+            return [{ id: bindings[0] }];
+          }
+          if (sql.startsWith("SELECT platform_private.bind_request_context(")) {
+            assert.equal(login, runtimeLogin);
+            if (mode === "invalid-bind") throw Object.assign(new Error("private details"), { code: "42501" });
+            events.push("bound");
+            if (mode === "revoked") {
+              events.push("revoked");
+              revoked = true;
+            }
+            return [];
+          }
+          assert.equal(login, runtimeLogin);
+          assert(sql.startsWith("SELECT true AS exact_active_binding FROM app.auth_provider_accounts "));
+          assert(sql.endsWith("AND status = 'active' AND revoked_at IS NULL"));
+          assert.deepEqual(bindings, [account.accountId, account.userId, account.securityProfileId, "0"]);
+          events.push("query");
+          if (mode === "query-failed") throw new Error("private query detail");
+          if (revoked) return [];
+          return [{ exact_active_binding: mode !== "unexpected-value" }];
+        }
+        tx.array = (value, type) => ({ value, type });
+        const result = await execute(tx);
+        events.push(login === runtimeLogin ? "app-commit" : "issuer-commit");
+        return result;
+      },
+      async end() {},
+    };
+  }
+  return {
+    events,
+    database: { runtime: pool(runtimeLogin, 101, "802"), issuer: pool("wa_context_issuer", 102, "803"),
+      expectedDatabase, runtimeLogin },
+  };
+}
+
+(async () => {
+  assert.equal(context.allowedFields.length, 17);
+  assert.equal(createHash("sha256").update(context.allowedFields.join("\n")).digest("hex"),
+    "5a777a31ee4f8a6f7ed35b53b1a23dd5dd0c647e169cefaf4f7e479e790cd8e1");
+  const active = scenario("active");
+  assert.deepEqual(await confirmKnownProviderAccount(active.database, context, account), { status: "confirmed" });
+  assert.deepEqual(active.events, ["grant", "issuer-commit", "bound", "query", "app-commit"]);
+  const revoked = scenario("revoked");
+  assert.deepEqual(await confirmKnownProviderAccount(revoked.database, context, account), { status: "unavailable" });
+  assert.deepEqual(revoked.events, ["grant", "issuer-commit", "bound", "revoked", "query", "app-commit"]);
+  for (const wrong of [{ principal: { userId: "3950fc46-5cfd-5911-a245-ff5e90e915d3" } },
+    { allowedFields: context.allowedFields.slice(1) }, { action: "SH-003.v1" }, { securityGeneration: 1n }]) {
+    const blocked = scenario("active");
+    assert.deepEqual(await confirmKnownProviderAccount(blocked.database, { ...context, ...wrong }, account),
+      { status: "unavailable" });
+    assert.deepEqual(blocked.events, []);
+  }
+  const invalid = scenario("invalid-bind");
+  assert.deepEqual(await confirmKnownProviderAccount(invalid.database, context, account), { status: "unavailable" });
+  assert.deepEqual(invalid.events, ["grant", "issuer-commit"]);
+  for (const mode of ["query-failed", "unexpected-value"]) {
+    const unexpected = scenario(mode);
+    assert.deepEqual(await confirmKnownProviderAccount(unexpected.database, context, account), { status: "unconfirmed" });
+    assert.deepEqual(unexpected.events, ["grant", "issuer-commit", "bound", "query"]);
+  }
+  console.log("known local account binding adapter checks passed with a test-double driver");
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

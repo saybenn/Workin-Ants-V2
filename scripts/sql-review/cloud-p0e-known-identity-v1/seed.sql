@@ -1,0 +1,12 @@
+BEGIN;
+ALTER TABLE app.users DISABLE TRIGGER owner_commit;
+ALTER TABLE app.user_security_profiles DISABLE TRIGGER owner_commit;
+ALTER TABLE app.auth_provider_accounts DISABLE TRIGGER owner_commit;
+INSERT INTO app.users (id,updated_at,revision,privacy_generation) VALUES ('8a9a4b27-ce71-52f9-aa47-c45f09f71952',clock_timestamp(),0,0);
+INSERT INTO app.user_security_profiles (id,user_id,updated_at,revision,security_generation) VALUES ('24bb1d93-a33d-5de1-aee2-0a6844186ce0','8a9a4b27-ce71-52f9-aa47-c45f09f71952',clock_timestamp(),0,0);
+INSERT INTO app.auth_provider_accounts (id,user_id,security_profile_id,provider_type,status,updated_at,revision) VALUES ('e8181c41-caad-5c3d-bacc-4b07ec218909','8a9a4b27-ce71-52f9-aa47-c45f09f71952','24bb1d93-a33d-5de1-aee2-0a6844186ce0','other','active',clock_timestamp(),0);
+SET CONSTRAINTS ALL IMMEDIATE;
+ALTER TABLE app.auth_provider_accounts ENABLE TRIGGER owner_commit;
+ALTER TABLE app.user_security_profiles ENABLE TRIGGER owner_commit;
+ALTER TABLE app.users ENABLE TRIGGER owner_commit;
+COMMIT;

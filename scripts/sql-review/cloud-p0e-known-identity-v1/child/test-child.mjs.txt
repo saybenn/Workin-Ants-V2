@@ -1,0 +1,204 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { runKnownIdentityProof } from "./known-identity-child.mjs";
+
+const account = ["e8181c41-caad-5c3d-bacc-4b07ec218909", "8a9a4b27-ce71-52f9-aa47-c45f09f71952",
+  "24bb1d93-a33d-5de1-aee2-0a6844186ce0", "0"];
+const credentials = { app: "1".repeat(64), issuer: "2".repeat(64) };
+const phases = ["INIT", "ACTIVE", "BOUND_GRANT_REVOKED", "FINISH"];
+const immutableDigest = "3".repeat(64);
+const epochMs = "1795900023456";
+const fieldsSha = "5a777a31ee4f8a6f7ed35b53b1a23dd5dd0c647e169cefaf4f7e479e790cd8e1";
+
+function result(command, rows) {
+  return Object.assign(rows, { command, count: rows.length });
+}
+
+async function run(control) {
+  let active;
+  let next = 101;
+  let grant = null;
+  let bound = false;
+  let revoked = false;
+  const outputs = [];
+  const events = [];
+  const secrets = Object.values(credentials);
+  const pools = [];
+  const commands = async function* () {
+    for (const phase of phases) {
+      active = phase;
+      const payload = phase !== "INIT" ? { phase } : { phase, ...credentials };
+      if (phase === "INIT" && control === "credential-reuse") payload.issuer = payload.app;
+      if (phase === "BOUND_GRANT_REVOKED" && control === "wrong-order") payload.phase = "FINISH";
+      yield Buffer.from(JSON.stringify(payload) + "\n");
+    }
+  };
+
+  function createPool(options) {
+    const side = options.connection.application_name.split("_").at(-1);
+    const login = side === "runtime" ? "wa_app_runtime" : "wa_context_issuer";
+    const pid = control === "same-backend" && side === "revocation" ? grant.runtimePid : next++;
+    const txid = String(next + 901);
+    let ended = false;
+    pools.push({ side, get ended() { return ended; } });
+    assert.equal(options.username, login);
+    assert.equal(options.password, side === "runtime" ? credentials.app : credentials.issuer);
+    assert.equal(options.database, "wa_p0c_rehearsal");
+    assert.equal(options.host, "127.0.0.1");
+    assert.equal(options.port, 5432);
+    assert.equal(options.max, 1);
+    assert.equal(options.prepare, false);
+    assert.equal(options.connection.TimeZone, "UTC");
+    if (side === "runtime") {
+      grant = null;
+      bound = revoked = false;
+    }
+    return {
+      async begin(level, callback) {
+        assert.equal(level, "isolation level read committed");
+        assert(!ended);
+        let pendingRevocation = false;
+        let pendingIssuance = false;
+        async function tx(parts, ...b) {
+          const sql = parts.join("?").trim().replace(/\s+/g, " ");
+          if (sql.includes("FROM pg_catalog.pg_stat_activity AS activity")) {
+            return result("SELECT", [{ login, role: login, database: options.database, isolation: "read committed",
+              pid, xid: txid, backendStart: "1795900000.000000", serverStart: "1795899990.000000",
+              serverAddress: "127.0.0.1/32", serverPort: 5432 }]);
+          }
+          if (sql.startsWith("INSERT INTO platform.database_action_grant")) {
+            assert.equal(side, "issuer");
+            assert(!grant);
+            assert.equal(b[2], account[1]);
+            assert.deepEqual(b.slice(4, 10), ["wa_app_runtime", "identity_access", "SH-001.v1",
+              "owner:resolveAuthenticatedActor", "AuthProviderAccount", account[0]]);
+            const actualFields = createHash("sha256").update(b[10].value.join("\n")).digest("hex");
+            assert.equal(actualFields, fieldsSha);
+            grant = { id: b[0], runtimePid: b[14], runtimeXid: b[15], issuanceXid: txid, committed: false };
+            pendingIssuance = true;
+            secrets.push(b[1]);
+            events.push("grant-insert");
+            return result("INSERT", [{ id: grant.id }]);
+          }
+          if (sql.startsWith("SELECT platform_private.bind_request_context(")) {
+            assert.equal(side, "runtime");
+            assert.equal(grant.runtimePid, pid);
+            assert.equal(grant.runtimeXid, txid);
+            assert(grant.committed);
+            secrets.push(b[0]);
+            bound = true;
+            events.push("bind");
+            return result("SELECT", [{}]);
+          }
+          if (sql.startsWith("SELECT g.id::text, g.mutation_transaction_id::text AS mutation_xid,")) {
+            assert.equal(side, "revocation");
+            assert(bound && grant.committed && !revoked);
+            assert.deepEqual(b, [grant.id, grant.runtimePid, grant.runtimeXid, grant.issuanceXid,
+              account[1], "identity_access", "SH-001.v1", "owner:resolveAuthenticatedActor", "AuthProviderAccount",
+              account[0], "scoped-read-companion.v1", fieldsSha]);
+            events.push("revoke-pre-read");
+            if (control === "pre-read-empty") return result("SELECT", []);
+            return result("SELECT", [{ id: grant.id, mutation_xid: grant.issuanceXid, immutable_sha256: immutableDigest }]);
+          }
+          if (sql.startsWith("UPDATE platform.database_action_grant AS g SET revoked_at")) {
+            assert.equal(side, "revocation");
+            assert(bound && !revoked);
+            assert.deepEqual(b, [grant.id, grant.runtimePid, grant.runtimeXid, grant.issuanceXid, immutableDigest]);
+            events.push("revoke-update");
+            if (control === "revoke-sqlstate") {
+              throw Object.assign(new Error("unretained private driver values"), { name: "PostgresError", code: "42501" });
+            }
+            const digest = control === "digest-changed" ? "4".repeat(64) : immutableDigest;
+            pendingRevocation = true;
+            return result("UPDATE", [{ id: grant.id, mutation_xid: txid, immutable_sha256: digest, revoked_at_ms: epochMs }]);
+          }
+          assert(sql.startsWith("SELECT true AS exact_active_binding FROM app.auth_provider_accounts "));
+          assert.equal(side, "runtime");
+          assert.deepEqual(b, account);
+          assert(bound);
+          if (active === "BOUND_GRANT_REVOKED") {
+            assert(revoked && pools.at(-1).side === "revocation" && pools.at(-1).ended);
+          }
+          events.push("account-select");
+          return result("SELECT", !revoked || control === "row-after-revoke" ? [{ exact_active_binding: true }] : []);
+        }
+        tx.array = (value, type) => ({ value, type });
+        try {
+          const value = await callback(tx);
+          options.debug(pid, "commit");
+          if (pendingIssuance) grant.committed = true;
+          if (pendingRevocation) revoked = true;
+          events.push("commit:" + side);
+          return value;
+        } catch (error) {
+          options.debug(pid, "rollback");
+          events.push("rollback:" + side);
+          throw error;
+        }
+      },
+      async end() {
+        assert(!ended);
+        ended = true;
+        events.push("close:" + side);
+      },
+    };
+  }
+
+  const code = await runKnownIdentityProof(commands(), (message) => {
+    outputs.push(message);
+    assert(pools.every((pool) => pool.ended));
+  }, createPool, () => 1795900023000);
+  return { code, outputs, events, secrets };
+}
+
+const passing = await run();
+assert.equal(passing.code, 0, JSON.stringify(passing.outputs.at(-1)));
+assert.deepEqual(passing.outputs.map(({ phase, status, sequence }) => [phase, status, sequence]), [
+  ["INIT", "READY", 0], ["ACTIVE", "PHASE_PASS", 1], ["BOUND_GRANT_REVOKED", "PHASE_PASS", 2], ["FINISH", "PASS", 3],
+]);
+const [, active, denial] = passing.outputs;
+assert.equal(active.outcome, "confirmed");
+assert.equal(active.read_rows, 1);
+assert.equal(active.revocation, null);
+assert.equal(denial.outcome, "unavailable");
+assert.equal(denial.read_rows, 0);
+assert.equal(denial.revocation.grant_id, denial.issuer.grant_id);
+assert.equal(denial.revocation.immutable_sha256, immutableDigest);
+assert.equal(denial.revocation.revoked_at_ms, Number(epochMs));
+assert.deepEqual(passing.events, [
+  "grant-insert", "commit:issuer", "bind", "account-select", "commit:runtime", "close:runtime", "close:issuer",
+  "grant-insert", "commit:issuer", "bind", "revoke-pre-read", "revoke-update", "commit:revocation", "close:revocation",
+  "account-select", "commit:runtime", "close:runtime", "close:issuer",
+]);
+for (const secret of passing.secrets) assert(!JSON.stringify(passing.outputs).includes(secret));
+for (const [mode, step, sqlstate] of [
+  ["pre-read-empty", "REVOCATION_READ", null], ["digest-changed", "REVOCATION_UPDATE", null],
+  ["revoke-sqlstate", "REVOCATION_UPDATE", "42501"], ["same-backend", "REVOCATION_BACKEND", null],
+  ["row-after-revoke", "KNOWN_ACCOUNT_READ", null],
+]) {
+  const negative = await run(mode);
+  assert.equal(negative.code, 1);
+  const stop = negative.outputs.at(-1);
+  assert.equal(stop.status, "STOPPED");
+  assert.equal(stop.phase, "BOUND_GRANT_REVOKED");
+  assert.equal(stop.diagnostic?.step, step, JSON.stringify(stop));
+  assert.equal(stop.diagnostic?.sqlstate, sqlstate);
+  assert.equal(stop.pools_closed, true);
+  assert.equal(stop.outcome_unconfirmed, true);
+  assert(!JSON.stringify(negative.outputs).includes("unretained private driver values"));
+  for (const secret of negative.secrets) assert(!JSON.stringify(negative.outputs).includes(secret));
+}
+for (const [mode, phase, code] of [
+  ["credential-reuse", "INIT", "CREDENTIAL_FORMAT"],
+  ["wrong-order", "BOUND_GRANT_REVOKED", "PHASE_ORDER"],
+]) {
+  const negative = await run(mode);
+  assert.equal(negative.code, 1);
+  const stop = negative.outputs.at(-1);
+  assert.equal(stop.phase, phase);
+  assert.equal(stop.code, code);
+  assert.equal(stop.pools_closed, true);
+  assert.equal(stop.outcome_unconfirmed, false);
+  assert.equal(stop.diagnostic, null);
+}
+console.log("known Identity compiled child and revocation-order controls passed");

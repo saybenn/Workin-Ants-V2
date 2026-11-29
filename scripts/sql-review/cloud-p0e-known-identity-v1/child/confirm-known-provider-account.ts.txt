@@ -1,0 +1,74 @@
+import {
+  OwnerTransactionFailure, runOwnerTransaction, type DatabaseActionContext, type OwnerDatabase,
+} from "../server/platform/persistence/owner-transaction";
+
+const owner = "identity_access";
+const action = "SH-001.v1";
+const purpose = "owner:resolveAuthenticatedActor";
+const kind = "AuthProviderAccount";
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const maxGeneration = BigInt("9223372036854775807");
+
+// Source8's row policy requires the full fixed SELECT capability even for a Boolean query.
+const select = [
+  "createdAt", "email", "emailVerifiedAt", "id", "lastUsedAt", "linkedAt", "mutationTransactionId",
+  "providerAccountId", "providerType", "providerUserId", "revision", "revokedAt", "securityProfileId",
+  "status", "updatedAt", "userId",
+] as const;
+
+export type TrustedKnownProviderAccount = Readonly<{
+  accountId: string;
+  userId: string;
+  securityProfileId: string;
+  sourceGeneration: bigint;
+  securityGeneration: bigint;
+}>;
+
+export type KnownProviderBindingResult = Readonly<{ status: "confirmed" | "unavailable" | "unconfirmed" }>;
+
+export function knownProviderAccountFields(account: TrustedKnownProviderAccount): string[] {
+  const prefix = `${kind}/${account.accountId}`;
+  return [...select.map((field) => `${prefix}/SELECT/${field}`), `${prefix}/revision/${account.sourceGeneration}`];
+}
+
+/** Confirms one trusted local binding inside the existing owner transaction. */
+export async function confirmKnownProviderAccount(
+  database: OwnerDatabase,
+  context: DatabaseActionContext,
+  account: TrustedKnownProviderAccount,
+): Promise<KnownProviderBindingResult> {
+  const known = { ...account };
+  const ids = [known.accountId, known.userId, known.securityProfileId];
+  const generations = [known.sourceGeneration, known.securityGeneration];
+  if (database.runtimeLogin !== "wa_app_runtime"
+      || !ids.every((id) => typeof id === "string" && uuid.test(id))
+      || !generations.every((value) => typeof value === "bigint" && value >= BigInt(0) && value <= maxGeneration)
+      || !("userId" in context.principal) || context.principal.userId !== known.userId
+      || context.owner !== owner || context.action !== action || context.purpose !== purpose
+      || context.targetKind !== kind || context.targetId !== known.accountId
+      || context.sourceGeneration !== known.sourceGeneration || context.securityGeneration !== known.securityGeneration) {
+    return { status: "unavailable" };
+  }
+  const fields = knownProviderAccountFields(known);
+  if (context.allowedFields.length !== fields.length
+      || !fields.every((field, index) => context.allowedFields[index] === field)) return { status: "unavailable" };
+
+  try {
+    return await runOwnerTransaction<KnownProviderBindingResult>(database, context, async (query) => {
+      const rows = await query`
+        SELECT true AS exact_active_binding
+        FROM app.auth_provider_accounts
+        WHERE id = ${known.accountId}::uuid AND user_id = ${known.userId}::uuid
+          AND security_profile_id = ${known.securityProfileId}::uuid
+          AND revision = ${known.sourceGeneration.toString()}::bigint
+          AND status = 'active' AND revoked_at IS NULL
+      `;
+      if (rows.length === 0) return { status: "unavailable" };
+      if (rows.length !== 1 || rows[0]?.exact_active_binding !== true) throw new Error("unconfirmed_account_binding");
+      return { status: "confirmed" };
+    });
+  } catch (error) {
+    if (!(error instanceof OwnerTransactionFailure)) throw error;
+    return { status: error.code === "context_denied" ? "unavailable" : "unconfirmed" };
+  }
+}
