@@ -1,0 +1,90 @@
+{
+  "actor_entry": {
+    "age_gate_pre_account_registration": "REQUIRES_IDENTITY_AND_ROLE_APPROVAL",
+    "consent_durable_result_and_event": "REQUIRES_EXACT_OWNER_REPRESENTATION_AND_REVIEWED_APPEND",
+    "decision": "context/reconciliation/first-m1-identity-age-consent-entry.md",
+    "integrated_runtime": "NOT_RUN",
+    "observed_cloud_config_revision": "11",
+    "observed_provider_secret_or_outbound_identity": false,
+    "verified_provider_subject_mapping": "NOT_RUN"
+  },
+  "assertion_ledger_sha256": "9457663ec0cf82643710e37151dc04ba45c33b4e3a051750d29aa0f007934567",
+  "assertion_promotions": 0,
+  "executed_prompt_sha256": "d625aa7ac4b111756dc0692da49ce7f70c715906cf8c5a22828b3c2c68e24d26",
+  "offline_identity_reference": {
+    "all_reference_count": 24,
+    "command": "python -B tests/contracts/reference_protocols.py",
+    "output_sha256": "df6f70d823f9542716d3d776dcbff97840b3f837706f08bcf7e10014ac7e9a27",
+    "sh_001_cases": [
+      {
+        "case": "verified subject resolves exactly within its issuer scope",
+        "contracts": [
+          "SH-001"
+        ],
+        "result": "PASS"
+      },
+      {
+        "case": "ambiguous provider links disclose no actor",
+        "contracts": [
+          "SH-001"
+        ],
+        "result": "PASS"
+      },
+      {
+        "case": "current verified session and local security generation before actor",
+        "contracts": [
+          "SH-001"
+        ],
+        "result": "PASS"
+      }
+    ],
+    "source": "tests/contracts/reference_protocols.py",
+    "source_review": {
+      "after_review": "Clarified fixture and result docstrings. The executable model and tests are unchanged.",
+      "decision": "PASS_IN_MEMORY_SCOPE_ONLY",
+      "reviewed_file_sha256": "75565dfa07d900330dbb189987fe3ce60fd0c45fb06c1ee9a6f7be1d0732bf7f",
+      "reviewer": "/root/provider_binding"
+    },
+    "source_sha256": "db2dc62dcae89d6afb5ace49e089f3813fc4421242ea0dd609f6e42f0a283417"
+  },
+  "posture": "D",
+  "published_start": {
+    "branch": "codex/phase0-cloud-2026-11-27",
+    "commit": "e54d07382b6f9ef68b5e5ae7abaf67ad0356c3db",
+    "tree": "10cded21ddc810a15610cb31a58a8aa267046d17"
+  },
+  "recorded_at_utc": "2026-11-29T04:20:24.062147+00:00",
+  "recovery": {
+    "decision": "context/reconciliation/p0d-customer-default-free-recovery-decision.md",
+    "pending_operations": [
+      "restart_discovery",
+      "committed_intent_schedule_after_user_session",
+      "terminal_track_receipt"
+    ],
+    "status": "REQUIRES_OWNER_AND_ROLE_APPROVAL"
+  },
+  "schema": "workinants.cloud-phase0-first-m1-entry-review.v1",
+  "step20_active": false,
+  "wire_checks": {
+    "command": "python -B scripts/check-shared-contracts.py",
+    "metrics": {
+      "bilateral_expectation_checks": 907,
+      "common_type_smoke_cases": 385,
+      "consumer_bindings": 907,
+      "contracts": 132,
+      "cross_field_request_cases": 1,
+      "dispositions": {
+        "EVOLVABLE_COMPATIBLY": 119,
+        "EXTERNALLY_GATED": 13
+      },
+      "event_payloads": 47,
+      "negative_wire_cases": 792,
+      "positive_wire_cases": 924,
+      "schemas": 133,
+      "semantic_shape_cases": 16,
+      "source_variant_wire_cases": 758
+    },
+    "output_sha256": "25473d244273b129757a1508b5e776d657920175d9780976a6c40b4debd185c6",
+    "result": "PASS"
+  }
+}

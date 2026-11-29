@@ -50,6 +50,8 @@ The first concurrent Work claim test retained one successful update and one zero
 
 The corrected concurrent Work claim test passed on a fresh PostgreSQL target. Two compiled claims overlapped before the update. One committed the known Work item at fence 1 and the other returned zero rows. Independent review verified both Worker and issuer transaction identities, four grants, seven 42-table checkpoints, both complete migration records, native parity and exact cleanup. Dispatcher restart and terminal receipt recovery remain open. [Concurrent Work claim acceptance](reconciliation/cloud-phase0-evidence/2026-11-27/work-claim-race-4f3885b5/acceptance.json)
 
+The first-M1 entry review verified the pending owner and Role registration for recovery and identified the exact nonproduction provider and authority inputs. All 24 offline reference checks passed, including three SH-001 cases for issuer-scoped actor matching, ambiguous bindings and current credentials. The wire suite passed for all 132 Shared Operations. The pre-account AgeGate and affirmative Consent requirements are recorded for owner review. [Entry requirements](reconciliation/first-m1-identity-age-consent-entry.md) · [Offline evidence](reconciliation/cloud-phase0-evidence/2026-11-27/first-m1-entry-review.json)
+
 See the [execution checklist](reconciliation/cloud-phase0-execution.md), [starting Cloud results](reconciliation/cloud-phase0-evidence/2026-11-27/baseline.json), and [reviewed P0-B update](reconciliation/cloud-phase0-evidence/2026-11-27/p0b-requalification.json).
 
 ---

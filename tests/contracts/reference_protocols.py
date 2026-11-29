@@ -5,7 +5,7 @@ import hashlib
 import hmac
 import itertools
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 class Conflict(Exception): pass
 class Blocked(Exception): pass
@@ -61,6 +61,33 @@ def join_allowed(current_member,current_parent,generation,current_generation,now
 def submission_period_valid(authorized_period,commit_period):return authorized_period==commit_period
 
 def audience(registered,current):return sorted(set(registered)&set(current))
+
+@dataclass(frozen=True)
+class VerifiedProviderSession:
+    """Synthetic verified subject with a local security generation bound by the server."""
+
+    issuer_scope: str
+    normalized_subject: str
+    security_generation: str
+    expires_at: int
+    revoked: bool = False
+
+
+def resolve_provider_actor(session, bindings, current_generations, expected_generation, now):
+    """Model SH-001 from trusted fixture evidence. None means no actor."""
+    if session is None or session.revoked or session.expires_at <= now:
+        return None
+
+    users = bindings.get((session.issuer_scope, session.normalized_subject), ())
+    if len(users) != 1:
+        return None
+
+    user = users[0]
+    generation = current_generations.get(user)
+    if generation is None or generation != session.security_generation or generation != expected_generation:
+        return None
+    return user
+
 
 def cycle_exists(edges):
     graph={}
@@ -147,6 +174,39 @@ def tests():
     case('server interval checked despite delayed expiry worker','SH-055 SH-068 SH-088',lambda:assert_true(not join_allowed(True,True,2,2,20,10,20)))
     case('month boundary requires reauthorized reservation','SH-005 SH-006 SH-057',lambda:assert_true(not submission_period_valid('2026-09','2026-10')))
     case('revoked audience excluded at actual emission','SH-043 SH-071 SH-113',lambda:assert_true(audience(['old','current'],['current'])==['current']))
+
+    session = VerifiedProviderSession('tenant-a', 'Subject-5', 'generation-2', 20)
+    bindings = {
+        ('tenant-a', 'Subject-5'): ('local-user-a',),
+        ('tenant-b', 'Subject-5'): ('local-user-b',),
+    }
+    generations = {'local-user-a': 'generation-2', 'local-user-b': 'generation-2'}
+
+    def scoped_subject():
+        assert_true(resolve_provider_actor(session, bindings, generations, 'generation-2', 19) == 'local-user-a')
+        other_tenant = replace(session, issuer_scope='tenant-b')
+        assert_true(resolve_provider_actor(other_tenant, bindings, generations, 'generation-2', 19) == 'local-user-b')
+        absent_subject = replace(session, normalized_subject='subject-5')
+        assert_true(resolve_provider_actor(absent_subject, bindings, generations, 'generation-2', 19) is None)
+    case('verified subject resolves exactly within its issuer scope', 'SH-001', scoped_subject)
+
+    def duplicate_subject():
+        for users in [('local-user-a', 'local-user-b'), ('local-user-a', 'local-user-a')]:
+            duplicated = {**bindings, ('tenant-a', 'Subject-5'): users}
+            assert_true(resolve_provider_actor(session, duplicated, generations, 'generation-2', 19) is None)
+    case('ambiguous provider links disclose no actor', 'SH-001', duplicate_subject)
+
+    def current_session():
+        assert_true(resolve_provider_actor(None, bindings, generations, 'generation-2', 19) is None)
+        assert_true(resolve_provider_actor(session, bindings, generations, 'generation-2', 20) is None)
+        revoked = replace(session, revoked=True)
+        assert_true(resolve_provider_actor(revoked, bindings, generations, 'generation-2', 19) is None)
+        assert_true(resolve_provider_actor(session, bindings, generations, 'generation-1', 19) is None)
+        advanced_generation = {**generations, 'local-user-a': 'generation-3'}
+        assert_true(resolve_provider_actor(session, bindings, advanced_generation, 'generation-3', 19) is None)
+        assert_true(resolve_provider_actor(session, bindings, {}, 'generation-2', 19) is None)
+    case('current verified session and local security generation before actor', 'SH-001', current_session)
+
     case('liveness separate from dependent business readiness','SH-039 SH-047 SH-038',lambda:assert_true(not cycle_exists([('config','runtime'),('runtime','owners'),('owners','diagnostics')])) )
     case('diagnostic startup backedge detected','SH-038 SH-039 SH-047',lambda:assert_true(cycle_exists([('runtime','diagnostics'),('diagnostics','runtime')])))
     def workflow():
