@@ -1,0 +1,18 @@
+{
+  "child_status": "PASS_MATCHING_NONEMPTY_CONSENT_INSERT_AND_ROLLBACK_ONLY",
+  "cleanup_verified": true,
+  "consent_status": "PASS_MATCHING_NONEMPTY_CONSENT_INSERT_AND_ROLLBACK_ONLY",
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observer": "/root",
+  "outer_evidence_sha256": "a620c9b01f9690136b4972040d459c72589b744f8e9148c04cc1cfb6d3b8350d",
+  "packet_sha256": "fa781da033016b75723d2b933e44b850cc79c200c571a0f0ff4a3ef78c329f1b",
+  "persistence_failure": false,
+  "recorded_at_utc": "2026-11-29T04:37:39.160151+00:00",
+  "run_id": "eb725c6a-87e7-4f4d-bf7f-3c309ac72cb2",
+  "source_commit": "d93e1b79c4757fdd25bec174a9ebf493ddfb9e72",
+  "source_tree": "503c10ce69e34f3c2dd76c8bb851cd44d0795440",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

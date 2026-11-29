@@ -42,6 +42,11 @@ from local_f0_cloud_consent_foreign_evidence import (
     EvidenceFailure as CloudConsentForeignEvidenceFailure, is_reference as cloud_consent_foreign_reference,
     QualificationBatch as CloudConsentForeignBatch,
 )
+from local_f0_cloud_consent_matching_evidence import (
+    DERIVED as CLOUD_CONSENT_MATCHING_RECORD, DERIVED_SHA as CLOUD_CONSENT_MATCHING_SHA, KIND as CLOUD_CONSENT_MATCHING_KIND,
+    EvidenceFailure as CloudConsentMatchingEvidenceFailure, is_reference as cloud_consent_matching_reference,
+    QualificationBatch as CloudConsentMatchingBatch,
+)
 from local_f0_cloud_agegate_immutable_evidence import (
     DERIVED as CLOUD_AGEGATE_IMMUTABLE_RECORD, DERIVED_SHA as CLOUD_AGEGATE_IMMUTABLE_SHA, KIND as CLOUD_AGEGATE_IMMUTABLE_KIND,
     EvidenceFailure as CloudAgeGateEvidenceFailure, is_reference as cloud_agegate_immutable_reference,
@@ -72,6 +77,7 @@ EVIDENCE_RECORDS={
     CLOUD_CONSENT_RECORD:(CLOUD_CONSENT_SHA,CLOUD_CONSENT_KIND),
     CLOUD_CONSENT_CONTEXT_RECORD:(CLOUD_CONSENT_CONTEXT_SHA,CLOUD_CONSENT_CONTEXT_KIND),
     CLOUD_CONSENT_FOREIGN_RECORD:(CLOUD_CONSENT_FOREIGN_SHA,CLOUD_CONSENT_FOREIGN_KIND),
+    CLOUD_CONSENT_MATCHING_RECORD:(CLOUD_CONSENT_MATCHING_SHA,CLOUD_CONSENT_MATCHING_KIND),
     CLOUD_AGEGATE_IMMUTABLE_RECORD:(CLOUD_AGEGATE_IMMUTABLE_SHA,CLOUD_AGEGATE_IMMUTABLE_KIND),
     CLOUD_PRIVACY_SUBMITTED_RECORD:(CLOUD_PRIVACY_SUBMITTED_SHA,CLOUD_PRIVACY_SUBMITTED_KIND),
     'context/reconciliation/local-f0-privilege-967bfc8-485517b0-qualified-evidence.json':('7276e44216dabf7ad2f57f214e88cff3c9ecff27c2ed54c0103b70e8cd325776','PASS_RETROSPECTIVE_EXACT44_PRIVILEGE_ASSERTIONS_ONLY'),
@@ -110,6 +116,10 @@ def build():
     if any(map(cloud_consent_foreign_reference,ledger['assertions']+ledger['executions'])):
         try:cloud_consent_foreign_batch=CloudConsentForeignBatch(ROOT,ledger)
         except (CloudConsentForeignEvidenceFailure,OSError) as error:raise AssertionError(str(error)) from None
+    cloud_consent_matching_batch=None
+    if any(map(cloud_consent_matching_reference,ledger['assertions']+ledger['executions'])):
+        try:cloud_consent_matching_batch=CloudConsentMatchingBatch(ROOT,ledger)
+        except (CloudConsentMatchingEvidenceFailure,OSError) as error:raise AssertionError(str(error)) from None
     cloud_agegate_immutable_batch=None
     if any(map(cloud_agegate_immutable_reference,ledger['assertions']+ledger['executions'])):
         try:cloud_agegate_immutable_batch=CloudAgeGateBatch(ROOT,ledger)
@@ -215,6 +225,9 @@ def build():
                 elif row['evidence_path']==CLOUD_CONSENT_FOREIGN_RECORD:
                     try:cloud_consent_foreign_batch.validate_claim(execution,row)
                     except CloudConsentForeignEvidenceFailure as error:raise AssertionError(str(error)) from None
+                elif row['evidence_path']==CLOUD_CONSENT_MATCHING_RECORD:
+                    try:cloud_consent_matching_batch.validate_claim(execution,row)
+                    except CloudConsentMatchingEvidenceFailure as error:raise AssertionError(str(error)) from None
                 elif row['evidence_path']==CLOUD_AGEGATE_IMMUTABLE_RECORD:
                     try:cloud_agegate_immutable_batch.validate_claim(execution,row)
                     except CloudAgeGateEvidenceFailure as error:raise AssertionError(str(error)) from None
@@ -310,6 +323,9 @@ def build():
     if cloud_consent_foreign_batch is not None:
         try:cloud_consent_foreign_batch.verify_unchanged()
         except (CloudConsentForeignEvidenceFailure,OSError) as error:raise AssertionError(str(error)) from None
+    if cloud_consent_matching_batch is not None:
+        try:cloud_consent_matching_batch.verify_unchanged()
+        except (CloudConsentMatchingEvidenceFailure,OSError) as error:raise AssertionError(str(error)) from None
     if cloud_agegate_immutable_batch is not None:
         try:cloud_agegate_immutable_batch.verify_unchanged()
         except (CloudAgeGateEvidenceFailure,OSError) as error:raise AssertionError(str(error)) from None

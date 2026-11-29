@@ -12120,6 +12120,22 @@
       "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
       "json_pointer": "/claims/0",
       "qualification_limit": "Each denied App transaction rolled back. The 42-table comparisons exclude the 31 separately committed issuer grants whose 21 fields were checked independently of the App transactions. The result covers the foreign Consent denial control. Positive Consent paths, legal applicability, AgeGate, hosting, and release require separate evidence."
+    },
+    {
+      "run_id": "eb725c6a-87e7-4f4d-bf7f-3c309ac72cb2",
+      "source_commit": "d93e1b79c4757fdd25bec174a9ebf493ddfb9e72",
+      "source_tree": "503c10ce69e34f3c2dd76c8bb851cd44d0795440",
+      "packet_sha256": "fa781da033016b75723d2b933e44b850cc79c200c571a0f0ff4a3ef78c329f1b",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-eb725c6a/qualified-evidence.json",
+      "evidence_sha256": "6ef8ae1a64b57107035eac902885a0a6baa468c1ac9fa390cba6d30d80d7be8d",
+      "qualification_scope": "One exact synthetic matching nonempty Consent insert, same-transaction read, and explicit rollback under the existing restricted App scopes.",
+      "case_id": "P0C-IMMUTABLE-01",
+      "assertion_id": "vector.CONSENT-EMPTY.positive",
+      "status": "PARTIAL",
+      "expected_assertion_sha256": "5a7c826bd4c9142297c9ee0c9545fa750462ede1e82ef167b140619824cde6ff",
+      "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+      "json_pointer": "/claims/0",
+      "qualification_limit": "Partial credit for the matching prefix. Durable Consent, the full chain, global context authority, and legal applicability remain unqualified."
     }
   ],
   "executions": [
@@ -12380,6 +12396,16 @@
       "evidence_sha256": "fa258a201c9c7654710ebb1645a16003ddb40dd8dd48e4ea1a4d26acf5e2e84e",
       "qualification_scope": "Ten synthetic restricted App Consent binding denials on Cloud PostgreSQL 17.11 source8, including two strict guard failures after a single missing relationship capability.",
       "actual_result": "DERIVED_REVIEWED_CLOUD_FOREIGN_CONSENT_ASSERTION_ONLY"
+    },
+    {
+      "run_id": "eb725c6a-87e7-4f4d-bf7f-3c309ac72cb2",
+      "source_commit": "d93e1b79c4757fdd25bec174a9ebf493ddfb9e72",
+      "source_tree": "503c10ce69e34f3c2dd76c8bb851cd44d0795440",
+      "packet_sha256": "fa781da033016b75723d2b933e44b850cc79c200c571a0f0ff4a3ef78c329f1b",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-eb725c6a/qualified-evidence.json",
+      "evidence_sha256": "6ef8ae1a64b57107035eac902885a0a6baa468c1ac9fa390cba6d30d80d7be8d",
+      "qualification_scope": "One exact synthetic matching nonempty Consent insert, same-transaction read, and explicit rollback under the existing restricted App scopes.",
+      "actual_result": "DERIVED_REVIEWED_CLOUD_MATCHING_CONSENT_ROLLBACK_PREFIX_PARTIAL_ONLY"
     }
   ],
   "scope": "EXACT_ASSERTION_LINKS_NOT_WHOLE_CASE_PROMOTION"

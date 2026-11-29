@@ -24,6 +24,7 @@
     "consent_context_adversarial": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-context-9e65fe19/qualified-evidence.json",
     "consent_foreign_denials": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-foreign-38286538/qualified-evidence.json",
     "consent_matching_prefix_stopped_run": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-stop-e5c8f40b/independent-stop-closure.json",
+    "consent_matching_context_partial": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-eb725c6a/qualified-evidence.json",
     "agegate_immutable_adversarial": "context/reconciliation/cloud-phase0-evidence/2026-11-27/agegate-immutable-f85ad3c6/qualified-evidence.json",
     "privacy_submitted_insert": "context/reconciliation/cloud-phase0-evidence/2026-11-27/privacy-submitted-dafba375/qualified-evidence.json",
     "retained_selection_candidate": "review-output/track-retained-base-candidate-v1/independent-source-review.json",
