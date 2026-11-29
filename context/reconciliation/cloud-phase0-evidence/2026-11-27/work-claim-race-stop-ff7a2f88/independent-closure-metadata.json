@@ -1,0 +1,102 @@
+{
+  "daemon": {
+    "architecture": "amd64",
+    "daemon_id": "e6fda295-df2c-493f-b082-a5f20dab7392",
+    "docker_binary_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+    "os": "linux",
+    "rootless": true,
+    "socket": {
+      "device": 32,
+      "gid": 1000,
+      "inode": 31,
+      "mode": 432,
+      "real_path": "/run/codex-docker/docker.sock",
+      "uid": 65534
+    },
+    "version": "29.9.2"
+  },
+  "database_commands": 0,
+  "docker_mutating_commands": 0,
+  "image": {
+    "architecture": "amd64",
+    "config_digest": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_id": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_store_identity": "CONFIG",
+    "manifest_content_hash_verified": true,
+    "os": "linux",
+    "pg_version": "17.11-1.pgdg13+2",
+    "pinned_repo_digest_verified": true,
+    "pulled_this_run": false,
+    "reference": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "removed": false
+  },
+  "observation": {
+    "created_container": {
+      "id": "57d15da08ced3a6531eb4951ce574d6df86d2969e7cbe2e624df9e254d2b6d6d",
+      "labels": {
+        "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+        "workinants.rehearsal.run": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+      },
+      "name": "wa-p0c-cloud-two-history-ff7a2f88-930e-4392-8ac4-b89c475e6ccc",
+      "run_id": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+    },
+    "created_container_sha256": "72aad59def37a45430220c5e083ce5975dff574ba5d9e8c5f4d2ff6c59e728cc",
+    "created_volume": {
+      "created_at": "2026-11-29T03:41:46Z",
+      "labels": {
+        "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+        "workinants.rehearsal.run": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+      },
+      "name": "wa-p0c-cloud-two-history-ff7a2f88-930e-4392-8ac4-b89c475e6ccc-data",
+      "run_id": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+    },
+    "created_volume_sha256": "469b291626f38a93ec30d15dc75de0bd11d606d1a4a9915673af1ccff1d462a2",
+    "live_metadata_sha256": "02adb86d4fb5fad2a735c99c1ed30dfab5cd16ebd45cf442a0591470e65924c6",
+    "observations": [
+      {
+        "checked_at_utc": "2026-11-29T03:43:41.794901+00:00",
+        "container_full_id_absent": true,
+        "container_name_absent": true,
+        "current_run_and_scope_labels_absent": true,
+        "daemon_and_socket_exact": true,
+        "pinned_image_retained": true,
+        "private_path_absent": true,
+        "volume_name_absent": true
+      },
+      {
+        "checked_at_utc": "2026-11-29T03:43:42.053851+00:00",
+        "container_full_id_absent": true,
+        "container_name_absent": true,
+        "current_run_and_scope_labels_absent": true,
+        "daemon_and_socket_exact": true,
+        "pinned_image_retained": true,
+        "private_path_absent": true,
+        "volume_name_absent": true
+      }
+    ],
+    "operator_exit_receipt_sha256": "a1f58ed581392f7722105eb65361613987649b5971dc16c72d4ca0edf9efa572",
+    "outer_evidence_sha256": "ea422d0dd95d667472fc276da8fb477ea12840c173c71daeb41bf69ce78ca4c2"
+  },
+  "packet_sha256": "dfc879caa0ce160cf789bbd2c9c98b14c30664472b00755fbc6bf841fa828466",
+  "reviewer": "/root/track_review",
+  "run_id": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc",
+  "schema": "workinants.cloud-p0d-known-work-claim-race-independent-closed-metadata.v1",
+  "target": {
+    "bootstrap": {
+      "container_path": "/run/wa-secrets/bootstrap-password",
+      "startup_gate_sha256": "2cbfda9bca8a7f2f4970eb49cbec3270dfc12310adfec5ef5dd6c4870a96793b",
+      "tmpfs_options": "rw,nosuid,nodev,noexec,mode=0700,size=8m",
+      "transport": "exact_container_stdin_to_private_tmpfs",
+      "write_gate_sha256": "7402460740b59686578fd8389a713fd5ce237c07452d64d8a2b017fbabcd37da"
+    },
+    "container_name": "wa-p0c-cloud-two-history-ff7a2f88-930e-4392-8ac4-b89c475e6ccc",
+    "database": "wa_p0c_rehearsal",
+    "image": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+      "workinants.rehearsal.run": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+    },
+    "network": "none",
+    "volume_name": "wa-p0c-cloud-two-history-ff7a2f88-930e-4392-8ac4-b89c475e6ccc-data"
+  }
+}

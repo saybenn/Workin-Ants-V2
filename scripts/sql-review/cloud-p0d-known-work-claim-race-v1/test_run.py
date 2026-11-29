@@ -84,6 +84,11 @@ class Offline(unittest.TestCase):
         new = [{**common, "id": entry["issuer"]["grant_id"], "pid": entry["runtime"]["pid"], "runtime_xid": entry["runtime"]["xid"],
                 "issuer_xid": entry["issuer"]["xid"], "row_sha256": "b" * 64} for entry in value["participants"]]
         full = {"count": 4, "distinct_hashes": 4, "grants": old + new}
+        race = run.load_work(ROOT, race=True)
+        self.assertIsNone(self.owner.grant_readback(full, self.S, self.proof))
+        self.assertEqual(len(race.grant_readback(full, self.S, self.proof)["grants"]), 4)
+        excessive = {"count": 5, "distinct_hashes": 5, "grants": [*old, *new, new[0]]}
+        self.assertIsNone(race.grant_readback(excessive, self.S, self.proof))
         self.assertEqual(self.proof.grant_observation("CLAIM", full, old, self.worker, value), "7000")
         for index, key, replacement in ((0, "row_sha256", "c" * 64), (2, "issuer_xid", "7999"), (3, "pid", 1),
                                        (2, "source_generation", 1)):

@@ -42,7 +42,7 @@ PASS = "PASS_FINITE_KNOWN_WORK_TWO_CLAIM_OVERLAP_ONLY"
 INPUT = "P0D_KNOWN_WORK_CLAIM_RACE_INPUTS_CHANGED"
 DRAFT, HELD = "SOURCE_DRAFT_NOT_RUN", "HELD_PENDING_EXACT_KNOWN_WORK_CLAIM_RACE_REVIEWS"
 EXECUTE = "--execute-reviewed-cloud-p0d-known-work-claim-race-v1"
-AUTHOR = "/root/track_owner"
+AUTHOR = "/root"
 
 
 def checkout(override, draft):
@@ -92,6 +92,8 @@ def load_work(root, *, race=False):
     bridge = read_pinned(bridge_path, WORK_BRIDGE_SHA)
     if race:
         owner = transform(owner, {
+            # The two setup phases and the two claiming transactions each retain a grant.
+            b'len(value["grants"]) > len(validation.OUTCOMES)': b'len(value["grants"]) > 4',
             b"validation.grant_observation(phase, grants, old_grants, worker)":
                 b"validation.grant_observation(phase, grants, old_grants, worker, node)",
             b'self.blobs[f"{CHILD}/{logical_path(leaf)}"]':

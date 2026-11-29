@@ -1,0 +1,163 @@
+{
+  "cleanup_metadata": {
+    "closed_sha256": "c40b6d3d724d5f27ffa236b983afbc200e3f642aa3ef2ead418a70c0cea1eae0",
+    "database_commands": 0,
+    "docker_mutating_commands": 0,
+    "fresh_sha256": "0d25f99f9bb54c1007e5c7b14d5f7b27ba3dbac935a73a45ca0061034917c85b",
+    "live_sha256": "02adb86d4fb5fad2a735c99c1ed30dfab5cd16ebd45cf442a0591470e65924c6",
+    "two_post_exit_censuses": [
+      {
+        "checked_at_utc": "2026-11-29T03:43:41.794901+00:00",
+        "container_full_id_absent": true,
+        "container_name_absent": true,
+        "current_run_and_scope_labels_absent": true,
+        "daemon_and_socket_exact": true,
+        "pinned_image_retained": true,
+        "private_path_absent": true,
+        "volume_name_absent": true
+      },
+      {
+        "checked_at_utc": "2026-11-29T03:43:42.053851+00:00",
+        "container_full_id_absent": true,
+        "container_name_absent": true,
+        "current_run_and_scope_labels_absent": true,
+        "daemon_and_socket_exact": true,
+        "pinned_image_retained": true,
+        "private_path_absent": true,
+        "volume_name_absent": true
+      }
+    ]
+  },
+  "cleanup_verified": true,
+  "container_id": "57d15da08ced3a6531eb4951ce574d6df86d2969e7cbe2e624df9e254d2b6d6d",
+  "created_container": {
+    "id": "57d15da08ced3a6531eb4951ce574d6df86d2969e7cbe2e624df9e254d2b6d6d",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+      "workinants.rehearsal.run": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+    },
+    "name": "wa-p0c-cloud-two-history-ff7a2f88-930e-4392-8ac4-b89c475e6ccc",
+    "run_id": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+  },
+  "created_volume": {
+    "created_at": "2026-11-29T03:41:46Z",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+      "workinants.rehearsal.run": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+    },
+    "name": "wa-p0c-cloud-two-history-ff7a2f88-930e-4392-8ac4-b89c475e6ccc-data",
+    "run_id": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc"
+  },
+  "decision": "STOPPED_COMPARISON_AND_EXACT_RESOURCE_CLEANUP_VERIFIED",
+  "diagnosis": {
+    "active_phases_with_grants": 3,
+    "code": "INHERITED_GRANT_READBACK_LIMIT_3_FOR_4_ROWS",
+    "offline_reproduction": true,
+    "pinned_path": "scripts/sql-review/cloud-p0d-known-work-v1/run.py",
+    "raw_claim_grant_observer_content_retained": false,
+    "required_grants": 4
+  },
+  "file_sha256": {
+    "attempt.json": "791a20593330116f85b6f799fe502fb6a9cf0f3ee4286ab35224ae387ce852be",
+    "created-container.json": "72aad59def37a45430220c5e083ce5975dff574ba5d9e8c5f4d2ff6c59e728cc",
+    "created-volume.json": "469b291626f38a93ec30d15dc75de0bd11d606d1a4a9915673af1ccff1d462a2",
+    "evidence/initial-acl-preflight.json": "9c4512f14956c11adbc1f7182bcba9f43baac2025a3f4d5e874e06b02815ba66",
+    "evidence/initial-after-noop-fingerprints.json": "11da03af6e05046fd29495429a2638772ae2dc8d0373d3f56dea3953a6b3f28b",
+    "evidence/initial-before-noop-fingerprints.json": "11da03af6e05046fd29495429a2638772ae2dc8d0373d3f56dea3953a6b3f28b",
+    "evidence/initial-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/initial-ledger-comparison.json": "f9767ac4dd234a456ae423c1a68287bd39859690e182a58998294485c9e00e58",
+    "evidence/initial-ledger-evidence.json": "a33900ff880a26adb75b1e120f3b1496499e3a3e18c902087c66af440c5d1afd",
+    "evidence/initial-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/initial-ledger-registration.json": "026d9939335a9e54f79ae27557c80d4f73b5199d00e5608f2f3e00136fb500b6",
+    "evidence/initial-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-after-oracle.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-oracle-closure.json": "37600f840b4c617ff853558baa8902773e645ce937e2f19318513649c29ab112",
+    "evidence/initial-oracle-evidence.json": "f85292f21cf47955189f692bc867b1701f8fcfb904a6ce8973e50bd242c4cef5",
+    "evidence/initial-oracle-preflight.json": "cef8ce63dddadfc4dda47ffa928cd942e97a0639a213d5383e0dcb032c64bfc5",
+    "evidence/initial-oracle-results.json": "c0997279c5d95544aeb998da487ea4771bab08238a36e8d63ff2a62378c2c14a",
+    "evidence/initial-text-preflight.json": "6a211a9dc2c830d3e8efaa0f2b385082444a537ad0b7c0a0d9ea72b2c773465a",
+    "evidence/noop-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/noop-known-work-claim-node.json": "464909011d2a707f9cc64db5f957483579fdf74e6e5d3103c3d409b0a7dc0438",
+    "evidence/noop-known-work-claim-readback.json": "367c5bdf01fce95d4ba26857c6e0dd4267665aa8f8e4844c348e31c97c8ac756",
+    "evidence/noop-known-work-init-node.json": "97c5765cd68cd532003ba01072acac6c2af11ca68b969b8cd1b6c92e43deb7d1",
+    "evidence/noop-known-work-init-observation.json": "9692665e5646b4263b1cbf75f2f3f7043e89eb2176ced270fccff2ca26bee660",
+    "evidence/noop-known-work-init-readback.json": "15cc147ed41b01c5df927a8a91ba816063ea221bf0cb505229afc58e2714d32a",
+    "evidence/noop-known-work-native-after-seed.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-work-schedule-node.json": "0253208028141a2e31a1792a2b25289de805169e01b4dcdba4ec097651cc6b02",
+    "evidence/noop-known-work-schedule-observation.json": "eb740d9afe146c16fd3fcf85d56ec630e4f7f79b4c9effdd36e498ac83b52380",
+    "evidence/noop-known-work-schedule-readback.json": "6e6af91a390bcd878e736c26916acb569b7597a51333bbe438e6567816bf7d35",
+    "evidence/noop-known-work-seeded-observation.json": "aa4e8e0f3cdfddcc4a62171a098cd0bc1718bcf67b90ec041fcb5322495d4001",
+    "evidence/noop-known-work-seeded-readback.json": "a49faa1b137dd45fe317241534445672892b35daf2bc9748989c3c21d8d8d27c",
+    "evidence/noop-known-work-source-node.json": "ddc17a5122cadf92f8214455860040efd20e4ab46444de5c0f7f57cf79938abe",
+    "evidence/noop-known-work-source-observation.json": "36efef6a6d3631fcf8ad4aee88709add3e83966ced1369d82c83025fb7eb4542",
+    "evidence/noop-known-work-source-readback.json": "2c67793d99a19f2070ef1c5ae96cc64299d099b9cad0d16f83182ccf5b761e07",
+    "evidence/noop-known-work-unborn-observation.json": "b90a6cf9a92109cddd5c6d64598d94cbff61857a1df32bcdeb46c6f74cd88b84",
+    "evidence/noop-known-work-unborn-readback.json": "8aaaa683467f63995602dbf38f6a94390ac4a2012883c537be15e4dc1cfaf9a0",
+    "evidence/noop-ledger-comparison.json": "f9767ac4dd234a456ae423c1a68287bd39859690e182a58998294485c9e00e58",
+    "evidence/noop-ledger-evidence.json": "a33900ff880a26adb75b1e120f3b1496499e3a3e18c902087c66af440c5d1afd",
+    "evidence/noop-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/noop-ledger-registration.json": "026d9939335a9e54f79ae27557c80d4f73b5199d00e5608f2f3e00136fb500b6",
+    "evidence/noop-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-ledger-evidence.json": "a33900ff880a26adb75b1e120f3b1496499e3a3e18c902087c66af440c5d1afd",
+    "evidence/pre-activation-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/run-evidence.json": "ea422d0dd95d667472fc276da8fb477ea12840c173c71daeb41bf69ce78ca4c2",
+    "independent-closure-metadata.json": "c40b6d3d724d5f27ffa236b983afbc200e3f642aa3ef2ead418a70c0cea1eae0",
+    "independent-fresh-metadata.json": "0d25f99f9bb54c1007e5c7b14d5f7b27ba3dbac935a73a45ca0061034917c85b",
+    "independent-live-metadata.json": "02adb86d4fb5fad2a735c99c1ed30dfab5cd16ebd45cf442a0591470e65924c6",
+    "literal-review.json": "6e4d94d1d2de234ab71509eef3184454704e3337d10403bd8c23e1e38a9ccd30",
+    "operation-exit.json": "a1f58ed581392f7722105eb65361613987649b5971dc16c72d4ca0edf9efa572",
+    "operation.json": "dfc879caa0ce160cf789bbd2c9c98b14c30664472b00755fbc6bf841fa828466",
+    "run-manifest.json": "ff31c0616ed22bf8ad131ad873309014e534a4c743cbdf070c05815500416f4a",
+    "source-review.json": "ce2f60fae0bb6c9a828ccbc3055f6a7634b405b7d89f6da8544390ae74ba7005"
+  },
+  "first_reported_failure": {
+    "code": "P0D_KNOWN_WORK_STATE_UNCONFIRMED",
+    "stage": "P0D_KNOWN_WORK_CLAIM"
+  },
+  "operator": "/root",
+  "operator_exit_code": 1,
+  "operator_exit_receipt_sha256": "a1f58ed581392f7722105eb65361613987649b5971dc16c72d4ca0edf9efa572",
+  "outer_evidence_sha256": "ea422d0dd95d667472fc276da8fb477ea12840c173c71daeb41bf69ce78ca4c2",
+  "outer_status": "STOPPED_ATTEMPT_PRESERVED",
+  "packet_sha256": "dfc879caa0ce160cf789bbd2c9c98b14c30664472b00755fbc6bf841fa828466",
+  "recorded_at_utc": "2026-11-29T03:45:12.711252+00:00",
+  "retained_claim_observations": {
+    "finish_phase": "NOT_RUN",
+    "grant_table_count": 4,
+    "node_sha256": "464909011d2a707f9cc64db5f957483579fdf74e6e5d3103c3d409b0a7dc0438",
+    "non_work_non_issuer_table_hashes_equal": 40,
+    "per_claim_grant_rows_independently_observed": false,
+    "physical_race_bind_and_update_receipt_validated": true,
+    "postclaim_native_or_ledger_checks": "NOT_RUN",
+    "preclaim_native_snapshots": 8,
+    "readback_sha256": "367c5bdf01fce95d4ba26857c6e0dd4267665aa8f8e4844c348e31c97c8ac756",
+    "typed_update_row_counts": [
+      1,
+      0
+    ],
+    "unretained_grant_projection_sha256": "65123c60bd80bcf867cc937e421670ff73ef4c34d7b6f71f94bff45bb9d333a0",
+    "work_attempt": 1,
+    "work_fence": 1,
+    "work_mutation_xid": "779",
+    "worker_pool_backend_closure_observed_before_abort": true
+  },
+  "reviewer": "/root/track_review",
+  "run_id": "ff7a2f88-930e-4392-8ac4-b89c475e6ccc",
+  "schema": "workinants.cloud-p0d-known-work-claim-race-independent-stop-closure.v1",
+  "scope": {
+    "assertion_promotions": 0,
+    "later_finalization_skipped": true,
+    "posture": "D",
+    "step20_active": false,
+    "sticky_child_abort_transport_unknown": true,
+    "whole_race_accepted": false
+  },
+  "source_commit": "87d96fb17a1e961c7cce75e52c0fed0b6897e507",
+  "source_tree": "1ed422201769111ac6fd28e7bf387f27fa31c42a",
+  "verified_committed_sources": 539,
+  "verified_evidence_files": 43,
+  "volume_created_at": "2026-11-29T03:41:46Z"
+}
