@@ -1,0 +1,334 @@
+import { createHash } from "node:crypto";
+import { open } from "node:fs/promises";
+import { stdin, stdout } from "node:process";
+import { pathToFileURL } from "node:url";
+
+export const schema = "workinants.p0d-track-retained-compiled-node.v1";
+const database = "wa_p0c_rehearsal";
+const driverPath = "/run/wa-f0-tools/node_modules/postgres/src/index.js";
+const adapterPath = new URL("./compiled/features/track_subscription_entitlement/application/retain-default-free-track-selection.js", import.meta.url);
+const roles = { runtime: "wa_worker", issuer: "wa_context_issuer" };
+const expectedOutcome = { COMMIT: "already_enrolled", REPLAY: "replay" };
+const appStatuses = new Set(["already_enrolled", "replay", "denied", "unavailable", "rolled_back", "unconfirmed"]);
+const testPolicy = "worker-recovery-core-fixture.v1";
+const cases = ["retained-free", "retained-paid-shape"];
+const isolation = "isolation level read committed";
+const hex = /^[0-9a-f]{64}$/;
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const grantUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const positiveDecimal = /^[1-9][0-9]{0,19}$/;
+const maxGeneration = 9223372036854775807n;
+const minimumEpoch = 1000000000000;
+const maximumEpoch = 10000000000000;
+const rowIdFields = ["command", "effect", "inbox", "enrollment", "attempt"];
+
+class ProofFailure extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+}
+
+function need(value, code) {
+  if (!value) throw new ProofFailure(code);
+}
+
+function exact(value, fields) {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    && Object.keys(value).length === fields.length && fields.every((name) => Object.hasOwn(value, name));
+}
+
+function matches(value, expression) {
+  return typeof value === "string" && expression.test(value);
+}
+
+function epoch(value) {
+  return Number.isSafeInteger(value) && value >= minimumEpoch && value < maximumEpoch;
+}
+
+async function readRequest(stream) {
+  const buffer = Buffer.alloc(1024);
+  let length = 0;
+  let endedLine = false;
+  try {
+    for await (const chunk of stream) {
+      need(Buffer.isBuffer(chunk), "INPUT_FORMAT");
+      for (const byte of chunk) {
+        need(!endedLine, "INPUT_FORMAT");
+        if (byte === 10) {
+          endedLine = true;
+        } else {
+          need(byte >= 32 && byte <= 126 && length < buffer.length, "INPUT_FORMAT");
+          buffer[length++] = byte;
+        }
+      }
+    }
+    need(endedLine && length > 0, "INPUT_FORMAT");
+    try {
+      return JSON.parse(buffer.toString("ascii", 0, length));
+    } catch {
+      throw new ProofFailure("INPUT_FORMAT");
+    }
+  } finally {
+    buffer.fill(0);
+  }
+}
+
+function validateRequest(request) {
+  need(exact(request, ["phase", "case", "worker", "issuer", "lease", "serverMs"])
+    && typeof request.phase === "string" && Object.hasOwn(expectedOutcome, request.phase) && cases.includes(request.case)
+    && matches(request.worker, hex) && matches(request.issuer, hex) && request.worker !== request.issuer
+    && exact(request.lease, ["token", "fence", "expiresAtMs"]) && matches(request.lease.token, hex)
+    && matches(request.lease.fence, positiveDecimal) && BigInt(request.lease.fence) <= maxGeneration
+    && epoch(request.lease.expiresAtMs) && epoch(request.serverMs) && epoch(request.serverMs + 120000), "INPUT_FORMAT");
+  const remaining = request.lease.expiresAtMs - request.serverMs;
+  need(remaining >= 1 && remaining <= 300003, "LEASE_WINDOW_UNCONFIRMED");
+}
+
+function retainedInput(fixture, request, deriveFields) {
+  need(exact(fixture, ["cases"]) && exact(fixture.cases, cases), "FIXTURE_UNCONFIRMED");
+  const spec = fixture.cases[request.case];
+  need(exact(spec, ["context", "input"]) && exact(spec.context, ["principal", "policyVersion", "securityGeneration", "allowedFields"])
+    && exact(spec.context.principal, ["servicePrincipal"]) && spec.context.principal.servicePrincipal === testPolicy
+    && spec.context.policyVersion === testPolicy && spec.context.securityGeneration === "0", "FIXTURE_UNCONFIRMED");
+  const { input: staged } = spec;
+  need(exact(staged, ["lease", "customer", "source", "selection", "rows", "attemptReasonCode"])
+    && exact(staged.lease, ["workId"])
+    && exact(staged.customer, ["variant", "sourceToken", "customerProfileId", "userId", "lifecycle"])
+    && exact(staged.source, ["outboxId", "creationReceiptId", "privacyGeneration"])
+    && exact(staged.selection, ["id", "revision", "subscriptionId", "subscriptionRevision", "planId", "planRevision",
+      "planVersion", "planContentHash", "billingModel", "provider"])
+    && exact(staged.rows, rowIdFields), "FIXTURE_UNCONFIRMED");
+  const { lease, customer, source, selection, rows } = staged;
+  const ids = [lease.workId, customer.customerProfileId, customer.userId, source.outboxId, source.creationReceiptId,
+    selection.id, selection.subscriptionId, selection.planId, ...Object.values(rows)];
+  const free = request.case === "retained-free";
+  need(ids.every((id) => matches(id, uuid))
+    && customer.variant === "customer_buyer_profile.authority_facts.v1" && customer.lifecycle === "active"
+    && customer.sourceToken === "0" && source.privacyGeneration === "0"
+    && selection.revision === "0" && selection.subscriptionRevision === "0" && selection.planRevision === "0"
+    && typeof selection.planVersion === "string" && selection.planVersion.length > 0 && matches(selection.planContentHash, hex)
+    && selection.billingModel === (free ? "free" : "subscription") && selection.provider === (free ? "none" : "manual")
+    && typeof staged.attemptReasonCode === "string" && staged.attemptReasonCode.length > 0, "FIXTURE_UNCONFIRMED");
+  const input = {
+    ...staged,
+    lease: { workId: lease.workId, token: request.lease.token, fence: BigInt(request.lease.fence),
+      expiresAt: new Date(request.lease.expiresAtMs) },
+    customer: { ...customer, asOf: new Date(request.serverMs).toISOString() },
+  };
+  const allowed = spec.context.allowedFields;
+  const derived = deriveFields(input);
+  need(Array.isArray(allowed) && allowed.length === 181 && Array.isArray(derived) && derived.length === allowed.length
+    && allowed.every((field, index) => typeof field === "string" && field.length > 0 && !field.includes("*")
+      && (index === 0 || allowed[index - 1] < field) && derived[index] === field), "EXACT_FIELDS_UNCONFIRMED");
+  return { input, context: {
+    principal: { servicePrincipal: spec.context.principal.servicePrincipal },
+    owner: "track_subscription_entitlement", action: "assignDefaultFreeTrack.v1", purpose: "default_free_enrollment",
+    targetKind: "RuntimeWorkItem", targetId: lease.workId, allowedFields: [...allowed], policyVersion: spec.context.policyVersion,
+    securityGeneration: 0n, sourceGeneration: input.lease.fence, expiresAt: new Date(request.serverMs + 120000),
+  } };
+}
+
+function transaction() {
+  return { backend: null, reads: 0, terminal: [], fulfilled: false, started: false };
+}
+
+function observeBackend(audit, side, rows) {
+  const row = rows[0];
+  need(rows.command === "SELECT" && rows.length === 1 && row?.login === roles[side] && row.role === roles[side]
+    && row.database === database && row.isolation === "read committed" && row.serverAddress === "127.0.0.1/32"
+    && row.serverPort === 5432 && Number.isInteger(row.pid) && row.pid > 0 && row.pid < 2**31
+    && matches(row.xid, positiveDecimal) && typeof row.backendStart === "string" && row.backendStart.length > 0
+    && typeof row.serverStart === "string" && row.serverStart.length > 0, "TRANSACTION_UNCONFIRMED");
+  const state = audit[side];
+  const previous = state.backend;
+  need(!previous || ["pid", "xid", "backendStart", "serverStart"].every((field) => row[field] === previous[field]),
+    "TRANSACTION_UNCONFIRMED");
+  state.backend = row;
+  state.reads += 1;
+}
+
+function observeGrant(audit, rows, values) {
+  const { context, runtime, issuer } = audit;
+  const id = rows[0]?.id;
+  const fields = values[10]?.value;
+  need(runtime.backend && issuer.backend && audit.grant === null && rows.command === "INSERT"
+    && rows.count === 1 && rows.length === 1 && matches(id, grantUuid) && values.length === 17 && values[0] === id
+    && matches(values[1], hex) && values[2] === null && values[3] === context.principal.servicePrincipal
+    && values[4] === roles.runtime && values[5] === context.owner && values[6] === context.action
+    && values[7] === context.purpose && values[8] === context.targetKind && values[9] === context.targetId
+    && Array.isArray(fields) && fields.length === context.allowedFields.length
+    && fields.every((field, index) => field === context.allowedFields[index])
+    && values[11] === context.policyVersion && values[12] === context.securityGeneration.toString()
+    && values[13] === context.sourceGeneration.toString() && values[14] === runtime.backend.pid
+    && values[15] === runtime.backend.xid && values[16] === context.expiresAt.toISOString(), "ISSUER_GRANT_UNCONFIRMED");
+  audit.grant = { id, tokenHash: values[1] };
+}
+
+function tokenDigest(token) {
+  const bytes = Buffer.from(token, "hex");
+  try {
+    return createHash("sha256").update(bytes).digest("hex");
+  } finally {
+    bytes.fill(0);
+  }
+}
+
+async function observeQuery(audit, side, query, parts, bindings) {
+  const sql = parts.join("?").trim().replace(/\s+/g, " ");
+  if (sql.includes('AS "backendStart"') && sql.includes("pg_catalog.pg_stat_activity")) {
+    const rows = await query(parts, ...bindings);
+    observeBackend(audit, side, rows);
+    return rows;
+  }
+  if (side === "issuer") {
+    need(sql.startsWith("INSERT INTO platform.database_action_grant "), "ISSUER_GRANT_UNCONFIRMED");
+    const rows = await query(parts, ...bindings);
+    observeGrant(audit, rows, bindings);
+    return rows;
+  }
+  if (sql.startsWith("SELECT platform_private.bind_request_context(")) {
+    need(audit.binds === 0 && audit.issuer.fulfilled && audit.issuer.terminal.join(",") === "commit"
+      && audit.grant !== null && bindings.length === 1 && matches(bindings[0], hex)
+      && tokenDigest(bindings[0]) === audit.grant.tokenHash, "REQUEST_BIND_UNCONFIRMED");
+    const rows = await query(parts, ...bindings);
+    need(rows.command === "SELECT" && rows.length === 1, "REQUEST_BIND_UNCONFIRMED");
+    audit.binds += 1;
+    return rows;
+  }
+  need(audit.binds === 1 && /^(?:SELECT|WITH|INSERT|UPDATE)\b/i.test(sql), "TRANSACTION_UNCONFIRMED");
+  if (audit.phase === "REPLAY") need(!/^(?:INSERT|UPDATE)\b/i.test(sql), "REPLAY_WRITE_UNCONFIRMED");
+  const rows = await query(parts, ...bindings);
+  if (rows.command === "INSERT" || rows.command === "UPDATE") {
+    need(audit.phase === "COMMIT" && rows.count === 1, "REPLAY_WRITE_UNCONFIRMED");
+    audit.mutations += 1;
+  } else {
+    need(rows.command === "SELECT", "TRANSACTION_UNCONFIRMED");
+  }
+  return rows;
+}
+
+function openPool(createPool, audit, side, password) {
+  const state = audit[side];
+  const raw = createPool({
+    host: "127.0.0.1", port: 5432, database, username: roles[side], password, ssl: false,
+    max: 1, idle_timeout: 0, max_lifetime: 0, connect_timeout: 5, prepare: false, fetch_types: true,
+    onnotice: () => {},
+    connection: { application_name: "wa_p0d_retained_compiled_" + side, TimeZone: "UTC", statement_timeout: 5000,
+      lock_timeout: 1000, idle_in_transaction_session_timeout: 15000 },
+    debug: (_connection, statement) => {
+      const verb = statement.trim().toLowerCase();
+      if (verb === "commit" || verb === "rollback") state.terminal.push(verb);
+    },
+  });
+  let closing;
+  return {
+    async begin(level, work) {
+      need(level === isolation && !state.started, "TRANSACTION_UNCONFIRMED");
+      state.started = true;
+      const result = await raw.begin(level, (tx) => {
+        const observe = (parts, ...bindings) => observeQuery(audit, side, tx, parts, bindings);
+        if (side === "issuer") observe.array = (...parameters) => tx.array(...parameters);
+        return work(observe);
+      });
+      state.fulfilled = true;
+      return result;
+    },
+    end(options) {
+      closing ??= Promise.resolve().then(() => raw.end(options));
+      return closing;
+    },
+  };
+}
+
+function summarize(audit, outcome, input) {
+  const { runtime, issuer } = audit;
+  need(exact(outcome, ["status", "value"]) && outcome.status === expectedOutcome[audit.phase]
+    && exact(outcome.value, ["outcome", "selectionRevision", "receipt"]) && outcome.value.outcome === "already_enrolled"
+    && outcome.value.selectionRevision === "0" && outcome.value.receipt === input.rows.enrollment, "OUTCOME_UNCONFIRMED");
+  need(runtime.reads === 3 && issuer.reads === 2 && runtime.fulfilled && issuer.fulfilled
+    && runtime.terminal.join(",") === "commit" && issuer.terminal.join(",") === "commit"
+    && runtime.backend.pid !== issuer.backend.pid && runtime.backend.xid !== issuer.backend.xid
+    && runtime.backend.serverStart === issuer.backend.serverStart && audit.binds === 1 && audit.grant !== null
+    && (audit.phase === "COMMIT" ? audit.mutations > 0 : audit.mutations === 0), "TRANSACTION_UNCONFIRMED");
+  return {
+    outcome: outcome.status, result: outcome.value,
+    runtime: { pid: runtime.backend.pid, xid: runtime.backend.xid, terminal: "commit" },
+    issuer: { pid: issuer.backend.pid, xid: issuer.backend.xid, terminal: "commit", grant_id: audit.grant.id },
+  };
+}
+
+export async function runRetainedProof(stream, report, createPool, adapter, fixture) {
+  let phase = null;
+  let caseName = null;
+  let details;
+  let failure;
+  let appStatus = null;
+  const pools = [];
+  try {
+    const request = await readRequest(stream);
+    validateRequest(request);
+    phase = request.phase;
+    caseName = request.case;
+    need(typeof createPool === "function" && typeof adapter?.retainedSelectionFields === "function"
+      && typeof adapter?.retainDefaultFreeTrackSelection === "function", "ADAPTER_UNAVAILABLE");
+    const { input, context } = retainedInput(fixture, request, adapter.retainedSelectionFields);
+    const audit = { context, phase, runtime: transaction(), issuer: transaction(), grant: null, binds: 0, mutations: 0 };
+    const runtime = openPool(createPool, audit, "runtime", request.worker);
+    pools.push(runtime);
+    const issuer = openPool(createPool, audit, "issuer", request.issuer);
+    pools.push(issuer);
+    const databaseTarget = { runtime, issuer, runtimeLogin: roles.runtime, expectedDatabase: database };
+    const outcome = await adapter.retainDefaultFreeTrackSelection(databaseTarget, context, input);
+    if (appStatuses.has(outcome?.status)) appStatus = outcome.status;
+    details = {
+      ...summarize(audit, outcome, input),
+      lease: { fence: request.lease.fence, expiresAtMs: request.lease.expiresAtMs },
+      grant_expires_at_ms: context.expiresAt.getTime(),
+    };
+  } catch (error) {
+    failure = error instanceof ProofFailure ? error.code : "UNEXPECTED_FAILURE";
+  }
+  const closures = await Promise.allSettled(pools.map((pool) => pool.end({ timeout: 0 })));
+  const poolsClosed = closures.every((value) => value.status === "fulfilled");
+  if (failure || !poolsClosed) {
+    report({ schema, phase, case: caseName, status: "STOPPED", pools_closed: poolsClosed,
+      code: poolsClosed ? failure : "POOL_CLOSE_UNCONFIRMED", app_status: appStatus,
+      outcome_unconfirmed: pools.length > 0 || !poolsClosed });
+    return 1;
+  }
+  report({ schema, phase, case: caseName, status: "PASS", ...details, pools_closed: true });
+  return 0;
+}
+
+async function loadFixture() {
+  const file = await open(new URL("./fixture.json", import.meta.url), "r");
+  try {
+    const { size } = await file.stat();
+    need(size > 0 && size <= 65536, "FIXTURE_UNCONFIRMED");
+    const raw = await file.readFile();
+    need(raw.length === size, "FIXTURE_UNCONFIRMED");
+    return JSON.parse(raw);
+  } finally {
+    await file.close();
+  }
+}
+
+async function main() {
+  const report = (value) => stdout.write(JSON.stringify(value) + "\n");
+  try {
+    const fixture = await loadFixture();
+    const { default: adapter } = await import(adapterPath);
+    const { default: postgres } = await import(pathToFileURL(driverPath));
+    return await runRetainedProof(stdin, report, postgres, adapter, fixture);
+  } catch (error) {
+    report({ schema, phase: null, case: null, status: "STOPPED", pools_closed: true,
+      code: error instanceof ProofFailure ? error.code : "ENTRY_UNCONFIRMED",
+      app_status: null, outcome_unconfirmed: false });
+    return 1;
+  }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  process.exitCode = await main();
+}

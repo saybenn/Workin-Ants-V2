@@ -1,0 +1,84 @@
+import type { EnrollmentRows, KnownFirstFreeEnrollment } from "./track-enrollment-scope";
+
+export type KnownRetainedFreeTrackSelection = Readonly<{
+  lease: KnownFirstFreeEnrollment["lease"];
+  customer: KnownFirstFreeEnrollment["customer"];
+  source: KnownFirstFreeEnrollment["source"];
+  selection: Readonly<{
+    id: string;
+    revision: "0";
+    subscriptionId: string;
+    subscriptionRevision: "0";
+    planId: string;
+    planRevision: "0";
+    planVersion: string;
+    planContentHash: string;
+    billingModel: "free" | "subscription";
+    provider: "none" | "manual";
+  }>;
+  rows: Pick<EnrollmentRows, "command" | "effect" | "inbox" | "enrollment" | "attempt">;
+  attemptReasonCode: string;
+}>;
+
+const workSelect = [
+  "attemptCount", "createdAt", "effectReceiptId", "fence", "handlerName", "id", "leaseExpiresAt",
+  "leaseTokenHash", "mutationTransactionId", "nextAttemptAt", "outboxMessageId", "semanticWorkKey", "state",
+];
+const outboxSelect = [
+  "aggregateId", "aggregateKind", "causationId", "commandReceiptId", "correctionOfId", "correlationId",
+  "createdAt", "effectiveAt", "id", "kind", "mutationTransactionId", "name", "occurredAt", "ordinal",
+  "payload", "payloadHash", "payloadSchemaId", "producerOwner", "schemaVersion", "sourceGeneration", "sourceRevision",
+];
+const commandInsert = [
+  "fingerprint", "id", "operation", "ownerModuleId", "resultBody", "resultDigest", "resultSchemaId",
+  "resultSchemaVersion", "semanticKey", "sourceRevision", "state", "subjectScope",
+];
+const effectInsert = [
+  "commandReceiptId", "committedAt", "fence", "fingerprint", "id", "operation", "ownerModuleId",
+  "resultHash", "resultSchemaId", "semanticEffectKey", "sourceRevision", "state", "subjectScope",
+];
+const inboxInsert = ["consumerOwner", "effectReceiptId", "handlerName", "id", "outboxMessageId", "payloadHash"];
+const attemptInsert = ["attemptNumber", "fence", "finishedAt", "id", "reasonCode", "result", "startedAt", "workItemId", "workerId"];
+const enrollmentFields = [
+  "effectReceiptId", "fingerprint", "id", "profileId", "resultCode", "selectionId", "selectionRevision",
+  "semanticKey", "sourceCreationRevision", "sourceOwner", "track", "userId",
+];
+const typedSubject = ["candidateProfileId", "customerProfileId", "id", "professionalProfileId", "track", "userId"];
+
+const fields = (model: string, id: string, verb: string, keys: readonly string[]) =>
+  keys.map((key) => `${model}/${id}/${verb}/${key}`);
+const withTimestamps = (keys: readonly string[]) => [...keys, "createdAt", "mutationTransactionId"];
+
+/** Exact Worker field capabilities from the retained-selection candidate. */
+export function retainedSelectionFields({ rows, lease, source, customer, selection }: KnownRetainedFreeTrackSelection): string[] {
+  return [
+    `CustomerProfile/${customer.customerProfileId}/revision/${customer.sourceToken}`,
+    ...fields("RuntimeWorkItem", lease.workId, "SELECT", workSelect),
+    ...fields("RuntimeWorkItem", lease.workId, "UPDATE", ["@row", "effectReceiptId"]),
+    `RuntimeWorkItem/${lease.workId}/revision/${lease.fence}`,
+    `RuntimeWorkItem/${lease.workId}/command/${rows.command}`,
+    `RuntimeWorkItem/${lease.workId}/effect/${rows.effect}`,
+    ...fields("RuntimeOutboxMessage", source.outboxId, "SELECT", outboxSelect),
+    ...fields("RuntimeCommandReceipt", rows.command, "INSERT", commandInsert),
+    ...fields("RuntimeCommandReceipt", rows.command, "SELECT", withTimestamps(commandInsert)),
+    ...fields("RuntimeCommandReceipt", rows.command, "UPDATE", ["@row", "resultBody", "resultDigest", "state"]),
+    ...fields("RuntimeEffectReceipt", rows.effect, "INSERT", effectInsert),
+    ...fields("RuntimeEffectReceipt", rows.effect, "SELECT", withTimestamps(effectInsert)),
+    `RuntimeEffectReceipt/${rows.effect}/revision/${lease.fence}`,
+    ...fields("RuntimeInboxReceipt", rows.inbox, "INSERT", inboxInsert),
+    ...fields("RuntimeInboxReceipt", rows.inbox, "SELECT", withTimestamps(inboxInsert)),
+    ...fields("RuntimeAttempt", rows.attempt, "INSERT", attemptInsert),
+    ...fields("TrackEnrollmentReceipt", rows.enrollment, "INSERT", enrollmentFields),
+    ...fields("TrackEnrollmentReceipt", rows.enrollment, "SELECT", enrollmentFields),
+    ...fields("TrackBaseSelection", selection.id, "SELECT", [...typedSubject, "revision", "sourceGeneration", "subscriptionId"]),
+    `TrackBaseSelection/${selection.id}/revision/${selection.revision}`,
+    ...fields("TrackSubscription", selection.subscriptionId, "SELECT", [
+      ...typedSubject, "currentPeriodEnd", "currentPeriodStart", "endedAt", "planId", "provider", "revision", "status",
+    ]),
+    `TrackSubscription/${selection.subscriptionId}/revision/${selection.subscriptionRevision}`,
+    ...fields("TrackPlan", selection.planId, "SELECT", ["billingModel", "contentHash", "id", "key", "revision", "status", "track", "version"]),
+    `TrackPlan/${selection.planId}/revision/${selection.planRevision}`,
+    `TrackPlan/${selection.planId}/version/${selection.planVersion}`,
+    `TrackPlan/${selection.planId}/contentHash/${selection.planContentHash}`,
+  ].sort();
+}

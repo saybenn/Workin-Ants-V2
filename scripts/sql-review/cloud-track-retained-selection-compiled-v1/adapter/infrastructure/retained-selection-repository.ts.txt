@@ -1,0 +1,186 @@
+import type { OwnerQuery } from "../../../server/platform/persistence/owner-transaction";
+import { readCommandReceipt, type CommandIdentity } from "../../../server/platform/runtime/command-receipts";
+import { enrollmentCommand, readExactIntent, readLiveWork } from "./track-enrollment-repository";
+import { customerOwner, enrollmentAction, enrollmentResultSchema, trackOwner } from "./track-enrollment-scope";
+import type { KnownRetainedFreeTrackSelection } from "./retained-selection-scope";
+
+export type RetainedSelectionResult = Readonly<{ outcome: "already_enrolled"; selectionRevision: "0"; receipt: string }>;
+
+// The pinned first-Free repository reads only these input fields in the three shared helpers.
+// Use the same restricted Work/intent checks without constructing a first-enrollment catalog or insert IDs.
+export const readRetainedWork = readLiveWork as (
+  query: OwnerQuery, input: Pick<KnownRetainedFreeTrackSelection, "lease" | "source">, semanticKey: string,
+) => ReturnType<typeof readLiveWork>;
+export const readRetainedIntent = readExactIntent as (
+  query: OwnerQuery, input: Pick<KnownRetainedFreeTrackSelection, "customer" | "source">, semanticKey: string,
+) => ReturnType<typeof readExactIntent>;
+export const retainedSelectionCommand = enrollmentCommand as (
+  input: { customer: KnownRetainedFreeTrackSelection["customer"]; rows: { command: string } },
+  semanticKey: string, fingerprint: string,
+) => ReturnType<typeof enrollmentCommand>;
+
+const resultSchema = { id: enrollmentResultSchema, version: "1" };
+const sha256 = /^[0-9a-f]{64}$/;
+
+export async function readCurrentSelection(
+  query: OwnerQuery,
+  { customer, source, selection }: KnownRetainedFreeTrackSelection,
+): Promise<boolean> {
+  const rows = await query`
+    SELECT b.id::text AS selection_id
+    FROM app.track_base_selection b
+    JOIN app.track_subscriptions s ON s.id = b.subscription_id
+    JOIN app.track_plans p ON p.id = s.plan_id
+    WHERE b.id = ${selection.id}::uuid AND s.id = ${selection.subscriptionId}::uuid
+      AND p.id = ${selection.planId}::uuid AND b.user_id = ${customer.userId}::uuid
+      AND b.customer_profile_id = ${customer.customerProfileId}::uuid AND b.track = 'customer'
+      AND s.user_id = b.user_id AND s.customer_profile_id = b.customer_profile_id AND s.track = b.track
+      AND b.candidate_profile_id IS NULL AND b.professional_profile_id IS NULL
+      AND s.candidate_profile_id IS NULL AND s.professional_profile_id IS NULL
+      AND b.revision = ${selection.revision}::bigint AND b.source_generation = ${source.privacyGeneration}::bigint
+      AND s.revision = ${selection.subscriptionRevision}::bigint AND s.status IN ('active', 'trialing')
+      AND s.provider::text = ${selection.provider} AND s.ended_at IS NULL
+      AND ((s.provider = 'none' AND s.current_period_start IS NULL AND s.current_period_end IS NULL)
+        OR (s.provider = 'manual' AND s.current_period_start <= pg_catalog.clock_timestamp()
+          AND s.current_period_end > pg_catalog.clock_timestamp()))
+      AND p.track = b.track AND p.status = 'active' AND p.revision = ${selection.planRevision}::bigint
+      AND p.billing_model::text = ${selection.billingModel} AND p.version = ${selection.planVersion}
+      AND p.content_hash = ${selection.planContentHash}
+  `;
+  return rows.length === 1 && rows[0]?.selection_id === selection.id;
+}
+
+function resultFor({ rows, selection }: KnownRetainedFreeTrackSelection): RetainedSelectionResult {
+  return { outcome: "already_enrolled", selectionRevision: selection.revision, receipt: rows.enrollment };
+}
+
+async function effectMatches(query: OwnerQuery, input: KnownRetainedFreeTrackSelection, requireLink: boolean) {
+  const rows = await query`
+    SELECT platform_private.worker_effect_matches(
+      ${input.lease.workId}::uuid, ${input.rows.effect}::uuid, ${requireLink}::boolean
+    ) AS exact_match
+  `;
+  return rows.length === 1 && rows[0]?.exact_match === true;
+}
+
+export async function readAttachedSelection(
+  query: OwnerQuery,
+  input: KnownRetainedFreeTrackSelection,
+  command: CommandIdentity,
+): Promise<RetainedSelectionResult | undefined> {
+  if (!await effectMatches(query, input, true)) return undefined;
+
+  const recorded = await readCommandReceipt(query, command, resultSchema, input.customer.sourceToken);
+  if (recorded.status !== "committed" || typeof recorded.body !== "object"
+      || recorded.body === null || Array.isArray(recorded.body)) return undefined;
+  const body = recorded.body as Record<string, unknown>;
+  const expected = resultFor(input);
+  if (Object.keys(body).length !== 3 || body.outcome !== expected.outcome
+      || body.selectionRevision !== expected.selectionRevision || body.receipt !== expected.receipt) return undefined;
+
+  const { customer, rows, selection, source } = input;
+  const proof = await query`
+    SELECT e.id::text
+    FROM platform.runtime_effect_receipt e
+    JOIN platform.runtime_command_receipt c ON c.id = e.command_receipt_id
+    JOIN platform.runtime_inbox_receipt i ON i.effect_receipt_id = e.id
+    JOIN app.track_enrollment_receipt r ON r.effect_receipt_id = e.id
+    WHERE e.id = ${rows.effect}::uuid AND c.id = ${rows.command}::uuid
+      AND e.source_revision = 0 AND e.result_schema_id = ${enrollmentResultSchema}
+      AND e.result_hash = c.result_digest AND c.result_body->>'receipt' = r.id::text
+      AND i.id = ${rows.inbox}::uuid AND i.outbox_message_id = ${source.outboxId}::uuid
+      AND i.payload_hash = ${command.fingerprint}
+      AND r.id = ${rows.enrollment}::uuid AND r.user_id = ${customer.userId}::uuid
+      AND r.track = 'customer' AND r.profile_id = ${customer.customerProfileId}::uuid
+      AND r.source_owner = ${customerOwner} AND r.source_creation_revision = 0
+      AND r.selection_id = ${selection.id}::uuid AND r.selection_revision = ${selection.revision}::bigint
+      AND r.result_code = 'already_enrolled' AND r.semantic_key = ${command.semanticKey}
+      AND r.fingerprint = ${command.fingerprint}
+  `;
+  return proof.length === 1 && proof[0]?.id === rows.effect ? expected : undefined;
+}
+
+type LiveWork = NonNullable<Awaited<ReturnType<typeof readLiveWork>>>;
+
+export async function writeRetainedSelectionReceipt(
+  query: OwnerQuery,
+  input: KnownRetainedFreeTrackSelection,
+  command: CommandIdentity,
+  work: LiveWork,
+  worker: string,
+): Promise<RetainedSelectionResult> {
+  const { rows, lease, source, customer, selection, attemptReasonCode } = input;
+  const result = resultFor(input);
+  const pending = await query`
+    INSERT INTO platform.runtime_command_receipt (
+      id, owner_module_id, operation, subject_scope, semantic_key, fingerprint, state, source_revision,
+      result_schema_id, result_schema_version, result_digest, result_body
+    ) VALUES (
+      ${command.receiptId}::uuid, ${trackOwner}, ${enrollmentAction}, ${command.subjectScope}, ${command.semanticKey},
+      ${command.fingerprint}, 'pending', 0, ${enrollmentResultSchema}, '1', NULL, NULL
+    ) RETURNING id::text
+  `;
+  if (pending.length !== 1 || pending[0]?.id !== rows.command) throw new Error("unconfirmed_retained_command");
+
+  const committed = await query`
+    WITH result AS (SELECT ${JSON.stringify(result)}::text::jsonb AS body)
+    UPDATE platform.runtime_command_receipt AS c
+    SET state = 'committed', result_body = result.body,
+        result_digest = pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(result.body::text, 'UTF8')), 'hex')
+    FROM result
+    WHERE c.id = ${command.receiptId}::uuid AND c.state = 'pending'
+    RETURNING c.id::text, c.result_digest::text
+  `;
+  const digest = committed[0]?.result_digest;
+  if (committed.length !== 1 || committed[0]?.id !== rows.command || typeof digest !== "string" || !sha256.test(digest)) {
+    throw new Error("unconfirmed_retained_result");
+  }
+
+  await query`
+    INSERT INTO platform.runtime_effect_receipt (
+      id, command_receipt_id, owner_module_id, operation, subject_scope, semantic_effect_key, fingerprint, state,
+      source_revision, fence, result_schema_id, result_hash, committed_at
+    ) VALUES (
+      ${rows.effect}::uuid, ${rows.command}::uuid, ${trackOwner}, ${enrollmentAction}, ${command.subjectScope},
+      ${command.semanticKey}, ${command.fingerprint}, 'committed', 0, ${lease.fence.toString()}::bigint,
+      ${enrollmentResultSchema}, ${digest}, pg_catalog.clock_timestamp()
+    )
+  `;
+  await query`
+    INSERT INTO platform.runtime_inbox_receipt (id, outbox_message_id, consumer_owner, handler_name, payload_hash, effect_receipt_id)
+    VALUES (${rows.inbox}::uuid, ${source.outboxId}::uuid, ${trackOwner}, ${enrollmentAction},
+            ${command.fingerprint}, ${rows.effect}::uuid)
+  `;
+  if (!await effectMatches(query, input, false)) throw new Error("unconfirmed_retained_effect");
+
+  const linked = await query`
+    UPDATE platform.runtime_work_item
+    SET effect_receipt_id = ${rows.effect}::uuid
+    WHERE id = ${lease.workId}::uuid AND outbox_message_id = ${source.outboxId}::uuid
+      AND state = 'leased' AND fence = ${lease.fence.toString()}::bigint AND effect_receipt_id IS NULL
+      AND lease_expires_at > pg_catalog.clock_timestamp()
+      AND platform_private.lease_secret_matches(lease_token_hash::text)
+    RETURNING id::text
+  `;
+  if (linked.length !== 1 || linked[0]?.id !== lease.workId) throw new Error("unconfirmed_retained_link");
+
+  await query`
+    INSERT INTO app.track_enrollment_receipt (
+      id, user_id, track, profile_id, source_owner, source_creation_revision, selection_id, selection_revision,
+      semantic_key, fingerprint, result_code, effect_receipt_id
+    ) VALUES (
+      ${rows.enrollment}::uuid, ${customer.userId}::uuid, 'customer', ${customer.customerProfileId}::uuid, ${customerOwner},
+      0, ${selection.id}::uuid, ${selection.revision}::bigint, ${command.semanticKey}, ${command.fingerprint},
+      'already_enrolled', ${rows.effect}::uuid
+    )
+  `;
+  await query`
+    INSERT INTO platform.runtime_attempt (id, work_item_id, attempt_number, fence, worker_id, result, reason_code, started_at, finished_at)
+    VALUES (
+      ${rows.attempt}::uuid, ${lease.workId}::uuid, ${work.attemptCount}::integer, ${lease.fence.toString()}::bigint,
+      ${worker}, 'committed', ${attemptReasonCode}, ${work.startedAt}::timestamptz, pg_catalog.clock_timestamp()
+    )
+  `;
+  if (!await readAttachedSelection(query, input, command)) throw new Error("unconfirmed_retained_selection");
+  return result;
+}

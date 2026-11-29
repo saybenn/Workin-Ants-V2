@@ -1,0 +1,92 @@
+import {
+  OwnerTransactionFailure, runOwnerTransaction, type DatabaseActionContext, type OwnerDatabase,
+} from "../../../server/platform/persistence/owner-transaction";
+import {
+  readAttachedSelection, readCurrentSelection, readRetainedIntent, readRetainedWork,
+  retainedSelectionCommand, writeRetainedSelectionReceipt, type RetainedSelectionResult,
+} from "../infrastructure/retained-selection-repository";
+import { retainedSelectionFields, type KnownRetainedFreeTrackSelection } from "../infrastructure/retained-selection-scope";
+import { customerOwner, enrollmentAction, enrollmentPurpose, trackOwner } from "../infrastructure/track-enrollment-scope";
+
+export { retainedSelectionFields };
+export type { KnownRetainedFreeTrackSelection };
+
+export type RetainedSelectionOutcome =
+  | { status: "already_enrolled" | "replay"; value: RetainedSelectionResult }
+  | { status: "denied" | "unavailable" | "rolled_back" | "unconfirmed" };
+
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const key = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const sha256 = /^[0-9a-f]{64}$/;
+const maxGeneration = BigInt("9223372036854775807");
+
+function acceptsKnownInput({ lease, customer, source, selection, rows, attemptReasonCode }: KnownRetainedFreeTrackSelection) {
+  const ids = [lease.workId, customer.customerProfileId, customer.userId, source.outboxId, source.creationReceiptId,
+    selection.id, selection.subscriptionId, selection.planId, rows.command, rows.effect, rows.inbox, rows.enrollment, rows.attempt];
+  const approvedShape = (selection.billingModel === "free" && selection.provider === "none")
+    || (selection.billingModel === "subscription" && selection.provider === "manual");
+  return ids.every((id) => typeof id === "string" && uuid.test(id)) && new Set(ids).size === ids.length
+    && customer.variant === "customer_buyer_profile.authority_facts.v1" && customer.lifecycle === "active"
+    && customer.sourceToken === "0" && source.privacyGeneration === "0"
+    && typeof customer.asOf === "string" && Number.isFinite(Date.parse(customer.asOf))
+    && selection.revision === "0" && selection.subscriptionRevision === "0" && selection.planRevision === "0"
+    && typeof selection.planVersion === "string" && key.test(selection.planVersion)
+    && typeof selection.planContentHash === "string" && sha256.test(selection.planContentHash) && approvedShape
+    && typeof attemptReasonCode === "string" && key.test(attemptReasonCode)
+    && typeof lease.fence === "bigint" && lease.fence > BigInt(0) && lease.fence <= maxGeneration
+    && typeof lease.token === "string" && sha256.test(lease.token)
+    && lease.expiresAt instanceof Date && Number.isFinite(lease.expiresAt.getTime());
+}
+
+/** Known existing Customer selection under the reviewed three-migration Track candidate and a live Work lease. */
+export async function retainDefaultFreeTrackSelection(
+  database: OwnerDatabase,
+  context: DatabaseActionContext,
+  input: KnownRetainedFreeTrackSelection,
+): Promise<RetainedSelectionOutcome> {
+  if (!acceptsKnownInput(input) || database.runtimeLogin !== "wa_worker" || !("servicePrincipal" in context.principal)
+      || !key.test(context.principal.servicePrincipal) || context.owner !== trackOwner || context.action !== enrollmentAction
+      || context.purpose !== enrollmentPurpose || context.targetKind !== "RuntimeWorkItem"
+      || context.targetId !== input.lease.workId || context.sourceGeneration !== input.lease.fence) return { status: "denied" };
+
+  const known = {
+    lease: { ...input.lease, expiresAt: new Date(input.lease.expiresAt) },
+    customer: { ...input.customer },
+    source: { ...input.source },
+    selection: { ...input.selection },
+    rows: { ...input.rows },
+    attemptReasonCode: input.attemptReasonCode,
+  };
+  const expectedFields = retainedSelectionFields(known);
+  if (context.allowedFields.length !== expectedFields.length
+      || !expectedFields.every((field, index) => context.allowedFields[index] === field)) return { status: "denied" };
+
+  const { lease, customer, source, rows } = known;
+  const semanticKey = `${customerOwner}/${customer.customerProfileId}/default-free-enrollment/v1`;
+  const worker = context.principal.servicePrincipal;
+  try {
+    return await runOwnerTransaction<RetainedSelectionOutcome>(database, context, async (query) => {
+      const work = await readRetainedWork(query, { lease, source }, semanticKey);
+      if (!work) return { status: "unavailable" };
+      const fingerprint = await readRetainedIntent(query, { customer, source }, semanticKey);
+      if (!fingerprint) return { status: "unavailable" };
+
+      const command = retainedSelectionCommand({ customer, rows: { command: rows.command } }, semanticKey, fingerprint);
+      if (work.effectReceiptId !== null) {
+        if (work.effectReceiptId !== rows.effect) return { status: "unavailable" };
+        const value = await readAttachedSelection(query, known, command);
+        return value ? { status: "replay", value } : { status: "unavailable" };
+      }
+      if (!await readCurrentSelection(query, known)) return { status: "unavailable" };
+
+      const value = await writeRetainedSelectionReceipt(query, known, command, work, worker);
+      return { status: "already_enrolled", value };
+    });
+  } catch (error) {
+    if (!(error instanceof OwnerTransactionFailure)) throw error;
+    if (error.code === "context_denied") return { status: "denied" };
+    if (error.code === "commit_unconfirmed") return { status: "unconfirmed" };
+    if (error.code === "rolled_back") return { status: "rolled_back" };
+    return { status: "unavailable" };
+  }
+}
