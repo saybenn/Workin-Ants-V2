@@ -1,0 +1,55 @@
+{
+  "bindings": {
+    "all_sources_sha256": "6b913f272fe1dc5b6e574e80fd071dcda4cd3460cce8e5479de75c72630d3323",
+    "driver_sha256": "dc0924068d659b4b1090eb57afbf22f573f8c320de228a6a8049542ee4708381",
+    "nested_plan_sha256": "b51f3ad9286f36e81d6b8c5395498ec2586fecfcd0506798d9a3cd5f21320feb",
+    "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+    "operation_run_id": "4f3885b5-fb98-4a5f-8194-416078c3a8c3",
+    "packet_sha256": "87118d811f7b8c85b253b2ae3234f747b761d1354b049211c45336d7db849484",
+    "prior_work_acceptance_sha256": "25b706e727eacf8304ce38dfafabd351875ae7a2ca8f4b2e2691d929d0ceabc8",
+    "runtime_files": {
+      "claim-race.mjs": {
+        "bytes": 10259,
+        "sha256": "135ee612aee3731c4adf91992447607b674ee429b83572f303b61cf66ea65504"
+      },
+      "compiled/fixture/fixture.js": {
+        "bytes": 32540,
+        "sha256": "c509c3020e3ea56d47c06e47e96cf678f746d6e14cfda64ba7ecd5b78910862e"
+      },
+      "compiled/package.json": {
+        "bytes": 35,
+        "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+      },
+      "compiled/server/platform/persistence/owner-transaction.js": {
+        "bytes": 9946,
+        "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+      },
+      "compiled/server/platform/runtime/work-leases.js": {
+        "bytes": 8671,
+        "sha256": "2b36dec832364d3818f74d6baab8024a11508e0bcd5b5d67ffa7884d32db17a9"
+      },
+      "known-work-claim-race-child.mjs": {
+        "bytes": 12413,
+        "sha256": "f4830950c22026b06769054906b538cd842ee82550bfd13d4d0df397c0ad1c59"
+      },
+      "worker-fixture.json": {
+        "bytes": 5940,
+        "sha256": "b8d19e25202fc0e71cf083fb9c66fe1059653be0b7d21cabc8ac8569b97f8c1b"
+      }
+    },
+    "source_archive_sha256": "6ca7cc2e42079c8010ef7bfa59135af6053ee965afa54453e2de90419769b7ae",
+    "source_commit": "94c93e41cfd69e28bdb1805c1f3901201de11dbc",
+    "source_tree": "3aac9df2a4f4e78718997f408c346fe2263322de",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/age_review",
+  "schema": "workinants.cloud-p0d-known-work-claim-race-source-review.v1",
+  "scopes": [
+    "accepted_work_owner_source8_known_setup_and_exact_claim_0_fields",
+    "two_unchanged_compiled_claim_calls_two_bound_backend_pairs_before_update",
+    "one_fence_1_winner_and_one_zero_row_refusal",
+    "two_grants_one_work_delta_full42_native_full8"
+  ],
+  "source_author": "/root"
+}

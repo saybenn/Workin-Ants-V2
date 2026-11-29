@@ -1,0 +1,24 @@
+{
+  "cleanup_verified": true,
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_status": "PASS_FINITE_KNOWN_WORK_TWO_CLAIM_OVERLAP_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "8e5bcf61f82e168279edd2ffcd888bf3651cbdd95ad9bb6c66e75ce54abd13db",
+  "packet_sha256": "87118d811f7b8c85b253b2ae3234f747b761d1354b049211c45336d7db849484",
+  "persistence_failure": false,
+  "phase_sha256": {
+    "CLAIM": "aeb628e0334bc0d85e9e1fc9b15e9c87f283bf0216eaabe7d02dbcdc2d63091c",
+    "FINISH": "a95fc71f3dd68e3348f91eb3231fa2b0186464b12bfe434ddc161f7db2341cd6",
+    "INIT": "97c5765cd68cd532003ba01072acac6c2af11ca68b969b8cd1b6c92e43deb7d1",
+    "SCHEDULE": "0253208028141a2e31a1792a2b25289de805169e01b4dcdba4ec097651cc6b02",
+    "SOURCE": "ddc17a5122cadf92f8214455860040efd20e4ab46444de5c0f7f57cf79938abe"
+  },
+  "recorded_at_utc": "2026-11-29T03:51:46.058925+00:00",
+  "run_id": "4f3885b5-fb98-4a5f-8194-416078c3a8c3",
+  "source_commit": "94c93e41cfd69e28bdb1805c1f3901201de11dbc",
+  "source_tree": "3aac9df2a4f4e78718997f408c346fe2263322de",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

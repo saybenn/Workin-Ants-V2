@@ -1,0 +1,55 @@
+{
+  "issuer_overlap": true,
+  "lease": {
+    "deadline_ms": 1795924294518,
+    "fence": 1,
+    "lease_digest_sha256": "7cb5b473191f00dfcb8ff1e3b76a66ae3d8d1cda35496523e009fa805d20dcc3"
+  },
+  "outcome": "single_winner",
+  "participants": [
+    {
+      "issuer": {
+        "grant_id": "0fecd23d-583e-4418-bc8e-0350b818ce9a",
+        "pid": 1677,
+        "terminal": "commit",
+        "xid": "780"
+      },
+      "label": "first",
+      "lease": {
+        "deadline_ms": 1795924294518,
+        "fence": 1,
+        "lease_digest_sha256": "7cb5b473191f00dfcb8ff1e3b76a66ae3d8d1cda35496523e009fa805d20dcc3"
+      },
+      "outcome": "claimed",
+      "runtime": {
+        "pid": 1675,
+        "terminal": "commit",
+        "xid": "778"
+      },
+      "update_rows": 1
+    },
+    {
+      "issuer": {
+        "grant_id": "1911bab1-45e5-4e73-8d11-77e5b1c9a230",
+        "pid": 1678,
+        "terminal": "commit",
+        "xid": "781"
+      },
+      "label": "second",
+      "lease": null,
+      "outcome": "unavailable",
+      "runtime": {
+        "pid": 1676,
+        "terminal": "commit",
+        "xid": "779"
+      },
+      "update_rows": 0
+    }
+  ],
+  "phase": "CLAIM",
+  "pools_closed": true,
+  "preupdate_both": true,
+  "schema": "workinants.p0d-known-work-claim-race-node.v1",
+  "sequence": 3,
+  "status": "PHASE_PASS"
+}

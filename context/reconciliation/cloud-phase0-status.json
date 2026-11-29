@@ -49,6 +49,8 @@
     "known_work_lease_runtime_qualification": "PASS_FINITE_KNOWN_LEASE_CLAIM_RENEW_EXPIRY_RECLAIM",
     "known_work_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/work-d09e3bd8/acceptance.json",
     "known_work_claim_race_stopped_run": "context/reconciliation/cloud-phase0-evidence/2026-11-27/work-claim-race-stop-ff7a2f88/independent-stop-closure.json",
+    "known_work_claim_race_runtime_qualification": "PASS_FINITE_KNOWN_WORK_TWO_CLAIM_OVERLAP_ONLY",
+    "known_work_claim_race_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/work-claim-race-4f3885b5/acceptance.json",
     "restart_and_terminal_receipt_assessment": "context/reconciliation/cloud-phase0-evidence/2026-11-27/p0d-bounded-entry/restart-terminal-read-assessment.json",
     "restart_and_terminal_receipt_proposal": "context/reconciliation/p0d-customer-default-free-recovery-decision.md",
     "restart_and_terminal_receipt_registration": "REQUIRES_OWNER_AND_ROLE_APPROVAL",

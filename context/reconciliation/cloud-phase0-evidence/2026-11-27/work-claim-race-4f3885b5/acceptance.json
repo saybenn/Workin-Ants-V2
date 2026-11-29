@@ -1,0 +1,220 @@
+{
+  "assertion_promotions": 0,
+  "cleanup_verified": true,
+  "container_id": "6a0dfe999b3d61f73ab2c70804864672bcbbae71c5394dac5e3d3744ce8c0090",
+  "decision": "EXACT_FINITE_KNOWN_WORK_TWO_CLAIM_OVERLAP_AND_OWNED_CLEANUP_VERIFIED",
+  "file_sha256": {
+    "attempt.json": "272b346751b874cf3347dbc850c35ef76f73e55cde863a2039e4c83123cbd5e4",
+    "created-container.json": "d66df0062cce3921df19bb27c935cde0d0950d44dbd5cbba2c4edd58a086b68d",
+    "created-volume.json": "f9a301fb0da4e5871552bb2b458bc8df404b7852416d2681f0d254abcf4f3a78",
+    "evidence/initial-acl-preflight.json": "9c4512f14956c11adbc1f7182bcba9f43baac2025a3f4d5e874e06b02815ba66",
+    "evidence/initial-after-noop-fingerprints.json": "5e3843ff52fd27b10df8a058d8cf9811d3bda10ff921dde9c5dd57f65720d246",
+    "evidence/initial-before-noop-fingerprints.json": "5e3843ff52fd27b10df8a058d8cf9811d3bda10ff921dde9c5dd57f65720d246",
+    "evidence/initial-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/initial-ledger-comparison.json": "186c66c9722277ab9097dd7721d2e14ed94fc4e41879631c64bbaa4500542169",
+    "evidence/initial-ledger-evidence.json": "45f81237940867f57c0630b17487327b0a68a85e09b701baef6dac26fb7c494c",
+    "evidence/initial-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/initial-ledger-registration.json": "acf44bdf391f47a2876f2b449ed95b5deaf4e9c53572247ba3d211aeb58b29b6",
+    "evidence/initial-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-after-oracle.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-oracle-closure.json": "37600f840b4c617ff853558baa8902773e645ce937e2f19318513649c29ab112",
+    "evidence/initial-oracle-evidence.json": "f85292f21cf47955189f692bc867b1701f8fcfb904a6ce8973e50bd242c4cef5",
+    "evidence/initial-oracle-preflight.json": "cef8ce63dddadfc4dda47ffa928cd942e97a0639a213d5383e0dcb032c64bfc5",
+    "evidence/initial-oracle-results.json": "c0997279c5d95544aeb998da487ea4771bab08238a36e8d63ff2a62378c2c14a",
+    "evidence/initial-text-preflight.json": "6a211a9dc2c830d3e8efaa0f2b385082444a537ad0b7c0a0d9ea72b2c773465a",
+    "evidence/noop-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/noop-known-work-after-fingerprints.json": "5e3843ff52fd27b10df8a058d8cf9811d3bda10ff921dde9c5dd57f65720d246",
+    "evidence/noop-known-work-claim-node.json": "aeb628e0334bc0d85e9e1fc9b15e9c87f283bf0216eaabe7d02dbcdc2d63091c",
+    "evidence/noop-known-work-claim-observation.json": "62e2b58853a94eaafb422d75df1f200e9f860f5dc953a6b2274515d8e80e3fc9",
+    "evidence/noop-known-work-claim-readback.json": "0aae9142f1b0f261937e9ff2bd8c8dc7891a8c4646f6ab50c62fc0689234274b",
+    "evidence/noop-known-work-finish-node.json": "a95fc71f3dd68e3348f91eb3231fa2b0186464b12bfe434ddc161f7db2341cd6",
+    "evidence/noop-known-work-finish-observation.json": "6d78cbf7c8671994f02ffcb8534130216e0668e8c456f99af2902939f88546e8",
+    "evidence/noop-known-work-finish-readback.json": "7159ad7ac1fb0c184d8a18ca60253b97395be84d3305e561824fcb4a6a43ba5c",
+    "evidence/noop-known-work-init-node.json": "97c5765cd68cd532003ba01072acac6c2af11ca68b969b8cd1b6c92e43deb7d1",
+    "evidence/noop-known-work-init-observation.json": "5744eff88fd9f7a98d567cdd7aa6dd6fc97106dee62e086bc1e9babfe9420474",
+    "evidence/noop-known-work-init-readback.json": "0c852dc0ee4a9a51c50bc7660066bbfef471fe61033b3e6a8ad2cf9f47d460ee",
+    "evidence/noop-known-work-ledger.json": "45f81237940867f57c0630b17487327b0a68a85e09b701baef6dac26fb7c494c",
+    "evidence/noop-known-work-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-work-native-after-seed.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-work-native-after.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-work-schedule-node.json": "0253208028141a2e31a1792a2b25289de805169e01b4dcdba4ec097651cc6b02",
+    "evidence/noop-known-work-schedule-observation.json": "cd6b8a0a1eb1b4ff037ddabfdf4ec901589792b6889fa6717a8254b426cbe4ac",
+    "evidence/noop-known-work-schedule-readback.json": "426a13a3e7351062ee549a4ab567120da928ffe88761f3412f3423fda3eddd0a",
+    "evidence/noop-known-work-seeded-observation.json": "52fc5fb5a33ecb586cde4dd45c07965b860cecbc619fd08ec1e34ab776358599",
+    "evidence/noop-known-work-seeded-readback.json": "28aef87dede60b29432edd88a5ae10ea9314f5746c67d52f359c2f12d1769418",
+    "evidence/noop-known-work-source-node.json": "ddc17a5122cadf92f8214455860040efd20e4ab46444de5c0f7f57cf79938abe",
+    "evidence/noop-known-work-source-observation.json": "bdd0c637c98763e657d3e6c82178f255499296db51851270a82b475cce5269f5",
+    "evidence/noop-known-work-source-readback.json": "f740383028de9748a6a5c5f39013b832524eabae4c823b9fab1ec3a56defde80",
+    "evidence/noop-known-work-unborn-observation.json": "86d161d8c0aff9d638c447bc5cbac87097cfec9c40c7bcf3d7f90d455a3d3b0c",
+    "evidence/noop-known-work-unborn-readback.json": "05a19f166751bf6980710c66aadc6f33eeca9f8739b3e84ca614c475b5c26cc6",
+    "evidence/noop-ledger-comparison.json": "186c66c9722277ab9097dd7721d2e14ed94fc4e41879631c64bbaa4500542169",
+    "evidence/noop-ledger-evidence.json": "45f81237940867f57c0630b17487327b0a68a85e09b701baef6dac26fb7c494c",
+    "evidence/noop-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/noop-ledger-registration.json": "acf44bdf391f47a2876f2b449ed95b5deaf4e9c53572247ba3d211aeb58b29b6",
+    "evidence/noop-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-ledger-evidence.json": "45f81237940867f57c0630b17487327b0a68a85e09b701baef6dac26fb7c494c",
+    "evidence/pre-activation-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/run-evidence.json": "8e5bcf61f82e168279edd2ffcd888bf3651cbdd95ad9bb6c66e75ce54abd13db",
+    "evidence/two-history-results.json": "a3425cb5d8ba3608ca3601119550b4241e9c3d17dad72693edcf8c07daa0bd53",
+    "independent-closure-metadata.json": "240ad5fefc9d792ef95186ac69da2865f6daef9e61cb72eaeff8772152eec1a0",
+    "independent-closure.json": "6cdf0a33838bbb08faed6062fdc40a99aeb92c5d51e9b149d3c632bb911bb798",
+    "independent-fresh-metadata.json": "318cbc99f172a3796ca90c04acf35f08619971319eb024ff8627c4c80b236e8e",
+    "independent-live-metadata.json": "8ce6bd8ad39df81ccbe80d5fec87bd95458e058e09b6778386f2c9cae876fb49",
+    "literal-review.json": "d3ae9fc9d295c8107d2bd17d6f6035839a76bfca4e07c6496b19aad4803ccb1e",
+    "operation-exit.json": "1c03f2530bc73eeeb7ad6ddb78ce97f6dfed77b5aebb0420b7e75b73d9ba9f7d",
+    "operation.json": "87118d811f7b8c85b253b2ae3234f747b761d1354b049211c45336d7db849484",
+    "run-manifest.json": "b51f3ad9286f36e81d6b8c5395498ec2586fecfcd0506798d9a3cd5f21320feb",
+    "source-review.json": "7e6fa2bc3e447f594e1601018603d96da91e9d5e892cb74d41c0e0ae7597fb32"
+  },
+  "independent_closure_sha256": "6cdf0a33838bbb08faed6062fdc40a99aeb92c5d51e9b149d3c632bb911bb798",
+  "known_work_claim_race": {
+    "dispatcher_qualified": false,
+    "exact_grants_retained": 4,
+    "full42_checkpoints": 7,
+    "issuer_transactions_overlapped": true,
+    "one_work_fence1_attempt1": true,
+    "ordered_phases": [
+      "INIT",
+      "SOURCE",
+      "SCHEDULE",
+      "CLAIM",
+      "FINISH"
+    ],
+    "per_checkpoint_changed_table_counts": {
+      "CLAIM": {
+        "platform.database_action_grant": 2,
+        "platform.runtime_work_item": 0
+      },
+      "FINISH": {},
+      "INIT": {},
+      "SCHEDULE": {
+        "platform.database_action_grant": 1,
+        "platform.runtime_work_item": 1
+      },
+      "SEEDED": {
+        "app.user_security_profiles": 2,
+        "app.users": 2,
+        "platform_private.identity_service_authorization": 1,
+        "platform_private.identity_service_receipt": 1
+      },
+      "SOURCE": {
+        "app.customer_profile_lifecycle_event": 1,
+        "app.customer_profiles": 1,
+        "platform.database_action_grant": 1,
+        "platform.owner_mutation_evidence": 1,
+        "platform.runtime_command_receipt": 1,
+        "platform.runtime_outbox_message": 2
+      },
+      "UNBORN": {}
+    },
+    "phase_proof": {
+      "CLAIM": {
+        "node_sha256": "aeb628e0334bc0d85e9e1fc9b15e9c87f283bf0216eaabe7d02dbcdc2d63091c",
+        "observation_sha256": "62e2b58853a94eaafb422d75df1f200e9f860f5dc953a6b2274515d8e80e3fc9",
+        "outcome": "single_winner",
+        "readback_sha256": "0aae9142f1b0f261937e9ff2bd8c8dc7891a8c4646f6ab50c62fc0689234274b"
+      },
+      "FINISH": {
+        "node_sha256": "a95fc71f3dd68e3348f91eb3231fa2b0186464b12bfe434ddc161f7db2341cd6",
+        "observation_sha256": "6d78cbf7c8671994f02ffcb8534130216e0668e8c456f99af2902939f88546e8",
+        "outcome": "PASS",
+        "readback_sha256": "7159ad7ac1fb0c184d8a18ca60253b97395be84d3305e561824fcb4a6a43ba5c"
+      },
+      "INIT": {
+        "node_sha256": "97c5765cd68cd532003ba01072acac6c2af11ca68b969b8cd1b6c92e43deb7d1",
+        "observation_sha256": "5744eff88fd9f7a98d567cdd7aa6dd6fc97106dee62e086bc1e9babfe9420474",
+        "outcome": "READY",
+        "readback_sha256": "0c852dc0ee4a9a51c50bc7660066bbfef471fe61033b3e6a8ad2cf9f47d460ee"
+      },
+      "SCHEDULE": {
+        "node_sha256": "0253208028141a2e31a1792a2b25289de805169e01b4dcdba4ec097651cc6b02",
+        "observation_sha256": "cd6b8a0a1eb1b4ff037ddabfdf4ec901589792b6889fa6717a8254b426cbe4ac",
+        "outcome": "scheduled",
+        "readback_sha256": "426a13a3e7351062ee549a4ab567120da928ffe88761f3412f3423fda3eddd0a"
+      },
+      "SOURCE": {
+        "node_sha256": "ddc17a5122cadf92f8214455860040efd20e4ab46444de5c0f7f57cf79938abe",
+        "observation_sha256": "bdd0c637c98763e657d3e6c82178f255499296db51851270a82b475cce5269f5",
+        "outcome": "created",
+        "readback_sha256": "f740383028de9748a6a5c5f39013b832524eabae4c823b9fab1ec3a56defde80"
+      }
+    },
+    "positive_row_and_zero_refusal": [
+      {
+        "field_scope_sha256": "5d925929a8c131c7f552ffac3e92284f3ca22fdd8169da2583b495d32563a53c",
+        "issuer": {
+          "grant_id": "0fecd23d-583e-4418-bc8e-0350b818ce9a",
+          "pid": 1677,
+          "terminal": "commit",
+          "xid": "780"
+        },
+        "label": "first",
+        "outcome": "claimed",
+        "runtime": {
+          "pid": 1675,
+          "terminal": "commit",
+          "xid": "778"
+        },
+        "update_rows": 1
+      },
+      {
+        "field_scope_sha256": "5d925929a8c131c7f552ffac3e92284f3ca22fdd8169da2583b495d32563a53c",
+        "issuer": {
+          "grant_id": "1911bab1-45e5-4e73-8d11-77e5b1c9a230",
+          "pid": 1678,
+          "terminal": "commit",
+          "xid": "781"
+        },
+        "label": "second",
+        "outcome": "unavailable",
+        "runtime": {
+          "pid": 1676,
+          "terminal": "commit",
+          "xid": "779"
+        },
+        "update_rows": 0
+      }
+    ],
+    "post_update_server_ms": 1795924276994,
+    "postgres_lock_wait_measured": false,
+    "status": "PASS_FINITE_KNOWN_WORK_TWO_CLAIM_OVERLAP_ONLY",
+    "unchanged_non_work_non_issuer_tables_in_race": 40,
+    "winner_deadline_ms": 1795924294518,
+    "worker_transactions_overlapped_before_update": true
+  },
+  "native_and_full8_ledger": {
+    "byte_identical_native_snapshots": 10,
+    "full8_unchanged": true,
+    "independent_ledger_pass_checks": 22,
+    "independent_native_catalog_pass_checks": 29089,
+    "native_snapshot_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+    "no_op_observed": true,
+    "post_ledger_sha256": "45f81237940867f57c0630b17487327b0a68a85e09b701baef6dac26fb7c494c",
+    "real_migration_history_rows": 2,
+    "rolled_back_oracle_expressions": 416
+  },
+  "operator_exit_code": 0,
+  "outer_evidence_sha256": "8e5bcf61f82e168279edd2ffcd888bf3651cbdd95ad9bb6c66e75ce54abd13db",
+  "packet_sha256": "87118d811f7b8c85b253b2ae3234f747b761d1354b049211c45336d7db849484",
+  "posture": "D",
+  "recorded_at_utc": "2026-11-29T03:52:22.890678+00:00",
+  "reviewer": "/root/age_review",
+  "run_id": "4f3885b5-fb98-4a5f-8194-416078c3a8c3",
+  "schema": "workinants.cloud-p0d-known-work-claim-race-acceptance.v1",
+  "scope": {
+    "assertion_promotions": 0,
+    "dispatcher_qualified": false,
+    "integrated_runtime_qualified": false,
+    "postgres_lock_wait_measured": false,
+    "posture": "D",
+    "step20_active": false
+  },
+  "source_commit": "94c93e41cfd69e28bdb1805c1f3901201de11dbc",
+  "source_tree": "3aac9df2a4f4e78718997f408c346fe2263322de",
+  "status": "PASS_FINITE_KNOWN_WORK_TWO_CLAIM_OVERLAP_ONLY",
+  "step20_active": false,
+  "volume_created_at": "2026-11-29T03:50:28Z"
+}
