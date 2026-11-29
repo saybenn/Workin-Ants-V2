@@ -1,0 +1,110 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.knownTrackCompletionFields = knownTrackCompletionFields;
+exports.completeKnownTrackRecovery = completeKnownTrackRecovery;
+const track_enrollment_repository_1 = require("../features/track_subscription_entitlement/infrastructure/track-enrollment-repository");
+const track_enrollment_scope_1 = require("../features/track_subscription_entitlement/infrastructure/track-enrollment-scope");
+const owner_transaction_1 = require("../server/platform/persistence/owner-transaction");
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const token = /^[0-9a-f]{64}$/;
+const principal = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const maxFence = BigInt("9223372036854775807");
+/** Project only the known Work, original receipt group, and the Work state transition. */
+function knownTrackCompletionFields(input, effectFence) {
+    const { customer, lease, source, rows } = input;
+    const work = `RuntimeWorkItem/${lease.workId}`;
+    const reads = [
+        `${work}/SELECT/`,
+        `RuntimeOutboxMessage/${source.outboxId}/SELECT/`,
+        `RuntimeCommandReceipt/${rows.command}/SELECT/`,
+        `RuntimeEffectReceipt/${rows.effect}/SELECT/`,
+        `RuntimeInboxReceipt/${rows.inbox}/SELECT/`,
+        `TrackEnrollmentReceipt/${rows.enrollment}/SELECT/`,
+    ];
+    return [
+        ...(0, track_enrollment_scope_1.firstFreeEnrollmentFields)(input).filter((field) => reads.some((prefix) => field.startsWith(prefix))),
+        `CustomerProfile/${customer.customerProfileId}/revision/${customer.sourceToken}`,
+        `${work}/UPDATE/@row`,
+        `${work}/UPDATE/state`,
+        `${work}/revision/${lease.fence}`,
+        `${work}/command/${rows.command}`,
+        `${work}/effect/${rows.effect}`,
+        `RuntimeEffectReceipt/${rows.effect}/revision/${effectFence}`,
+    ].sort();
+}
+function acceptsKnownCompletion(input, effectFence) {
+    const { customer, source, lease, rows } = input;
+    const ids = [customer.customerProfileId, customer.userId, source.outboxId, source.creationReceiptId,
+        lease.workId, rows.command, rows.effect, rows.inbox, rows.enrollment, rows.selection];
+    return ids.every((id) => typeof id === "string" && uuid.test(id)) && new Set(ids).size === ids.length
+        && customer.variant === "customer_buyer_profile.authority_facts.v1" && customer.lifecycle === "active"
+        && customer.sourceToken === "0" && Number.isFinite(Date.parse(customer.asOf)) && source.privacyGeneration === "0"
+        && typeof lease.fence === "bigint" && typeof effectFence === "bigint"
+        && effectFence > 0n && effectFence <= lease.fence && lease.fence <= maxFence
+        && typeof lease.token === "string" && token.test(lease.token)
+        && lease.expiresAt instanceof Date && Number.isFinite(lease.expiresAt.getTime());
+}
+/**
+ * Source8 proof adapter for a known current lease and the original committed Track effect.
+ * Caller establishes those identities and current authority before the owner transaction.
+ * Completion never discovers Work and this query needs the live lease even for repeat calls.
+ */
+async function completeKnownTrackRecovery(database, context, input, effectFence) {
+    const known = { ...input, lease: { ...input.lease, expiresAt: new Date(input.lease.expiresAt) },
+        customer: { ...input.customer }, source: { ...input.source }, rows: { ...input.rows }, catalog: { ...input.catalog } };
+    const { customer, lease, rows, source } = known;
+    if (!acceptsKnownCompletion(known, effectFence) || database.runtimeLogin !== "wa_worker"
+        || !("servicePrincipal" in context.principal) || !principal.test(context.principal.servicePrincipal)
+        || context.owner !== track_enrollment_scope_1.trackOwner || context.action !== track_enrollment_scope_1.enrollmentAction || context.purpose !== track_enrollment_scope_1.enrollmentPurpose
+        || context.targetKind !== "RuntimeWorkItem" || context.targetId !== lease.workId
+        || context.sourceGeneration !== lease.fence)
+        return { status: "denied" };
+    const allowed = knownTrackCompletionFields(known, effectFence);
+    if (context.allowedFields.length !== allowed.length
+        || !allowed.every((field, index) => context.allowedFields[index] === field))
+        return { status: "denied" };
+    const semantic = `${track_enrollment_scope_1.customerOwner}/${customer.customerProfileId}/default-free-enrollment/v1`;
+    try {
+        return await (0, owner_transaction_1.runOwnerTransaction)(database, context, async (query) => {
+            const live = await (0, track_enrollment_repository_1.readLiveWork)(query, known, semantic);
+            if (live?.effectReceiptId !== rows.effect)
+                return { status: "unavailable" };
+            const fingerprint = await (0, track_enrollment_repository_1.readExactIntent)(query, known, semantic);
+            if (!fingerprint)
+                return { status: "unavailable" };
+            const command = (0, track_enrollment_repository_1.enrollmentCommand)(known, semantic, fingerprint);
+            const value = await (0, track_enrollment_repository_1.readAttachedEnrollment)(query, known, command);
+            if (!value)
+                return { status: "unavailable" };
+            const completed = await query `
+        UPDATE platform.runtime_work_item
+        SET state = 'completed'
+        WHERE id = ${lease.workId}::uuid AND outbox_message_id = ${source.outboxId}::uuid
+          AND handler_name = ${track_enrollment_scope_1.enrollmentAction} AND semantic_work_key = ${semantic}
+          AND state = 'leased' AND fence = ${lease.fence.toString()}::bigint
+          AND effect_receipt_id = ${rows.effect}::uuid AND lease_expires_at > pg_catalog.clock_timestamp()
+          AND platform_private.lease_secret_matches(lease_token_hash::text)
+        RETURNING id::text, fence::text, effect_receipt_id::text, state::text
+      `;
+            if (completed.length === 0)
+                return { status: "unavailable" };
+            const row = completed[0];
+            if (completed.length !== 1 || row?.id !== lease.workId || row.fence !== lease.fence.toString()
+                || row.effect_receipt_id !== rows.effect || row.state !== "completed") {
+                throw new Error("unconfirmed_track_work_completion");
+            }
+            return { status: "completed", value };
+        });
+    }
+    catch (error) {
+        if (!(error instanceof owner_transaction_1.OwnerTransactionFailure))
+            throw error;
+        if (error.code === "context_denied")
+            return { status: "denied" };
+        if (error.code === "commit_unconfirmed")
+            return { status: "unconfirmed" };
+        if (error.code === "rolled_back")
+            return { status: "rolled_back" };
+        return { status: "unavailable" };
+    }
+}
