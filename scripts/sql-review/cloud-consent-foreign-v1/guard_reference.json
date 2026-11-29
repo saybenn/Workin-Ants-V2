@@ -1,0 +1,40 @@
+{
+  "schema": "workinants.postgresql-17-11-strict-into-source-reference.v1",
+  "tag": "REL_17_11",
+  "upstream": "https://raw.githubusercontent.com/postgres/postgres/REL_17_11/",
+  "sources": {
+    "src/include/utils/elog.h": {
+      "sha256": "e6b0864bf3fae574d5f6676ca3797dd7bccd70b69b5ebf1a0cdb86f635853e0d",
+      "lines": [141, 147, 152, 157, 163]
+    },
+    "src/backend/utils/errcodes.txt": {
+      "sha256": "bb53279934510355eb4135a807c90d989f07650bd90f87026a4441f11d3296b1",
+      "lines": [485]
+    },
+    "src/pl/plpgsql/src/pl_exec.c": {
+      "sha256": "fb3107b97932082670c84b04cf36e3dff0908e2da2750d8e709564362cb3ae45",
+      "lines": [1231, 1282, 3897, 4202, 4367, 4369, 4373, 4378, 4380]
+    },
+    "src/pl/plpgsql/src/pl_funcs.c": {
+      "sha256": "94c655904c22fc2fac9ef6c6110988a767ae503b60c3ec2a91836ec38cad4c8e",
+      "lines": [264, 268, 269]
+    },
+    "src/pl/plpgsql/src/pl_handler.c": {
+      "sha256": "740db285aee850359fa23e1faf683fd01ab0133c750fa1272120a6d1f70e8af1",
+      "lines": [46, 164, 167]
+    }
+  },
+  "source8_consent_guard_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+  "select_into_strict_zero_row": {
+    "sqlstate": "P0002",
+    "message": "query returned no rows",
+    "function": "platform_private.consent_guard()",
+    "presentation_line": 6,
+    "content_revision_line": 7,
+    "statement": "SQL statement",
+    "routine": "exec_stmt_execsql",
+    "native_file": "pl_exec.c",
+    "native_line": 4378,
+    "print_strict_params": false
+  }
+}
