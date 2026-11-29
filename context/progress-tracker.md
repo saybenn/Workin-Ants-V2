@@ -52,6 +52,10 @@ The corrected concurrent Work claim test passed on a fresh PostgreSQL target. Tw
 
 The first-M1 entry review verified the pending owner and Role registration for recovery and identified the exact nonproduction provider and authority inputs. All 24 offline reference checks passed, including three SH-001 cases for issuer-scoped actor matching, ambiguous bindings and current credentials. The wire suite passed for all 132 Shared Operations. The pre-account AgeGate and affirmative Consent requirements are recorded for owner review. [Entry requirements](reconciliation/first-m1-identity-age-consent-entry.md) · [Offline evidence](reconciliation/cloud-phase0-evidence/2026-11-27/first-m1-entry-review.json)
 
+A real PostgreSQL transaction committed one Track enrollment. The test withheld the driver's acknowledgment from the compiled app, which closed its Worker pool and returned `unconfirmed`. Replay in a fresh restricted transaction under the original live lease returned the same result. The new issuer grant was the only persistent replay change. Independent review verified nine full 42-table checkpoints, both migration records, and exact cleanup. [Track acknowledgment acceptance](reconciliation/cloud-phase0-evidence/2026-11-27/track-ack-140a0f39/acceptance.json)
+
+The first matching Consent run stopped before the synthetic Identity seed because the wrapper lacked the inherited session delegate. Independent review confirmed the 42 empty table observations and exact cleanup. [Matching Consent stopped attempt](reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-stop-e5c8f40b/independent-stop-closure.json)
+
 See the [execution checklist](reconciliation/cloud-phase0-execution.md), [starting Cloud results](reconciliation/cloud-phase0-evidence/2026-11-27/baseline.json), and [reviewed P0-B update](reconciliation/cloud-phase0-evidence/2026-11-27/p0b-requalification.json).
 
 ---

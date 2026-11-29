@@ -3,7 +3,9 @@
 from copy import deepcopy
 import os
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 import uuid
 
 import prefix
@@ -109,6 +111,90 @@ class MatchingPrefix(unittest.TestCase):
         self.assertFalse(prefix.passes(dirty, self.recipe, self.old))
         self.assertFalse(prefix.passes({**complete, "assertion_promotions": 1}, self.recipe, self.old))
         self.assertFalse(prefix.passes({**complete, "remote_outcome_unconfirmed": True}, self.recipe, self.old))
+
+    def test_setup_uses_cloud_session_delegate_for_inherited_commit(self):
+        old = self.old
+        protocol = self.protocol
+        observations = self.valid_evidence()["table_observations"]
+        snapshots = iter((observations["before_seed"], observations["after_seed"]))
+        native = {}
+        calls = []
+        seed_body = self.assets["identity-seed.sql"].split("BEGIN;", 1)[1]
+
+        class OfflineSession:
+            def __init__(self, role, coordinator):
+                if role != "postgres" or coordinator.evidence.value["current_stage"] != "IDENTITY_SETUP":
+                    raise AssertionError("unexpected session in setup-only rehearsal")
+                self.closed = False
+                calls.append(("open", role))
+
+            def begin(self, isolation):
+                calls.append(("begin", isolation))
+
+            def capture(self):
+                calls.append(("capture", "postgres"))
+
+            def call(self, text):
+                if text != seed_body:
+                    raise AssertionError("unexpected setup statement")
+                calls.append(("call", "identity-seed.sql"))
+                return [], True, ""
+
+            def close(self):
+                self.closed = True
+                calls.append(("close", "postgres"))
+                return 0
+
+        def offline_read(_, role, text):
+            self.assertEqual(role, "postgres")
+            if text == protocol.GLOBAL_CLIENTS:
+                return "0"
+            if text == self.assets["trigger-observer.sql"]:
+                return protocol.canonical(protocol.TRIGGERS).decode()
+            if text == blobs[old.prepare.NATIVE_COLLECTOR].decode():
+                return protocol.canonical(native).decode()
+            if text in (self.assets["fresh-namespace.sql"], self.assets["identity-present.sql"]):
+                return "t"
+            if text == protocol.state_observer_sql(self.assets["full42-state.sql"], ()):
+                return protocol.canonical(next(snapshots)).decode()
+            raise AssertionError("unexpected setup observation")
+
+        blobs = old.prepare.source_inputs(ROOT)
+        blobs[old.child.APP_CHILD] = (ROOT / old.child.APP_CHILD).read_bytes()
+        support = old.child.supports
+        setup = old.child.Cases.setup
+
+        def offline_support(actual_blobs):
+            _, adapter = support(actual_blobs)
+            adapter["CloudContext"].raw = offline_read
+            return SimpleNamespace(BoundedSession=OfflineSession), adapter
+
+        def finish_after_setup(runner):
+            setup(runner)
+            raise protocol.Held(prefix.INPUT)
+
+        program = SimpleNamespace(all_secrets=[], digest=lambda value: protocol.sha(protocol.canonical(value)),
+                                  save=lambda: None, record_failure=lambda *_: None,
+                                  write_safe=lambda name, _: {"path": "noop-" + name})
+        owner = SimpleNamespace(
+            operation={"run_id": FIXTURE, "source": {"commit": "fixture-commit", "tree": "fixture-tree"}},
+            resources=SimpleNamespace(cid="fixture-container", volume_birth="fixture-volume"), raw=b"fixture-packet",
+            observed_target=lambda: {"container_id": "fixture-container", "volume_created_at": "fixture-volume"},
+            report={prefix.STATE_KEY: {}, "authentication": [
+                {"role": role, "correct_password": "PASS_SCRAM", "wrong_password": "PASS_REJECTED",
+                 "actual_connection_closed": True} for role in old.child.ROLES],
+                "auth_comparisons": [{"role": role, "checks": {"fixture": True}} for role in old.child.ROLES]},
+            transport=SimpleNamespace(unknown=False), docker=SimpleNamespace(remote_unknown=False), blobs=blobs, program=program,
+        )
+        with patch.object(old.child, "supports", side_effect=offline_support), patch.object(old.child.Cases, "setup", finish_after_setup):
+            _, observed = prefix.coordinate(owner, native, self.recipe, self.assets, old)
+        self.assertEqual(calls, [("open", "postgres"), ("begin", "read committed"), ("capture", "postgres"),
+                                 ("call", "identity-seed.sql"), ("close", "postgres")])
+        self.assertIn({"stage": "TRUSTED_IDENTITY_SEED_ONLY", "actual_login": "postgres",
+                       "commit_acknowledged": True, "operation_closed": True}, observed["operations"])
+        self.assertEqual(observed["table_observations"]["after_seed"], observations["after_seed"])
+        self.assertEqual(observed["first_failure"], {"stage": "IDENTITY_SETUP", "case": None, "code": prefix.INPUT})
+        self.assertIsNone(observed["result"])
 
 
 if __name__ == "__main__":

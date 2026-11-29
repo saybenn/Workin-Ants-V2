@@ -1,0 +1,26 @@
+{
+  "cleanup_verified": true,
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_status": "PASS_FINITE_KNOWN_TRACK_WITHHELD_COMMIT_ACK_AND_LIVE_REPLAY_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "f7eb99e88c05dbb6b55db72f8a076a00b134fd8a01a1fe4542bd13e0afb63f92",
+  "packet_sha256": "44e5dabf1864a89ad97801326aa66bdf827c08e09fa64077262ab95aac2b4c8d",
+  "persistence_failure": false,
+  "phase_sha256": {
+    "CLAIM": "8f8d7f1c60f84dd9d301a454bd67ef6f9ec962d1c7f95256cc6a26591e9d73a6",
+    "CUSTOMER": "d3249c06ff866fe73128014fc76416d71f9707ac63128bdc06d9d0d11257ecf4",
+    "ENROLL": "7dafb15e621ecc07b5ed04ec2cd6f7de459b9fc87062380050e043f1909afe5a",
+    "FINISH": "225dd8db18946d5f849fe12eaeada1c57d97054c6253e97a277d3627252ba460",
+    "INIT": "9182ba21c7d1f2a3fc3d6cee19a19a7efd3b3094988514e0986ead8fd34e7706",
+    "REPLAY": "372161a685139de56a73cb25c419187364a5cb8c9c2914ec3d3f66a10018f795",
+    "SCHEDULE": "585d614a529222eedb387519bcfbf704e27a4a8629ff5b78065866928b225da4"
+  },
+  "recorded_at_utc": "2026-11-29T04:28:47.357823+00:00",
+  "run_id": "140a0f39-b88c-4e73-9cd7-75decafb7db4",
+  "source_commit": "dc896ddd4fd17a68a6ee0d39d65748f5547c3fba",
+  "source_tree": "c34b5300de4d2f4752c0e7c4b60328c4a6fee6c7",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

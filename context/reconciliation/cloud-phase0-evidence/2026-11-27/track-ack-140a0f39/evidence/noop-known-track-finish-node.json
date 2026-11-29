@@ -1,0 +1,8 @@
+{
+  "assertion_promotions": 0,
+  "phase": "FINISH",
+  "pools_closed": true,
+  "schema": "workinants.p0d-known-track-ack-node.v1",
+  "sequence": 6,
+  "status": "PASS"
+}

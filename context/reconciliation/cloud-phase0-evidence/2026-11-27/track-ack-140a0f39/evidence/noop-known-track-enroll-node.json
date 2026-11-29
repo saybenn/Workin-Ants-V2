@@ -1,0 +1,33 @@
+{
+  "issuer": {
+    "grant_id": "0b6ff094-862f-4f44-a535-0ac98f3e1815",
+    "pid": 1801,
+    "terminal": "commit",
+    "xid": "782"
+  },
+  "lease": null,
+  "outcome": "unconfirmed",
+  "phase": "ENROLL",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1800,
+    "terminal": "commit",
+    "xid": "781"
+  },
+  "schema": "workinants.p0d-known-track-ack-node.v1",
+  "sequence": 4,
+  "status": "PHASE_PASS",
+  "track": {
+    "attachment_rows": 1,
+    "attempt_insert_count": 1,
+    "injected_after_attachment": false,
+    "live_work_at_ms": 1795926486288,
+    "live_work_rows": 1,
+    "result_sha256": "bdc2bd1071caa508338f8f91009d4d6b6d4e1c1ed5aacd282775db1b10a7f10c",
+    "withheld_ack": {
+      "application_received_commit_ack": false,
+      "driver_commit_acknowledged": true,
+      "worker_pool_closed_before_return": true
+    }
+  }
+}

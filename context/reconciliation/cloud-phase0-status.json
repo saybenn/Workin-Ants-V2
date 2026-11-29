@@ -23,6 +23,7 @@
     "consent_empty_context": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-97465adb/qualified-evidence.json",
     "consent_context_adversarial": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-context-9e65fe19/qualified-evidence.json",
     "consent_foreign_denials": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-foreign-38286538/qualified-evidence.json",
+    "consent_matching_prefix_stopped_run": "context/reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-stop-e5c8f40b/independent-stop-closure.json",
     "agegate_immutable_adversarial": "context/reconciliation/cloud-phase0-evidence/2026-11-27/agegate-immutable-f85ad3c6/qualified-evidence.json",
     "privacy_submitted_insert": "context/reconciliation/cloud-phase0-evidence/2026-11-27/privacy-submitted-dafba375/qualified-evidence.json",
     "retained_selection_candidate": "review-output/track-retained-base-candidate-v1/independent-source-review.json",
@@ -60,6 +61,8 @@
     "first_free_track_application_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/known-track-fcb1f25d/acceptance.json",
     "known_work_track_completion_runtime_qualification": "PASS_FINITE_KNOWN_TRACK_HIGHER_FENCE_COMPLETION_ONLY",
     "known_work_track_completion_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-recovery-e2d7e2d0/acceptance.json",
+    "known_track_lost_acknowledgment": "PASS_FINITE_KNOWN_TRACK_WITHHELD_COMMIT_ACK_AND_LIVE_REPLAY_ONLY",
+    "known_track_lost_acknowledgment_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-ack-140a0f39/acceptance.json",
     "integrated_runtime_qualification": "NOT_RUN"
   },
   "P0_E": "NOT_QUALIFIED",

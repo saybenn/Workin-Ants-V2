@@ -1,0 +1,21 @@
+{
+  "child_status": "STOPPED_OR_UNCONFIRMED",
+  "cleanup_verified": true,
+  "consent_status": "STOPPED_OR_UNCONFIRMED",
+  "evidence_complete": true,
+  "exit_code": 1,
+  "first_reported_failure": {
+    "code": "CONSENT_CHILD_UNCONFIRMED",
+    "stage": "CONSENT_MATCHING_PREFIX"
+  },
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observer": "/root",
+  "outer_evidence_sha256": "07d9498587f0d9949aa79da50483ba9e7bbd8d5cc34b398b906eb3ef47af5cb6",
+  "packet_sha256": "862782463d04d961d3a27fdde7d117d4800f74d79935324c6bc89a3a32c3242b",
+  "persistence_failure": false,
+  "recorded_at_utc": "2026-11-29T04:31:11.768187+00:00",
+  "run_id": "e5c8f40b-a615-4303-b9fd-8b4d1b7ffc60",
+  "source_commit": "dc896ddd4fd17a68a6ee0d39d65748f5547c3fba",
+  "source_tree": "c34b5300de4d2f4752c0e7c4b60328c4a6fee6c7",
+  "stdout_status": "STOPPED_ATTEMPT_PRESERVED"
+}

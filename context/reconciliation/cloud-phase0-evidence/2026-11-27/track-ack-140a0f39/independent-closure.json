@@ -1,0 +1,370 @@
+{
+  "cleanup_metadata_observations": [
+    {
+      "checked_at_utc": "2026-11-29T04:28:51.181631+00:00",
+      "container_full_id_absent": true,
+      "container_name_absent": true,
+      "current_run_and_scope_labels_absent": true,
+      "daemon_and_socket_exact": true,
+      "pinned_image_retained": true,
+      "private_path_absent": true,
+      "volume_name_absent": true
+    },
+    {
+      "checked_at_utc": "2026-11-29T04:28:51.386668+00:00",
+      "container_full_id_absent": true,
+      "container_name_absent": true,
+      "current_run_and_scope_labels_absent": true,
+      "daemon_and_socket_exact": true,
+      "pinned_image_retained": true,
+      "private_path_absent": true,
+      "volume_name_absent": true
+    }
+  ],
+  "cleanup_metadata_receipts": {
+    "closed_sha256": "f91e3df04601d31aa57ca9cdb9e76d4c71326512c8f89867996bde84e99b043d",
+    "fresh_sha256": "4b3dfc2cae515c889f2154c8f27ad5ca2552fee5767f8ea53bf32f0fa3e23894",
+    "live_sha256": "a6d801908efee0e517d8da71b886d69ac4d164001fae2080693901f95bc6e762"
+  },
+  "cleanup_verified": true,
+  "container_id": "840c993198df4d46b37defa7dd082e349ac3ede477db4b25162ae32981e6c8bf",
+  "created_container": {
+    "id": "840c993198df4d46b37defa7dd082e349ac3ede477db4b25162ae32981e6c8bf",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+      "workinants.rehearsal.run": "140a0f39-b88c-4e73-9cd7-75decafb7db4"
+    },
+    "name": "wa-p0c-cloud-two-history-140a0f39-b88c-4e73-9cd7-75decafb7db4",
+    "run_id": "140a0f39-b88c-4e73-9cd7-75decafb7db4"
+  },
+  "created_volume": {
+    "created_at": "2026-11-29T04:27:11Z",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+      "workinants.rehearsal.run": "140a0f39-b88c-4e73-9cd7-75decafb7db4"
+    },
+    "name": "wa-p0c-cloud-two-history-140a0f39-b88c-4e73-9cd7-75decafb7db4-data",
+    "run_id": "140a0f39-b88c-4e73-9cd7-75decafb7db4"
+  },
+  "daemon": {
+    "architecture": "amd64",
+    "daemon_id": "e6fda295-df2c-493f-b082-a5f20dab7392",
+    "docker_binary_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+    "os": "linux",
+    "rootless": true,
+    "socket": {
+      "device": 32,
+      "gid": 1000,
+      "inode": 31,
+      "mode": 432,
+      "real_path": "/run/codex-docker/docker.sock",
+      "uid": 65534
+    },
+    "version": "29.9.2"
+  },
+  "decision": "EXACT_KNOWN_TRACK_WITHHELD_COMMIT_ACK_LIVE_REPLAY_AND_CLEANUP_VERIFIED",
+  "evidence_complete": true,
+  "file_sha256": {
+    "attempt.json": "cd7a77e74a3bedbd85bbdd8ce7c4ebf1d93824a67da0bfcae53ee0e9a83f1d94",
+    "created-container.json": "43a97e6bb14b2f96e4fff534821aff2cadf4ec8284c7eded43902164d8f3e33f",
+    "created-volume.json": "03a8a7c080e15c1ec91d285d73e09ce037ddcd603e9198f74adaaddcfc1739ba",
+    "evidence/initial-acl-preflight.json": "9c4512f14956c11adbc1f7182bcba9f43baac2025a3f4d5e874e06b02815ba66",
+    "evidence/initial-after-noop-fingerprints.json": "07c6cd92b42f5a57196054602f5bd769f79070d2f1b027eae6e6083666081c4e",
+    "evidence/initial-before-noop-fingerprints.json": "07c6cd92b42f5a57196054602f5bd769f79070d2f1b027eae6e6083666081c4e",
+    "evidence/initial-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/initial-ledger-comparison.json": "7cf06c446849c290f2a92f0a9b7dc0d520b5680f3e3b5af599deb0d3bd157594",
+    "evidence/initial-ledger-evidence.json": "53dd93d56eb146a1bc7f198de392a873b7185da409ca226e266336afc73d7698",
+    "evidence/initial-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/initial-ledger-registration.json": "b24e2adeabc997a973a3aa2636a57fdc0c613104f2c6db14da0b8600c25abacd",
+    "evidence/initial-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-after-oracle.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/initial-oracle-closure.json": "37600f840b4c617ff853558baa8902773e645ce937e2f19318513649c29ab112",
+    "evidence/initial-oracle-evidence.json": "f85292f21cf47955189f692bc867b1701f8fcfb904a6ce8973e50bd242c4cef5",
+    "evidence/initial-oracle-preflight.json": "cef8ce63dddadfc4dda47ffa928cd942e97a0639a213d5383e0dcb032c64bfc5",
+    "evidence/initial-oracle-results.json": "c0997279c5d95544aeb998da487ea4771bab08238a36e8d63ff2a62378c2c14a",
+    "evidence/initial-text-preflight.json": "6a211a9dc2c830d3e8efaa0f2b385082444a537ad0b7c0a0d9ea72b2c773465a",
+    "evidence/noop-catalog-comparison.json": "8f279c95d57ee0a6f44129124f550a6f54b1cfc8f13d10cadafd41124eec5a9e",
+    "evidence/noop-known-track-after-fingerprints.json": "07c6cd92b42f5a57196054602f5bd769f79070d2f1b027eae6e6083666081c4e",
+    "evidence/noop-known-track-claim-node.json": "8f8d7f1c60f84dd9d301a454bd67ef6f9ec962d1c7f95256cc6a26591e9d73a6",
+    "evidence/noop-known-track-claim-observation.json": "0a1c7c45fdbe3396e727df14432b77f218b6d33aa01127b62ffa23176b7add53",
+    "evidence/noop-known-track-claim-readback.json": "24f358a6733e935871c1a44a087d88188461568d022f4a92ba640efe6a493438",
+    "evidence/noop-known-track-customer-node.json": "d3249c06ff866fe73128014fc76416d71f9707ac63128bdc06d9d0d11257ecf4",
+    "evidence/noop-known-track-customer-observation.json": "dc8192aded9ed94342753dcdb9722cd8ddf93be355934b629bfa1a00a22882dd",
+    "evidence/noop-known-track-customer-readback.json": "83f14311b07312a687a846b72f54c75ac922534e734135c25555d551f306d5cf",
+    "evidence/noop-known-track-enroll-node.json": "7dafb15e621ecc07b5ed04ec2cd6f7de459b9fc87062380050e043f1909afe5a",
+    "evidence/noop-known-track-enroll-observation.json": "a6ce360765eae12d0aee55a3ec50a1ce694df15efb221f88d8790e3acf88fb83",
+    "evidence/noop-known-track-enroll-readback.json": "ce40d17681b10e06dfb51818da68c5f542cef43e4d8f932443bc26b43b3857d0",
+    "evidence/noop-known-track-finish-node.json": "225dd8db18946d5f849fe12eaeada1c57d97054c6253e97a277d3627252ba460",
+    "evidence/noop-known-track-finish-observation.json": "006a04906d6bcda1911cdfb946613cb241d6897323957bb88e6c9ec958d3ad58",
+    "evidence/noop-known-track-finish-readback.json": "68abbcea851da0a6c0360d25cc4f4683657aa2936ce9a17191c69d5f15a150a6",
+    "evidence/noop-known-track-init-node.json": "9182ba21c7d1f2a3fc3d6cee19a19a7efd3b3094988514e0986ead8fd34e7706",
+    "evidence/noop-known-track-init-observation.json": "17a7e3728dde3686297ac24a37e801a99173a8207f54f3ac3bdd9e288fca202a",
+    "evidence/noop-known-track-init-readback.json": "8ea2ae377bc06e85ec017dedab503064c61023c9317430928b267b6b79e8a274",
+    "evidence/noop-known-track-ledger.json": "53dd93d56eb146a1bc7f198de392a873b7185da409ca226e266336afc73d7698",
+    "evidence/noop-known-track-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-track-native-after-seed.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-track-native-after.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-known-track-replay-node.json": "372161a685139de56a73cb25c419187364a5cb8c9c2914ec3d3f66a10018f795",
+    "evidence/noop-known-track-replay-observation.json": "c58733dd43c86b59a8af82ae4710a7598e23efd4522c997856c09860f0a6f921",
+    "evidence/noop-known-track-replay-readback.json": "d8c6949ea474177195410b59dacc0f7d3c7e72e34666622b1ab300c29f0cd579",
+    "evidence/noop-known-track-schedule-node.json": "585d614a529222eedb387519bcfbf704e27a4a8629ff5b78065866928b225da4",
+    "evidence/noop-known-track-schedule-observation.json": "46a2a48a0e3d799d771677c55000d19c49dff637f2798d4d71f528ffde6f45a5",
+    "evidence/noop-known-track-schedule-readback.json": "c53bb31b309438e7b2f83101b42232e418b2e69b718712474efbac2b2a2494c1",
+    "evidence/noop-known-track-seeded-observation.json": "5fae03d77eaf9e841811be24a318c34af4e8a95ada50c4ec66ef21d7bced1218",
+    "evidence/noop-known-track-seeded-readback.json": "8f60786bc3680c1855457ae544ce7539fe5e5f0553d4c8380fbc5c3707611cb6",
+    "evidence/noop-known-track-unborn-observation.json": "a1b3be1684bb0f4a30d8c806095bdb1519c01e835a8e9298af419310520755db",
+    "evidence/noop-known-track-unborn-readback.json": "18a5a1dc853e93ef179db97a026eee8cd27e5890af732c423cf6615f012b8538",
+    "evidence/noop-ledger-comparison.json": "7cf06c446849c290f2a92f0a9b7dc0d520b5680f3e3b5af599deb0d3bd157594",
+    "evidence/noop-ledger-evidence.json": "53dd93d56eb146a1bc7f198de392a873b7185da409ca226e266336afc73d7698",
+    "evidence/noop-ledger-observation.json": "aa7e964a1096fa212f7b2bc75f52c48bcb4a83e5cb6057784874bb0e40bd1039",
+    "evidence/noop-ledger-registration.json": "b24e2adeabc997a973a3aa2636a57fdc0c613104f2c6db14da0b8600c25abacd",
+    "evidence/noop-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/noop-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-ledger-evidence.json": "53dd93d56eb146a1bc7f198de392a873b7185da409ca226e266336afc73d7698",
+    "evidence/pre-activation-native-after-ledger.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/pre-activation-native-before.json": "2d32f31aed413327dbb8d4476233268f5fb8b5029eb7bdd76308a7d4ac0d891a",
+    "evidence/run-evidence.json": "f7eb99e88c05dbb6b55db72f8a076a00b134fd8a01a1fe4542bd13e0afb63f92",
+    "evidence/two-history-results.json": "65e983f67f3987c0a795a9dcec52bac1cdb512c72fae6c22a73308ddae29ac9c",
+    "independent-closed-metadata.json": "f91e3df04601d31aa57ca9cdb9e76d4c71326512c8f89867996bde84e99b043d",
+    "independent-fresh-metadata.json": "4b3dfc2cae515c889f2154c8f27ad5ca2552fee5767f8ea53bf32f0fa3e23894",
+    "independent-live-metadata.json": "a6d801908efee0e517d8da71b886d69ac4d164001fae2080693901f95bc6e762",
+    "literal-review.json": "dccc5ab3e316c8779b7694ee36baf23481611d5617a44713fa8ae377b219fe88",
+    "operation-exit.json": "ca8e3f5a935eef638ccfbe4160198751b90911fb322aa78971ac882821f71c77",
+    "operation.json": "44e5dabf1864a89ad97801326aa66bdf827c08e09fa64077262ab95aac2b4c8d",
+    "run-manifest.json": "a09b08dd4edc0b937c32768e14a59a545dbab38083e28e26187435622523081b",
+    "source-review.json": "91af2767fa62e8afb2ce86834622b5b815aa68d16e14ea5859afe55277396141"
+  },
+  "image": {
+    "architecture": "amd64",
+    "config_digest": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_id": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_store_identity": "CONFIG",
+    "manifest_content_hash_verified": true,
+    "os": "linux",
+    "pg_version": "17.11-1.pgdg13+2",
+    "pinned_repo_digest_verified": true,
+    "pulled_this_run": false,
+    "reference": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "removed": false
+  },
+  "known_track_ack": {
+    "adapter_boundary_commit_fault": {
+      "application_received_commit_ack": false,
+      "driver_commit_acknowledged": true,
+      "worker_pool_closed_before_return": true
+    },
+    "application_outcome_before_replay": "unconfirmed",
+    "coherent_track_rows": 12,
+    "final_enrollment_receipts": 1,
+    "full42_checkpoints": 9,
+    "issuer_and_runtime_transactions": {
+      "CLAIM": {
+        "issuer": {
+          "grant_id": "70622d91-c3b2-471d-8c96-83b0a455c38c",
+          "pid": 1750,
+          "terminal": "commit",
+          "xid": "780"
+        },
+        "runtime": {
+          "pid": 1749,
+          "terminal": "commit",
+          "xid": "779"
+        }
+      },
+      "CUSTOMER": {
+        "issuer": {
+          "grant_id": "d622ccdb-0d71-4c0a-ab3b-d4d368e94dd2",
+          "pid": 1662,
+          "terminal": "commit",
+          "xid": "776"
+        },
+        "runtime": {
+          "pid": 1661,
+          "terminal": "commit",
+          "xid": "775"
+        }
+      },
+      "ENROLL": {
+        "issuer": {
+          "grant_id": "0b6ff094-862f-4f44-a535-0ac98f3e1815",
+          "pid": 1801,
+          "terminal": "commit",
+          "xid": "782"
+        },
+        "runtime": {
+          "pid": 1800,
+          "terminal": "commit",
+          "xid": "781"
+        }
+      },
+      "REPLAY": {
+        "issuer": {
+          "grant_id": "9828589d-653b-4529-b138-5eddf237af74",
+          "pid": 1854,
+          "terminal": "commit",
+          "xid": "795"
+        },
+        "runtime": {
+          "pid": 1853,
+          "terminal": "commit",
+          "xid": "794"
+        }
+      },
+      "SCHEDULE": {
+        "issuer": {
+          "grant_id": "04963aef-a175-45e5-933b-f797d1f67e1b",
+          "pid": 1699,
+          "terminal": "commit",
+          "xid": "778"
+        },
+        "runtime": {
+          "pid": 1698,
+          "terminal": "commit",
+          "xid": "777"
+        }
+      }
+    },
+    "ordered_phases": [
+      "INIT",
+      "CUSTOMER",
+      "SCHEDULE",
+      "CLAIM",
+      "ENROLL",
+      "REPLAY",
+      "FINISH"
+    ],
+    "original_durable_and_replayed_result_sha256": "bdc2bd1071caa508338f8f91009d4d6b6d4e1c1ed5aacd282775db1b10a7f10c",
+    "per_checkpoint_changed_table_counts": {
+      "CLAIM": {
+        "platform.database_action_grant": 1,
+        "platform.runtime_work_item": 0
+      },
+      "CUSTOMER": {
+        "app.customer_profile_lifecycle_event": 1,
+        "app.customer_profiles": 1,
+        "platform.database_action_grant": 1,
+        "platform.owner_mutation_evidence": 1,
+        "platform.runtime_command_receipt": 1,
+        "platform.runtime_outbox_message": 2
+      },
+      "ENROLL": {
+        "app.track_base_selection": 1,
+        "app.track_enrollment_receipt": 1,
+        "app.track_entitlement_grants": 1,
+        "app.track_subscription_events": 1,
+        "app.track_subscriptions": 1,
+        "platform.database_action_grant": 1,
+        "platform.owner_mutation_evidence": 3,
+        "platform.runtime_attempt": 1,
+        "platform.runtime_command_receipt": 1,
+        "platform.runtime_effect_receipt": 1,
+        "platform.runtime_inbox_receipt": 1,
+        "platform.runtime_work_item": 0
+      },
+      "FINISH": {},
+      "INIT": {},
+      "REPLAY": {
+        "platform.database_action_grant": 1
+      },
+      "SCHEDULE": {
+        "platform.database_action_grant": 1,
+        "platform.runtime_work_item": 1
+      },
+      "SEEDED": {
+        "app.track_entitlement_definitions": 1,
+        "app.track_plan_entitlements": 1,
+        "app.track_plans": 1,
+        "app.user_security_profiles": 2,
+        "app.users": 2,
+        "platform_private.identity_service_authorization": 1,
+        "platform_private.identity_service_receipt": 1
+      },
+      "UNBORN": {}
+    },
+    "same_live_lease_replay_outcome": "replay",
+    "separate_issuer_grants": 5,
+    "status": "PASS_FINITE_KNOWN_TRACK_WITHHELD_COMMIT_ACK_AND_LIVE_REPLAY_ONLY"
+  },
+  "native_and_full8_ledger": {
+    "byte_identical_native_snapshots": 10,
+    "full8_unchanged": true,
+    "independent_ledger_pass_checks": 22,
+    "independent_native_catalog_pass_checks": 29089,
+    "native_snapshot_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+    "no_op_observed": true,
+    "post_ledger_sha256": "53dd93d56eb146a1bc7f198de392a873b7185da409ca226e266336afc73d7698",
+    "real_migration_history_rows": 2,
+    "rolled_back_oracle_expressions": 416
+  },
+  "node_status": "PASS_FINITE_KNOWN_TRACK_WITHHELD_COMMIT_ACK_AND_LIVE_REPLAY_ONLY",
+  "operator": "/root",
+  "operator_exit_code": 0,
+  "operator_exit_receipt_sha256": "ca8e3f5a935eef638ccfbe4160198751b90911fb322aa78971ac882821f71c77",
+  "outer_evidence_sha256": "f7eb99e88c05dbb6b55db72f8a076a00b134fd8a01a1fe4542bd13e0afb63f92",
+  "outer_status": "PASS_MACHINERY_SUBSET_ONLY",
+  "packet_sha256": "44e5dabf1864a89ad97801326aa66bdf827c08e09fa64077262ab95aac2b4c8d",
+  "prior_track": {
+    "artifact_count": 88,
+    "closure_sha256": "5a247db932f80163f1edcdf017842863447bc21eb07dd0b5c6f9f021c544eb86",
+    "path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/known-track-fcb1f25d/acceptance.json",
+    "run_id": "fcb1f25d-c112-414f-b570-fd38a815dc86",
+    "sha256": "bce502f66bb3be669af1de1d18ea8c2760cb2d1ec8af17876e71ac8b47f5c069",
+    "source": {
+      "commit": "48f533229f9c0747f97bf4944b4bfb272a7f4b85",
+      "tree": "ff45a00f7813b4d63495d47659f207ba3508f32b"
+    }
+  },
+  "recorded_at_utc": "2026-11-29T04:28:59.026728+00:00",
+  "reviewer": "/root/track_ack_review",
+  "run_id": "140a0f39-b88c-4e73-9cd7-75decafb7db4",
+  "schema": "workinants.cloud-p0d-known-track-ack-independent-closure.v1",
+  "scope": {
+    "approval_ceiling": "KNOWN_ID_WITHHELD_ADAPTER_ACK_AND_SAME_LIVE_LEASE_REPLAY_ONLY",
+    "assertion_promotions": 0,
+    "dispatcher_discovery_exercised": false,
+    "integrated_runtime_qualified": false,
+    "measured_transport_failure": false,
+    "post_lease_read_exercised": false,
+    "posture": "D",
+    "step20_active": false
+  },
+  "source_and_literal_reviews": {
+    "literal": "dccc5ab3e316c8779b7694ee36baf23481611d5617a44713fa8ae377b219fe88",
+    "literal_reviewer": "/root/track_ack_review",
+    "source": "91af2767fa62e8afb2ce86834622b5b815aa68d16e14ea5859afe55277396141",
+    "source_reviewer": "/root/track_ack_review"
+  },
+  "source_author": "/root/recovery_registration",
+  "source_commit": "dc896ddd4fd17a68a6ee0d39d65748f5547c3fba",
+  "source_tree": "c34b5300de4d2f4752c0e7c4b60328c4a6fee6c7",
+  "target": {
+    "bootstrap": {
+      "container_path": "/run/wa-secrets/bootstrap-password",
+      "startup_gate_sha256": "2cbfda9bca8a7f2f4970eb49cbec3270dfc12310adfec5ef5dd6c4870a96793b",
+      "tmpfs_options": "rw,nosuid,nodev,noexec,mode=0700,size=8m",
+      "transport": "exact_container_stdin_to_private_tmpfs",
+      "write_gate_sha256": "7402460740b59686578fd8389a713fd5ce237c07452d64d8a2b017fbabcd37da"
+    },
+    "container_name": "wa-p0c-cloud-two-history-140a0f39-b88c-4e73-9cd7-75decafb7db4",
+    "database": "wa_p0c_rehearsal",
+    "image": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-two-history-v2",
+      "workinants.rehearsal.run": "140a0f39-b88c-4e73-9cd7-75decafb7db4"
+    },
+    "network": "none",
+    "volume_name": "wa-p0c-cloud-two-history-140a0f39-b88c-4e73-9cd7-75decafb7db4-data"
+  },
+  "transport": {
+    "confirmed_dispatches": 326,
+    "global_backend_closures": 71,
+    "unknown_closure": false
+  },
+  "verified_committed_sources": 581,
+  "verified_evidence_files": 58,
+  "verified_external_tool_members": 10300,
+  "verified_generated_source8_members": 8,
+  "verified_runtime_files": 12,
+  "volume_created_at": "2026-11-29T04:27:11Z"
+}

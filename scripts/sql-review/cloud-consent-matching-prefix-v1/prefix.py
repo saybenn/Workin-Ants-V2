@@ -202,6 +202,9 @@ def coordinate(owner, native, recipe, assets, old):
             self.instances, self.sequence = {}, 0
             self.columns = context["GRANT_COLUMNS"]
 
+        def session(self, role):
+            return Session(role, self)
+
         def asset(self, leaf):
             text = self.assets[leaf]
             protocol.require(protocol.sha(text.encode()) == self.recipe["asset_sha256"][leaf], "CONSENT_RECIPE_DRIFT")
@@ -219,7 +222,7 @@ def coordinate(owner, native, recipe, assets, old):
 
         def exercise(self):
             evidence.stage("BEGIN_APP_TRANSACTION", CASE)
-            session = Session("wa_app_runtime", self)
+            session = self.session("wa_app_runtime")
             try:
                 session.begin("read committed")
                 backend = session.capture()
