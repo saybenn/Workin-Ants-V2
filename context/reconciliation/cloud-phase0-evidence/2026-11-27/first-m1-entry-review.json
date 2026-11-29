@@ -11,6 +11,8 @@
   "assertion_ledger_sha256": "9457663ec0cf82643710e37151dc04ba45c33b4e3a051750d29aa0f007934567",
   "assertion_promotions": 0,
   "executed_prompt_sha256": "d625aa7ac4b111756dc0692da49ce7f70c715906cf8c5a22828b3c2c68e24d26",
+  "delivered_prompt_sha256": "6d193c0dedba2730928ea6c1baaa4de4e0e1df9daa09c35b715be549cd77240b",
+  "prompt_clarification": "The delivered wording explicitly keeps Posture D in effect and Step 20 inactive.",
   "offline_identity_reference": {
     "all_reference_count": 24,
     "command": "python -B tests/contracts/reference_protocols.py",
