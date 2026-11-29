@@ -1,0 +1,85 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.assignDefaultFreeTrack = assignDefaultFreeTrack;
+const owner_transaction_1 = require("../../../server/platform/persistence/owner-transaction");
+const track_enrollment_repository_1 = require("../infrastructure/track-enrollment-repository");
+const track_enrollment_scope_1 = require("../infrastructure/track-enrollment-scope");
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const key = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const sha256 = /^[0-9a-f]{64}$/;
+const maxGeneration = BigInt("9223372036854775807");
+function acceptsKnownInput(input) {
+    const { customer, source, catalog, lease } = input;
+    const ids = [customer.customerProfileId, customer.userId, source.outboxId, source.creationReceiptId,
+        catalog.planId, catalog.definitionId, catalog.membershipId, lease.workId, ...Object.values(input.rows)];
+    const ownerKeys = [catalog.planKey, catalog.planVersion, catalog.definitionKey,
+        input.decisionRef, input.historyName, input.attemptReasonCode];
+    return ids.every((id) => typeof id === "string" && uuid.test(id)) && new Set(ids).size === ids.length
+        && customer.variant === "customer_buyer_profile.authority_facts.v1"
+        && customer.lifecycle === "active" && customer.sourceToken === "0" && source.privacyGeneration === "0"
+        && typeof customer.asOf === "string" && Number.isFinite(Date.parse(customer.asOf))
+        && ownerKeys.every((value) => typeof value === "string" && key.test(value))
+        && typeof catalog.planContentHash === "string" && sha256.test(catalog.planContentHash)
+        && typeof catalog.value === "boolean" && (catalog.usagePeriod === null || key.test(catalog.usagePeriod))
+        && typeof lease.fence === "bigint" && lease.fence > BigInt(0) && lease.fence <= maxGeneration
+        && typeof lease.token === "string" && sha256.test(lease.token)
+        && lease.expiresAt instanceof Date && Number.isFinite(lease.expiresAt.getTime());
+}
+/**
+ * The trusted server caller supplies a registered Worker action, current Customer owner facts
+ * and the approved complete one-binding Free catalog before invoking this known-lease path.
+ * Processing commits the attached effect. Work acknowledgment remains a separate lease action.
+ */
+async function assignDefaultFreeTrack(database, context, input) {
+    const known = {
+        ...input,
+        lease: { ...input.lease, expiresAt: new Date(input.lease.expiresAt) },
+        customer: { ...input.customer },
+        source: { ...input.source },
+        catalog: { ...input.catalog },
+        rows: { ...input.rows },
+    };
+    if (!acceptsKnownInput(known) || database.runtimeLogin !== "wa_worker" || !("servicePrincipal" in context.principal)
+        || !key.test(context.principal.servicePrincipal) || context.owner !== track_enrollment_scope_1.trackOwner || context.action !== track_enrollment_scope_1.enrollmentAction
+        || context.purpose !== track_enrollment_scope_1.enrollmentPurpose || context.targetKind !== "RuntimeWorkItem"
+        || context.targetId !== known.lease.workId || context.sourceGeneration !== known.lease.fence)
+        return { status: "denied" };
+    const expectedFields = (0, track_enrollment_scope_1.firstFreeEnrollmentFields)(known);
+    if (context.allowedFields.length !== expectedFields.length
+        || !expectedFields.every((field, index) => context.allowedFields[index] === field))
+        return { status: "denied" };
+    const semanticKey = `${track_enrollment_scope_1.customerOwner}/${known.customer.customerProfileId}/default-free-enrollment/v1`;
+    const worker = context.principal.servicePrincipal;
+    try {
+        return await (0, owner_transaction_1.runOwnerTransaction)(database, context, async (query) => {
+            const work = await (0, track_enrollment_repository_1.readLiveWork)(query, known, semanticKey);
+            if (!work)
+                return { status: "unavailable" };
+            const fingerprint = await (0, track_enrollment_repository_1.readExactIntent)(query, known, semanticKey);
+            if (!fingerprint)
+                return { status: "unavailable" };
+            const command = (0, track_enrollment_repository_1.enrollmentCommand)(known, semanticKey, fingerprint);
+            if (work.effectReceiptId !== null) {
+                if (work.effectReceiptId !== known.rows.effect)
+                    return { status: "unavailable" };
+                const value = await (0, track_enrollment_repository_1.readAttachedEnrollment)(query, known, command);
+                return value ? { status: "replay", value } : { status: "unavailable" };
+            }
+            if (!await (0, track_enrollment_repository_1.readApprovedFreeCatalog)(query, known))
+                return { status: "unavailable" };
+            const value = await (0, track_enrollment_repository_1.commitFirstFreeEnrollment)(query, known, command, work, worker);
+            return { status: "enrolled", value };
+        });
+    }
+    catch (error) {
+        if (!(error instanceof owner_transaction_1.OwnerTransactionFailure))
+            throw error;
+        if (error.code === "context_denied")
+            return { status: "denied" };
+        if (error.code === "commit_unconfirmed")
+            return { status: "unconfirmed" };
+        if (error.code === "rolled_back")
+            return { status: "rolled_back" };
+        return { status: "unavailable" };
+    }
+}

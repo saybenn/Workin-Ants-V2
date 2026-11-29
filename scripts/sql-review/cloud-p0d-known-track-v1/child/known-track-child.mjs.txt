@@ -1,0 +1,589 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { stdin, stdout } from "node:process";
+import { pathToFileURL } from "node:url";
+import customer from "./compiled/features/customer_buyer_profile/application/resolve-customer-actor.js";
+import track from "./compiled/features/track_subscription_entitlement/application/assign-default-free-track.js";
+import trackScope from "./compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-scope.js";
+import owner from "./compiled/server/platform/persistence/owner-transaction.js";
+import work from "./compiled/server/platform/runtime/work-leases.js";
+
+const schema = "workinants.p0d-known-track-node.v1";
+const fixtureSha = "317c7ad3bc5066fd90cf24c809453663dcc25ac3281411651380d286470bc1cb";
+const database = "wa_p0c_rehearsal";
+const driverPath = "/run/wa-f0-tools/node_modules/postgres/src/index.js";
+const roleName = { app: "wa_app_runtime", worker: "wa_worker", issuer: "wa_context_issuer" };
+const sequence = [
+  ["CUSTOMER", "primary", "app", "customer", "created"],
+  ["SCHEDULE", "primary", "app", "schedule", "scheduled"],
+  ["CLAIM", "primary", "worker", "claim", "claimed"],
+  ["ENROLL", "primary", "worker", "track", "enrolled"],
+  ["REPLAY", "primary", "worker", "track", "replay"],
+  ["FAULT_CUSTOMER", "rollback", "app", "customer", "created"],
+  ["FAULT_SCHEDULE", "rollback", "app", "schedule", "scheduled"],
+  ["FAULT_CLAIM", "rollback", "worker", "claim", "claimed"],
+  ["LATE_FAILURE", "rollback", "worker", "track", "rolled_back"],
+  ["RETRY", "rollback", "worker", "track", "enrolled"],
+  ["STALE", "primary", "worker", "track", "unavailable"],
+];
+const ownerCodes = {
+  target_mismatch: "OWNER_TARGET_MISMATCH",
+  context_denied: "OWNER_CONTEXT_DENIED",
+  transaction_closed: "OWNER_TRANSACTION_CLOSED",
+  rolled_back: "OWNER_ROLLED_BACK",
+  database_unavailable: "OWNER_DATABASE_UNAVAILABLE",
+  commit_unconfirmed: "OWNER_COMMIT_UNCONFIRMED",
+};
+const unconfirmed = new Set(["OWNER_DATABASE_UNAVAILABLE", "OWNER_COMMIT_UNCONFIRMED", "TRANSACTION_UNCONFIRMED",
+  "OBSERVATION_UNCONFIRMED", "OUTCOME_UNCONFIRMED", "UNEXPECTED_FAILURE"]);
+const hex = /^[0-9a-f]{64}$/;
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const xid = /^[1-9][0-9]{0,19}$/;
+const sqlstate = /^[0-9A-Z]{5}$/;
+const hash = (value) => createHash("sha256").update(value).digest("hex");
+
+// The Work SELECT/INSERT/UPDATE suffixes are the accepted phase-specific fields.
+// prepare.py checks their exact identity against the immutable accepted scopes.
+export const workSelect = [
+  "attemptCount", "createdAt", "effectReceiptId", "fence", "handlerName", "id", "leaseExpiresAt",
+  "leaseTokenHash", "mutationTransactionId", "nextAttemptAt", "outboxMessageId", "semanticWorkKey", "state",
+];
+export const scheduleInsert = [
+  "attemptCount", "effectReceiptId", "fence", "handlerName", "id", "leaseExpiresAt", "leaseTokenHash",
+  "nextAttemptAt", "outboxMessageId", "semanticWorkKey", "state",
+];
+export const claimUpdate = ["@row", "attemptCount", "fence", "leaseExpiresAt", "leaseTokenHash", "state"];
+
+// Hash the normalized, unbound source template. No parameter values enter template hashing or diagnostics.
+const trackTemplates = new Map([
+  ["f80acc1bec73833f6d9ba1c5e69cc636e231137b99edb62c86faef85deec1cb3", "LEASE_BIND"],
+  ["a4376a5bcbf160063c2e9100b3dc23916b95db80efe65a78ce922bd4f75de8db", "TRACK_LIVE_WORK"],
+  ["5febc09a282dff03e1b37c21c15eaab5cee037154f7d1514f86944ecbbc75001", "TRACK_INTENT"],
+  ["8605d9fcf7c173bf40644ce26a4ecfacc10dc4c8a34fef74cb03fbc225f2b3a0", "TRACK_CATALOG"],
+  ["e58f41d1c5c1f57b0362e21d309ac625bb4bc8800c8dbb3b41c4294cabbcd810", "TRACK_EFFECT_MATCH"],
+  ["7e40692e26cf28fa50fbfcb8d40c64f95ad8d8587f091dd7451fefae5870d98f", "TRACK_ATTACHMENT"],
+  ["a07a2ba4783ac357d93a09f8644054a6b4daca62740b9d0b133862a6d2c39485", "TRACK_COMMAND_INSERT"],
+  ["f54e7811e2cd9dfc5def5589a0a1b77615cfb77f402d49a31cd6826348a0a6c2", "TRACK_COMMAND_COMMIT"],
+  ["c22c762c9d455cacc1fe5eba3a0f05f73d599969dbf0e890a2746ae61f78ed91", "TRACK_EFFECT"],
+  ["d033373c22a78ea99e52a117d51c7d5b0aa8dae07675381fdc82afdada0727e1", "TRACK_INBOX"],
+  ["6354708d87fbad33dcaa8d189ba3e901a9490293c9460d6abf8a5d3264ee3ce0", "TRACK_WORK_LINK"],
+  ["e8c864b3ee4b4e9e1ee6349c9bc0018a968e0d8b9ccbbd804cf103ce1fcb6a31", "TRACK_SUBSCRIPTION"],
+  ["c5a8392d138ce2b83c9460e6d321be330903f346c2572305ec10295e6b86e547", "TRACK_SELECTION"],
+  ["92837c8c4ea415673116212dfa85746c279651df5e3ae744e16d9e0853838ddc", "TRACK_HISTORY"],
+  ["f1e9dcc25168df2d8dc19911290208cbe00e168548c6a3000a127817cbbadeeb", "TRACK_GRANT"],
+  ["eaa984d131a2bf3b3c3bdee7d8b3bfc393122711b5aa3b7d7166284e0e05ae75", "TRACK_ENROLLMENT"],
+  ["ab99a1a53916aaa3c85a2eb88b9f60b0744a14221e469ad3a29209a917c780aa", "TRACK_EVIDENCE"],
+  ["1accb6d0146095533f29490daefc77b7e6e38d6e6afbba8762c8c759356c350e", "TRACK_ATTEMPT"],
+]);
+const trackStart = ["LEASE_BIND", "TRACK_LIVE_WORK"];
+const trackAttach = ["TRACK_EFFECT_MATCH", "COMMAND_READ", "TRACK_ATTACHMENT"];
+const trackWrite = [...trackStart, "TRACK_INTENT", "TRACK_CATALOG", "TRACK_COMMAND_INSERT", "TRACK_COMMAND_COMMIT",
+  "TRACK_EFFECT", "TRACK_INBOX", "TRACK_EFFECT_MATCH", "TRACK_WORK_LINK", "TRACK_SUBSCRIPTION", "TRACK_SELECTION",
+  "TRACK_HISTORY", "TRACK_GRANT", "TRACK_ENROLLMENT", "TRACK_EVIDENCE", "TRACK_EVIDENCE", "TRACK_EVIDENCE",
+  "TRACK_ATTEMPT", ...trackAttach];
+const workTrace = {
+  customer: ["COMMAND_READ", "SOURCE_CLOCK", ...Array(6).fill("CUSTOMER_WRITE")],
+  schedule: ["WORK_READ", "WORK_INSERT"],
+  claim: ["LEASE_BIND", "WORK_UPDATE"],
+};
+const updateSteps = new Set(["WORK_UPDATE", "TRACK_COMMAND_COMMIT", "TRACK_WORK_LINK"]);
+const insertSteps = new Set(["ISSUER_GRANT", "CUSTOMER_WRITE", "WORK_INSERT", "TRACK_COMMAND_INSERT", "TRACK_EFFECT",
+  "TRACK_INBOX", "TRACK_SUBSCRIPTION", "TRACK_SELECTION", "TRACK_HISTORY", "TRACK_GRANT", "TRACK_ENROLLMENT",
+  "TRACK_EVIDENCE", "TRACK_ATTEMPT"]);
+
+class ProofFailure extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+}
+class LateAttachmentFault extends Error {}
+
+function need(condition, code = "OBSERVATION_UNCONFIRMED") {
+  if (!condition) throw new ProofFailure(code);
+}
+
+function failureCode(error) {
+  if (error instanceof ProofFailure) return error.code;
+  if (error instanceof owner.OwnerTransactionFailure && Object.hasOwn(ownerCodes, error.code)) {
+    return ownerCodes[error.code];
+  }
+  return "UNEXPECTED_FAILURE";
+}
+
+async function* readLines(stream) {
+  const buffer = Buffer.alloc(1024);
+  let length = 0;
+  try {
+    for await (const chunk of stream) {
+      need(Buffer.isBuffer(chunk), "INPUT_FORMAT");
+      for (const byte of chunk) {
+        if (byte === 10) {
+          need(length > 0, "INPUT_FORMAT");
+          const line = buffer.toString("ascii", 0, length);
+          buffer.fill(0, 0, length);
+          length = 0;
+          yield line;
+        } else {
+          need(byte >= 32 && byte <= 126 && length < buffer.length, "INPUT_FORMAT");
+          buffer[length++] = byte;
+        }
+      }
+    }
+    need(length === 0, "INPUT_FORMAT");
+  } finally {
+    buffer.fill(0);
+  }
+}
+
+function credentials(line) {
+  const match = /^\{"phase":"INIT","app":"([0-9a-f]{64})","worker":"([0-9a-f]{64})","issuer":"([0-9a-f]{64})"\}$/.exec(line ?? "");
+  need(match && new Set(match.slice(1)).size === 3, "CREDENTIAL_FORMAT");
+  return { app: match[1], worker: match[2], issuer: match[3] };
+}
+
+function command(line, phase, needsClock, now) {
+  const match = /^\{"phase":"([A-Z_]+)"(?:,"server_ms":([1-9][0-9]{12}))?\}$/.exec(line ?? "");
+  need(match && match[1] === phase && Boolean(match[2]) === needsClock, "PHASE_ORDER");
+  if (!needsClock) return null;
+  const sample = Number(match[2]);
+  need(Math.abs(sample - now()) <= 5000, "CLOCK_SAMPLE_OUT_OF_RANGE");
+  return sample;
+}
+
+function poolOptions(login, password, debug) {
+  return {
+    host: "127.0.0.1", port: 5432, database, username: roleName[login], password, ssl: false,
+    max: 1, idle_timeout: 0, max_lifetime: 0, connect_timeout: 5, fetch_types: true, prepare: false,
+    onnotice: () => {}, debug,
+    connection: { application_name: "wa_p0d_known_track_" + login, TimeZone: "UTC", statement_timeout: 5000,
+      lock_timeout: 1000, idle_in_transaction_session_timeout: 15000 },
+  };
+}
+
+export function loadFixture(raw) {
+  need(hash(raw) === fixtureSha, "FIXTURE_UNCONFIRMED");
+  const fixture = JSON.parse(raw);
+  need(fixture.schema === "workinants.p0d-known-track-fixture.v1"
+    && fixture.servicePrincipal === "lease-revoke-worker.v1"
+    && fixture.cases.primary.customer.fields.length === 179
+    && fixture.cases.rollback.customer.fields.length === 179, "FIXTURE_UNCONFIRMED");
+  return fixture;
+}
+
+function workFields(workId, fieldType) {
+  const prefix = "RuntimeWorkItem/" + workId + "/";
+  const group = (operation, fields) => fields.map((field) => prefix + operation + "/" + field);
+  const select = group("SELECT", workSelect);
+  const suffix = prefix + "revision/0";
+  return fieldType === "schedule" ? [...group("INSERT", scheduleInsert), ...select, suffix]
+    : [...select, ...group("UPDATE", claimUpdate), suffix];
+}
+
+function leaseProof(lease) {
+  if (!lease) return null;
+  const bytes = Buffer.from(lease.token, "hex");
+  try {
+    return { fence: Number(lease.fence), deadline_ms: lease.expiresAt.getTime(), lease_digest_sha256: hash(hash(bytes)) };
+  } finally {
+    bytes.fill(0);
+  }
+}
+
+function checkedLease(lease, workId, due) {
+  need(lease?.workId === workId && lease.fence === 1n && hex.test(lease.token)
+    && lease.expiresAt instanceof Date && lease.expiresAt.getTime() === due.getTime(), "LEASE_RESULT_UNCONFIRMED");
+  return lease;
+}
+
+function checkedCustomer(value, spec) {
+  const { target, request, fingerprint } = spec;
+  const stamp = value?.receipt?.recordedAt;
+  need(value?.customerProfileId === target.customerProfileId && value.userId === target.userId
+    && value.lifecycle === "active" && value.sourceToken === "0" && value.receipt.owner === trackScope.customerOwner
+    && value.receipt.id === target.receiptId && value.receipt.semanticKey === request.semanticKey
+    && value.receipt.fingerprint === fingerprint && value.receipt.sourceToken === "0"
+    && typeof stamp === "string" && Number.isFinite(Date.parse(stamp))
+    && stamp === new Date(stamp).toISOString(), "SOURCE_RESULT_UNCONFIRMED");
+  return value;
+}
+
+function knownEnrollment(fixture, spec, state) {
+  const { lease, value } = state;
+  need(lease && value, "LEASE_RESULT_UNCONFIRMED");
+  return {
+    lease,
+    customer: { variant: "customer_buyer_profile.authority_facts.v1", customerProfileId: value.customerProfileId,
+      userId: value.userId, lifecycle: value.lifecycle, sourceToken: value.sourceToken, asOf: value.receipt.recordedAt },
+    source: { outboxId: spec.customer.target.defaultFreeIntentId, creationReceiptId: value.receipt.id, privacyGeneration: "0" },
+    catalog: fixture.catalog, rows: spec.rows, decisionRef: spec.decisionRef, historyName: spec.historyName,
+    attemptReasonCode: spec.attemptReasonCode,
+  };
+}
+
+function actionContext(kind, spec, fixture, input, now) {
+  const principal = kind === "claim" || kind === "track" ? { servicePrincipal: fixture.servicePrincipal }
+    : { userId: spec.customer.target.userId };
+  const base = { principal, securityGeneration: 0n, sourceGeneration: 0n,
+    policyVersion: "wa-p0d-known-track.v1", expiresAt: new Date(now() + 120000) };
+  if (kind === "customer") {
+    return { ...base, owner: trackScope.customerOwner, action: "SH-004.v1", purpose: "provision",
+      targetKind: "CustomerProfile", targetId: spec.customer.target.customerProfileId, allowedFields: spec.customer.fields };
+  }
+  const target = { targetKind: "RuntimeWorkItem", targetId: spec.workId };
+  if (kind === "track") {
+    const allowedFields = trackScope.firstFreeEnrollmentFields(input);
+    need(allowedFields.length === 358, "FIXTURE_UNCONFIRMED");
+    return { ...base, ...target, owner: trackScope.trackOwner, action: trackScope.enrollmentAction,
+      purpose: trackScope.enrollmentPurpose, sourceGeneration: input.lease.fence, allowedFields };
+  }
+  return { ...base, ...target, owner: "platform_integration_owner", action: "runtime." + kind + "_work.v1",
+    purpose: "work." + kind, allowedFields: workFields(spec.workId, kind) };
+}
+
+function queryStep(parts, side, kind) {
+  const sql = parts.join("?").trim().replace(/\s+/g, " ");
+  if (sql.includes('AS "backendStart"') && sql.includes("pg_catalog.pg_stat_activity")) {
+    return side === "issuer" ? "ISSUER_BACKEND" : "RUNTIME_BACKEND";
+  }
+  if (side === "issuer" && sql.startsWith("INSERT INTO platform.database_action_grant ")) return "ISSUER_GRANT";
+  if (side !== "runtime") return undefined;
+  if (sql.startsWith("SELECT platform_private.bind_request_context(")) return "REQUEST_BIND";
+  if (sql.includes("FROM platform.runtime_command_receipt WHERE id = ")) return "COMMAND_READ";
+  const trackStep = trackTemplates.get(hash(sql));
+  if (kind === "track" || trackStep === "LEASE_BIND") return trackStep;
+  if (kind === "customer") {
+    if (sql === "SELECT pg_catalog.transaction_timestamp() AS occurred") return "SOURCE_CLOCK";
+    if (/\bINSERT INTO (?:app.customer_profiles|app.customer_profile_lifecycle_event|platform.(?:runtime_command_receipt|owner_mutation_evidence|runtime_outbox_message))\b/.test(sql)) {
+      return "CUSTOMER_WRITE";
+    }
+  }
+  if (sql.startsWith("SELECT id::text, outbox_message_id::text, handler_name, semantic_work_key FROM platform.runtime_work_item ")) return "WORK_READ";
+  if (sql.startsWith("INSERT INTO platform.runtime_work_item ")) return "WORK_INSERT";
+  if (sql.startsWith("UPDATE platform.runtime_work_item SET state = 'leased', fence = fence + 1,")) return "WORK_UPDATE";
+  return undefined;
+}
+
+function newTransaction() {
+  return { backend: null, reads: 0, terminal: [], settled: null };
+}
+
+function newAudit(phase, kind, runtimeRole, context, spec, input) {
+  const expected = phase === "STALE" ? trackStart : phase === "REPLAY" ? [...trackStart, "TRACK_INTENT", ...trackAttach]
+    : kind === "track" ? trackWrite : workTrace[kind];
+  return { phase, kind, runtimeRole, context, spec, input, expected, trace: [],
+    runtime: newTransaction(), issuer: newTransaction(), diagnostic: null,
+    mutations: 0, grantId: null, liveAt: null, liveRows: null, attempts: 0, attachment: 0, injected: false, binds: 0,
+  };
+}
+
+function mark(audit, step, count) {
+  audit.diagnostic = { step, rows: count, sqlstate: audit.diagnostic?.sqlstate ?? null };
+}
+
+function driverFailure(audit, side, error) {
+  if (error?.name !== "PostgresError" || typeof error.code !== "string" || !sqlstate.test(error.code)) return;
+  if (!audit.diagnostic) mark(audit, side === "issuer" ? "ISSUER_BACKEND" : "RUNTIME_BACKEND", null);
+  if (audit.diagnostic.sqlstate === null) audit.diagnostic.sqlstate = error.code;
+}
+
+function acknowledgeBackend(audit, side, rows) {
+  const row = rows[0];
+  const login = roleName[side === "issuer" ? "issuer" : audit.runtimeRole];
+  need(rows.length === 1 && row.login === login && row.role === login && row.database === database
+    && row.isolation === "read committed" && row.serverAddress === "127.0.0.1/32"
+    && row.serverPort === 5432 && Number.isSafeInteger(row.pid) && row.pid > 0
+    && typeof row.xid === "string" && xid.test(row.xid)
+    && typeof row.backendStart === "string" && row.backendStart.length > 0
+    && typeof row.serverStart === "string" && row.serverStart.length > 0);
+  const tx = audit[side];
+  const prior = tx.backend;
+  need(!prior || ["pid", "xid", "backendStart", "serverStart"].every((field) => prior[field] === row[field]));
+  tx.backend = row;
+  tx.reads += 1;
+}
+
+function acknowledgeGrant(audit, rows, bindings) {
+  const { context, runtime, issuer } = audit;
+  const grant = rows[0]?.id;
+  const login = roleName[audit.runtimeRole];
+  const { userId = null, servicePrincipal = null } = context.principal;
+  const allowed = bindings[10]?.value;
+  need(issuer.backend && runtime.backend && audit.grantId === null && rows.length === 1
+    && typeof grant === "string" && uuid.test(grant) && bindings.length === 17 && bindings[0] === grant
+    && bindings[2] === userId && bindings[3] === servicePrincipal && bindings[4] === login
+    && bindings[5] === context.owner && bindings[6] === context.action && bindings[7] === context.purpose
+    && bindings[8] === context.targetKind && bindings[9] === context.targetId
+    && Array.isArray(allowed) && allowed.length === context.allowedFields.length
+    && context.allowedFields.every((field, index) => allowed[index] === field)
+    && bindings[11] === context.policyVersion && bindings[12] === context.securityGeneration.toString()
+    && bindings[13] === context.sourceGeneration.toString()
+    && bindings[14] === runtime.backend.pid && bindings[15] === runtime.backend.xid
+    && bindings[16] === context.expiresAt.toISOString());
+  audit.grantId = grant;
+}
+
+function acknowledgeTrack(audit, step, rows, bindings) {
+  const { lease, customer: actor, source, rows: ids } = audit.input;
+  const semantic = trackScope.customerOwner + "/" + actor.customerProfileId + "/default-free-enrollment/v1";
+  if (step === "LEASE_BIND") {
+    need(bindings.length === 2 && bindings[0] === lease.token && bindings[1] === lease.fence.toString()
+      && rows.length === 1 && rows[0].secret_bound === true && rows[0].fence_bound === true);
+  }
+  if (step === "TRACK_LIVE_WORK") {
+    need(bindings.length === 5 && bindings[0] === lease.workId && bindings[1] === source.outboxId
+      && bindings[2] === trackScope.enrollmentAction && bindings[3] === semantic && bindings[4] === lease.fence.toString());
+    if (audit.phase === "STALE") {
+      need(rows.length === 0);
+    } else {
+      const row = rows[0];
+      const time = row?.started_at;
+      need(rows.length === 1 && row.id === lease.workId && row.attempt_count === 1
+        && row.effect_receipt_id === (audit.phase === "REPLAY" ? ids.effect : null)
+        && time instanceof Date && Number.isSafeInteger(time.getTime()) && time < lease.expiresAt, "LEASE_WINDOW_UNCONFIRMED");
+      audit.liveAt = time.getTime();
+    }
+    audit.liveRows = rows.length;
+  }
+  if (step === "TRACK_ATTEMPT") {
+    need(bindings.length === 7 && bindings[0] === ids.attempt && bindings[1] === lease.workId && bindings[2] === 1
+      && bindings[3] === lease.fence.toString() && bindings[4] === audit.context.principal.servicePrincipal
+      && bindings[5] === audit.input.attemptReasonCode && bindings[6] === new Date(audit.liveAt).toISOString());
+    audit.attempts += 1;
+  }
+  if (step === "TRACK_ATTACHMENT") {
+    need(bindings.length === 12 && bindings[0] === ids.effect && bindings[1] === ids.command
+      && bindings[3] === ids.inbox && bindings[4] === source.outboxId && bindings[5] === ids.enrollment
+      && bindings[6] === actor.userId && bindings[7] === actor.customerProfileId
+      && bindings[9] === ids.selection && bindings[10] === semantic
+      && rows.length === 1 && rows[0].id === ids.effect && audit.trace.length === audit.expected.length
+      && audit.mutations === (audit.phase === "REPLAY" ? 0 : 14)
+      && audit.attempts === (audit.phase === "REPLAY" ? 0 : 1));
+    audit.attachment += 1;
+    if (audit.phase === "LATE_FAILURE") {
+      audit.injected = true;
+      throw new LateAttachmentFault();
+    }
+  }
+}
+
+async function observeQuery(audit, side, tx, parts, bindings) {
+  const step = queryStep(parts, side, audit.kind);
+  need(step);
+  mark(audit, step, null);
+  const technical = ["ISSUER_BACKEND", "RUNTIME_BACKEND", "ISSUER_GRANT", "REQUEST_BIND"].includes(step);
+  if (!technical) need(audit.expected[audit.trace.length] === step && audit.binds === 1);
+  let rows;
+  try {
+    rows = await tx(parts, ...bindings);
+  } catch (error) {
+    driverFailure(audit, side, error);
+    throw error;
+  }
+  mark(audit, step, Number.isInteger(rows.length) && rows.length >= 0 && rows.length <= 32 ? rows.length : null);
+  if (step === "ISSUER_BACKEND" || step === "RUNTIME_BACKEND") {
+    acknowledgeBackend(audit, side, rows);
+    return rows;
+  }
+  if (step === "ISSUER_GRANT") {
+    need(rows.command === "INSERT" && rows.count === 1);
+    acknowledgeGrant(audit, rows, bindings);
+    return rows;
+  }
+  if (step === "REQUEST_BIND") {
+    need(rows.command === "SELECT" && rows.length === 1 && bindings.length === 1
+      && typeof bindings[0] === "string" && hex.test(bindings[0]) && audit.issuer.settled === "fulfilled");
+    audit.binds += 1;
+    return rows;
+  }
+  audit.trace.push(step);
+  const mutation = insertSteps.has(step) ? "INSERT" : updateSteps.has(step) ? "UPDATE" : null;
+  if (mutation) {
+    need(rows.command === mutation && rows.count === 1);
+    audit.mutations += 1;
+  } else {
+    need(rows.command === "SELECT" && rows.count === rows.length);
+  }
+  if (audit.kind === "track") acknowledgeTrack(audit, step, rows, bindings);
+  return rows;
+}
+
+function observedPool(audit, side, raw) {
+  return {
+    async begin(level, callback) {
+      need(level === "isolation level read committed" && audit[side].settled === null);
+      try {
+        const result = await raw.begin(level, (tx) => {
+          const observe = (parts, ...bindings) => observeQuery(audit, side, tx, parts, bindings);
+          if (side === "issuer") observe.array = (...args) => tx.array(...args);
+          return callback(observe);
+        });
+        audit[side].settled = "fulfilled";
+        return result;
+      } catch (error) {
+        audit[side].settled = "rejected";
+        driverFailure(audit, side, error);
+        throw error;
+      }
+    },
+    end: (options) => raw.end(options),
+  };
+}
+
+function openPool(audit, side, rawRole, secret, createPool) {
+  const raw = createPool(poolOptions(rawRole, secret, (_connection, statement) => {
+    const verb = statement.trim().toLowerCase();
+    if (verb === "commit" || verb === "rollback") audit[side].terminal.push(verb);
+  }));
+  return observedPool(audit, side, raw);
+}
+
+function verifiedTransaction(audit) {
+  const { runtime, issuer, injected } = audit;
+  const terminal = injected ? "rollback" : "commit";
+  need(runtime.reads === (injected ? 2 : 3) && issuer.reads === 2
+    && runtime.settled === (injected ? "rejected" : "fulfilled") && issuer.settled === "fulfilled"
+    && runtime.terminal.join(",") === terminal && issuer.terminal.join(",") === "commit"
+    && runtime.backend.pid !== issuer.backend.pid && runtime.backend.xid !== issuer.backend.xid
+    && runtime.backend.serverStart === issuer.backend.serverStart && audit.grantId !== null && audit.binds === 1
+    && audit.diagnostic?.sqlstate === null, "TRANSACTION_UNCONFIRMED");
+  return { runtime: { pid: runtime.backend.pid, xid: runtime.backend.xid, terminal },
+    issuer: { pid: issuer.backend.pid, xid: issuer.backend.xid, terminal: "commit", grant_id: audit.grantId } };
+}
+
+function trackEvidence(audit, result, state) {
+  const { phase, input } = audit;
+  const stale = phase === "STALE";
+  const replay = phase === "REPLAY";
+  const fault = phase === "LATE_FAILURE";
+  const hasValue = !stale && !fault;
+  need(audit.trace.length === audit.expected.length && audit.mutations === (stale || replay ? 0 : 14)
+    && audit.attachment === (stale ? 0 : 1) && audit.attempts === (stale || replay ? 0 : 1)
+    && audit.liveRows === (stale ? 0 : 1) && audit.injected === fault
+    && (stale ? audit.liveAt === null : Number.isSafeInteger(audit.liveAt)));
+  let digest = null;
+  if (hasValue) {
+    const value = result.value;
+    need(value && Object.keys(value).sort().join(",") === "outcome,receipt,selectionRevision"
+      && value.outcome === "enrolled" && value.selectionRevision === "0" && value.receipt === input.rows.enrollment,
+      "OUTCOME_UNCONFIRMED");
+    digest = hash(JSON.stringify([value.outcome, value.selectionRevision, value.receipt]));
+    if (replay) need(digest === state.resultDigest, "OUTCOME_UNCONFIRMED");
+    else state.resultDigest = digest;
+  }
+  return { result_sha256: digest, live_work_at_ms: audit.liveAt, live_work_rows: audit.liveRows,
+    attempt_insert_count: audit.attempts,
+    attachment_rows: audit.attachment, injected_after_attachment: audit.injected };
+}
+
+async function invoke(kind, target, context, fixtureCase, state, enrollment, due) {
+  if (kind === "customer") return customer.provisionKnownCustomerProfile(target, context, fixtureCase.customer.request,
+    fixtureCase.customer.target);
+  if (kind === "claim") return work.claimKnownWorkLease(target, context, fixtureCase.workId, 0n, due);
+  if (kind === "track") return track.assignDefaultFreeTrack(target, context, enrollment);
+  need(state.value, "SOURCE_RESULT_UNCONFIRMED");
+  return work.scheduleKnownDefaultFreeWork(target, context, {
+    workId: fixtureCase.workId, outboxMessageId: fixtureCase.customer.target.defaultFreeIntentId,
+    customerProfileId: state.value.customerProfileId, userId: state.value.userId,
+  });
+}
+
+export async function runKnownTrackProof(stream, send, createPool, fixture, now = Date.now) {
+  const lines = readLines(stream);
+  const states = { primary: {}, rollback: {} };
+  let phase = "INIT";
+  let sequenceNumber = 0;
+  let closed = true;
+  let secrets;
+  let audit;
+  const report = (status, detail) => send({ schema, phase, sequence: sequenceNumber, status, pools_closed: closed, ...detail });
+  try {
+    secrets = credentials((await lines.next()).value);
+    report("READY", {});
+    for (const [wanted, caseName, login, kind, expected] of sequence) {
+      phase = wanted;
+      sequenceNumber += 1;
+      audit = undefined;
+      const sample = command((await lines.next()).value, phase, kind === "claim" || phase === "STALE", now);
+      const spec = fixture.cases[caseName];
+      const state = states[caseName];
+      const enrollment = kind === "track" ? knownEnrollment(fixture, spec, state) : null;
+      if (phase === "STALE") need(sample >= state.lease.expiresAt.getTime(), "LEASE_WINDOW_UNCONFIRMED");
+      const due = kind === "claim" ? new Date(sample + 18000) : null;
+      const context = actionContext(kind, spec, fixture, enrollment, now);
+      audit = newAudit(phase, kind, login, context, spec, enrollment);
+      const pools = [];
+      let result;
+      try {
+        closed = false;
+        const runtime = openPool(audit, "runtime", login, secrets[login], createPool);
+        pools.push(runtime);
+        const issuer = openPool(audit, "issuer", "issuer", secrets.issuer, createPool);
+        pools.push(issuer);
+        result = await invoke(kind, { runtime, issuer, runtimeLogin: roleName[login], expectedDatabase: database },
+          context, spec, state, enrollment, due);
+      } finally {
+        const ended = await Promise.allSettled(pools.map(async (pool) => pool.end({ timeout: 3 })));
+        closed = ended.every((entry) => entry.status === "fulfilled");
+      }
+      need(closed, "POOL_CLOSE_UNCONFIRMED");
+      need(result?.status === expected, "OUTCOME_UNCONFIRMED");
+      const observation = kind === "track" ? trackEvidence(audit, result, state) : null;
+      const transaction = verifiedTransaction(audit);
+      let lease = null;
+      if (kind !== "track") {
+        need(audit.trace.length === audit.expected.length && audit.mutations === (kind === "customer" ? 6 : 1));
+        if (kind === "customer") state.value = checkedCustomer(result.value, spec.customer);
+        if (kind === "schedule") need(result.workId === spec.workId, "SCHEDULE_RESULT_UNCONFIRMED");
+        if (kind === "claim") {
+          state.lease = checkedLease(result.lease, spec.workId, due);
+          lease = leaseProof(state.lease);
+        }
+      }
+      report("PHASE_PASS", { outcome: result.status, lease, ...transaction, track: observation });
+    }
+    phase = "FINISH";
+    sequenceNumber += 1;
+    audit = undefined;
+    command((await lines.next()).value, phase, false, now);
+    need((await lines.next()).done, "PHASE_ORDER");
+    report("PASS", { assertion_promotions: 0 });
+    return 0;
+  } catch (error) {
+    const code = failureCode(error);
+    report("STOPPED", { code, outcome_unconfirmed: !closed || unconfirmed.has(code), diagnostic: audit?.diagnostic ?? null });
+    return 1;
+  } finally {
+    secrets = undefined;
+    states.primary.lease = states.rollback.lease = undefined;
+    audit = undefined;
+    await lines.return();
+  }
+}
+
+async function main() {
+  const send = (value) => {
+    const ack = ["READY", "PHASE_PASS"].includes(value.status) ? "WA_P0D_TRACK_ACK|" + value.phase + "\n" : "";
+    stdout.write(JSON.stringify(value) + "\n" + ack);
+  };
+  const timer = setTimeout(() => stdin.destroy(new ProofFailure("SESSION_DEADLINE")), 90000);
+  try {
+    need(process.argv.length === 3 && process.argv[2] === driverPath && process.version === "v24.22.1", "DRIVER_IDENTITY");
+    const driver = pathToFileURL(driverPath);
+    const manifest = JSON.parse(await readFile(new URL("../package.json", driver), "utf8"));
+    need(manifest.name === "postgres" && manifest.version === "3.4.7", "DRIVER_IDENTITY");
+    const { default: createPool } = await import(driver.href);
+    need(typeof createPool === "function", "DRIVER_IDENTITY");
+    const fixture = loadFixture(await readFile(new URL("./track-fixture.json", import.meta.url)));
+    return await runKnownTrackProof(stdin, send, createPool, fixture);
+  } catch (error) {
+    send({ schema, phase: "ENTRY", sequence: 0, status: "STOPPED", pools_closed: true, code: failureCode(error),
+      outcome_unconfirmed: false, diagnostic: null });
+    return 1;
+  } finally {
+    clearTimeout(timer);
+    stdin.destroy();
+  }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) process.exitCode = await main();

@@ -1,0 +1,12 @@
+BEGIN;
+ALTER TABLE app.track_plans DISABLE TRIGGER owner_commit;
+ALTER TABLE app.track_entitlement_definitions DISABLE TRIGGER owner_commit;
+ALTER TABLE app.track_plan_entitlements DISABLE TRIGGER owner_commit;
+INSERT INTO app.track_plans ("id","track","key","name","status","billing_model","version","content_hash","updated_at") VALUES ('91141536-7eb6-563b-8265-ee85eb4658dd','customer','worker-control-synthetic-free','Synthetic SQL test only','active','free','worker-control-synthetic.v1','a49b9655d7a26d743969acf3013d48cfe86a97f7cc4696333706f5d26daa5944',clock_timestamp());
+INSERT INTO app.track_entitlement_definitions ("id","key","label","value_type","track","is_active","updated_at") VALUES ('51cd4eff-240b-57c3-8e71-bc02d7310a73','worker-control-synthetic-boolean','Synthetic SQL test only','boolean','customer',true,clock_timestamp());
+INSERT INTO app.track_plan_entitlements ("id","plan_id","entitlement_id","value_type","boolean_value","updated_at") VALUES ('31cd3254-dbb5-56d3-bf5f-0b17dcede2d5','91141536-7eb6-563b-8265-ee85eb4658dd','51cd4eff-240b-57c3-8e71-bc02d7310a73','boolean',true,clock_timestamp());
+SET CONSTRAINTS ALL IMMEDIATE;
+ALTER TABLE app.track_plan_entitlements ENABLE TRIGGER owner_commit;
+ALTER TABLE app.track_entitlement_definitions ENABLE TRIGGER owner_commit;
+ALTER TABLE app.track_plans ENABLE TRIGGER owner_commit;
+COMMIT;

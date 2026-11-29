@@ -1,0 +1,271 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { loadFixture, runKnownTrackProof } from "./known-track-child.mjs";
+
+const fixture = loadFixture(await readFile(new URL("./track-fixture.json", import.meta.url)));
+const phases = ["INIT", "CUSTOMER", "SCHEDULE", "CLAIM", "ENROLL", "REPLAY", "FAULT_CUSTOMER", "FAULT_SCHEDULE",
+  "FAULT_CLAIM", "LATE_FAILURE", "RETRY", "STALE", "FINISH"];
+const start = 1795917000000;
+const secrets = { app: "1".repeat(64), worker: "2".repeat(64), issuer: "3".repeat(64) };
+const customerOwner = "customer_buyer_profile";
+const trackOwner = "track_subscription_entitlement";
+const trackAction = "assignDefaultFreeTrack.v1";
+const resultSchema = "urn:workinants:database-review:foundation-payloads:v1#/$defs/assignDefaultFreeTrackCustomerResult";
+
+function result(command, rows, count = rows.length) {
+  return Object.assign(rows, { command, count });
+}
+
+function stubSession(mode = null) {
+  let phase;
+  let clock = start;
+  let poolNumber = 100;
+  const committed = {};
+  const effects = [];
+  const subjects = {};
+  const protectedBindings = [];
+  const outputs = [];
+  const pools = [];
+  const scopes = [];
+  let grantId = null;
+  const hash = (input) => createHash("sha256").update(input).digest("hex");
+  const commands = async function* () {
+    for (const item of phases) {
+      phase = item;
+      if (phase === "STALE") clock = start + 18001;
+      const input = phase === "INIT" ? { phase, ...secrets } : { phase };
+      if (["CLAIM", "FAULT_CLAIM", "STALE"].includes(phase)) input.server_ms = clock;
+      if (mode === "wrong-order" && phase === "CLAIM") input.phase = "RETRY";
+      yield Buffer.from(JSON.stringify(input) + "\n");
+    }
+  };
+
+  function createPool(options) {
+    const pid = ++poolNumber;
+    const { username: login } = options;
+    const issuer = login === "wa_context_issuer";
+    const xid = String(pid + 500);
+    const spec = fixture.cases[phase.startsWith("FAULT_") || ["LATE_FAILURE", "RETRY"].includes(phase) ? "rollback" : "primary"];
+    const { workId, rows: ids, customer: { target } } = spec;
+    const semantic = customerOwner + "/" + target.customerProfileId + "/default-free-enrollment/v1";
+    const fingerprint = hash(target.defaultFreeIntentId);
+    let ended = false;
+    pools.push({ pid, get ended() { return ended; } });
+    assert.equal(options.host, "127.0.0.1");
+    assert.equal(options.port, 5432);
+    assert.equal(options.database, "wa_p0c_rehearsal");
+    assert.equal(options.max, 1);
+    assert.equal(options.prepare, false);
+    const role = issuer ? "issuer" : phase.endsWith("CUSTOMER") || phase.endsWith("SCHEDULE") ? "app" : "worker";
+    assert.equal(options.password, secrets[role]);
+    let stage = structuredClone(subjects[workId] ?? {});
+    return {
+      async end() { ended = true; },
+      async begin(level, callback) {
+        assert.equal(level, "isolation level read committed");
+        assert(!ended);
+        async function tx(parts, ...b) {
+          const sql = parts.join("?").trim().replace(/\s+/g, " ");
+          if (sql.includes("pg_catalog.pg_stat_activity")) {
+            return result("SELECT", [{ login, role: login, database: options.database, isolation: "read committed",
+              pid, xid, serverAddress: "127.0.0.1/32", serverPort: 5432, serverStart: "1795916900.000000",
+              backendStart: "1795916999.000000" }]);
+          }
+          if (issuer) {
+            assert(sql.startsWith("INSERT INTO platform.database_action_grant "));
+            grantId = b[0];
+            protectedBindings.push(b[1]);
+            scopes.push({ phase, count: b[10].value.length, role: b[4], generation: b[13] });
+            return result("INSERT", [{ id: grantId }]);
+          }
+          if (sql.startsWith("SELECT platform_private.bind_request_context(")) {
+            protectedBindings.push(b[0]);
+            return result("SELECT", [{ bind_request_context: "" }]);
+          }
+          if (sql.startsWith("SELECT pg_catalog.set_config('wa.lease_secret'")) {
+            protectedBindings.push(b[0]);
+            return result("SELECT", [{ secret_bound: true, fence_bound: true }]);
+          }
+          if (sql.includes("FROM platform.runtime_command_receipt WHERE id = ")) {
+            assert.equal(b[0], phase.endsWith("CUSTOMER") ? target.receiptId : ids.command);
+            if (phase.endsWith("CUSTOMER")) return result("SELECT", []);
+            assert(stage.trackCommand);
+            return result("SELECT", [{ ...stage.trackCommand, digest_matches: true, source_revision: "0",
+              result_schema_version: "1", result_schema_id: resultSchema }]);
+          }
+          if (sql === "SELECT pg_catalog.transaction_timestamp() AS occurred") {
+            return result("SELECT", [{ occurred: new Date(clock) }]);
+          }
+          if (phase.endsWith("CUSTOMER")) {
+            assert(/\bINSERT INTO /.test(sql));
+            if (sql.includes("INSERT INTO platform.runtime_command_receipt ")) {
+              return result("INSERT", [{ id: b[1] }]);
+            }
+            if (sql.includes("INSERT INTO platform.runtime_outbox_message ") && b[1] === target.defaultFreeIntentId) {
+              stage.intent = JSON.parse(b[0]);
+            }
+            return result("INSERT", [], 1);
+          }
+          if (sql.startsWith("SELECT id::text, outbox_message_id::text, handler_name, semantic_work_key ")) {
+            assert.equal(b[0], workId);
+            assert(!stage.work);
+            return result("SELECT", []);
+          }
+          if (sql.startsWith("INSERT INTO platform.runtime_work_item ")) {
+            assert.equal(b[0], workId);
+            assert.equal(b[1], target.defaultFreeIntentId);
+            assert(stage.intent);
+            stage.work = "pending";
+            return result("INSERT", [{ id: workId }]);
+          }
+          if (sql.startsWith("UPDATE platform.runtime_work_item SET state = 'leased',")) {
+            assert.equal(b[2], workId);
+            assert.equal(stage.work, "pending");
+            stage.work = "leased";
+            stage.expiry = Date.parse(b[1]);
+            return result("UPDATE", [{ id: workId, fence: "1", lease_expires_at: new Date(stage.expiry) }]);
+          }
+          if (sql.startsWith("SELECT id::text, effect_receipt_id::text, attempt_count,")) {
+            assert.equal(b[0], workId);
+            assert.equal(b[4], "1");
+            const live = stage.expiry > clock || (phase === "STALE" && mode === "stale-still-live");
+            return result("SELECT", live ? [{ id: workId, effect_receipt_id: stage.effectLink ?? null,
+              attempt_count: 1, started_at: new Date(clock) }] : []);
+          }
+          if (sql.startsWith("SELECT id::text, payload, payload_hash::text,")) {
+            return result("SELECT", [{ id: target.defaultFreeIntentId, payload: stage.intent,
+              payload_hash: fingerprint, hash_matches: true }]);
+          }
+          if (sql.startsWith("SELECT p.id::text AS plan_id,")) {
+            return result("SELECT", [{ plan_id: fixture.catalog.planId, definition_id: fixture.catalog.definitionId,
+              membership_id: fixture.catalog.membershipId }]);
+          }
+          if (sql.startsWith("INSERT INTO platform.runtime_command_receipt ")) {
+            assert.deepEqual(b.slice(0, 3), [ids.command, trackOwner, trackAction]);
+            assert.equal(b[4], semantic);
+            assert.equal(b[5], fingerprint);
+            stage.trackCommand = { owner_module_id: b[1], operation: b[2], subject_scope: b[3],
+              semantic_key: b[4], fingerprint: b[5], state: "pending" };
+            return result("INSERT", [{ id: ids.command }]);
+          }
+          if (sql.startsWith("WITH result AS ") && sql.includes(" UPDATE platform.runtime_command_receipt ")) {
+            assert.equal(stage.trackCommand.state, "pending");
+            stage.trackCommand = { ...stage.trackCommand, state: "committed", result_body: JSON.parse(b[0]) };
+            return result("UPDATE", [{ id: ids.command, result_digest: hash(b[0]) }]);
+          }
+          if (sql.startsWith("SELECT platform_private.worker_effect_matches(")) {
+            assert.deepEqual(b.slice(0, 2), [workId, ids.effect]);
+            return result("SELECT", [{ exact_match: b[2] === Boolean(stage.effectLink) }]);
+          }
+          if (sql.startsWith("UPDATE platform.runtime_work_item SET effect_receipt_id ")) {
+            assert.deepEqual(b.slice(0, 2), [ids.effect, workId]);
+            stage.effectLink = b[0];
+            return result("UPDATE", [{ id: workId }]);
+          }
+          if (sql.includes("FROM platform.runtime_effect_receipt e JOIN ")) {
+            assert.deepEqual(b.slice(0, 2), [ids.effect, ids.command]);
+            assert.equal(stage.effectLink, ids.effect);
+            assert.equal(stage.enrollment, ids.enrollment);
+            assert.equal(stage.attempt, ids.attempt);
+            if (mode === "before-seam-driver-error" && phase === "LATE_FAILURE") {
+              throw Object.assign(new Error("sensitive query data must stay protected"), { code: "42501", name: "PostgresError" });
+            }
+            if (mode === "no-attachment" && phase === "LATE_FAILURE") return result("SELECT", []);
+            effects.push({ phase, event: "ATTACHMENT_ACK" });
+            return result("SELECT", [{ id: ids.effect }]);
+          }
+          if (sql.startsWith("INSERT INTO app.track_enrollment_receipt ")) stage.enrollment = b[0];
+          if (sql.startsWith("INSERT INTO platform.runtime_attempt ")) {
+            assert.deepEqual(b.slice(0, 2), [ids.attempt, workId]);
+            if (mode === "no-attempt" && phase === "LATE_FAILURE") return result("INSERT", [], 0);
+            stage.attempt = b[0];
+            effects.push({ phase, event: "ATTEMPT_ACK" });
+          }
+          assert(/\bINSERT INTO /.test(sql), sql);
+          return result("INSERT", [], 1);
+        }
+        tx.array = (value, type) => ({ value, type });
+        try {
+          const value = await callback(tx);
+          options.debug(pid, "commit");
+          if (issuer) committed[phase] = grantId;
+          else subjects[workId] = stage;
+          return value;
+        } catch (error) {
+          options.debug(pid, "rollback");
+          effects.push({ phase, event: "ROLLBACK_ACK" });
+          stage = {};
+          throw error;
+        }
+      },
+    };
+  }
+
+  async function run() {
+    const code = await runKnownTrackProof(commands(), (message) => {
+      outputs.push(message);
+      if (message.status === "PHASE_PASS") {
+        assert(pools.every((pool) => pool.ended));
+        assert.equal(message.issuer.grant_id, committed[message.phase]);
+      }
+      if (message.phase === "LATE_FAILURE" && message.status === "PHASE_PASS") {
+        const persisted = subjects[fixture.cases.rollback.workId];
+        assert.equal(persisted.effectLink, undefined);
+        assert.equal(persisted.enrollment, undefined);
+        assert.equal(persisted.attempt, undefined);
+      }
+    }, createPool, fixture, () => clock);
+    return { code, outputs, pools, committed, scopes, effects, subjects, protectedBindings };
+  }
+  return run();
+}
+
+const pass = await stubSession();
+assert.equal(pass.code, 0, JSON.stringify(pass.outputs.at(-1)));
+assert.equal(pass.outputs.length, phases.length);
+for (const [index, output] of pass.outputs.entries()) {
+  assert.equal(output.phase, phases[index]);
+  assert.equal(output.sequence, index);
+}
+assert.equal(pass.outputs.at(-1).status, "PASS");
+const byPhase = Object.fromEntries(pass.outputs.map((output) => [output.phase, output]));
+assert.equal(byPhase.CLAIM.lease.deadline_ms, start + 18000);
+assert.equal(byPhase.FAULT_CLAIM.lease.deadline_ms, start + 18000);
+assert.equal(byPhase.ENROLL.track.result_sha256, byPhase.REPLAY.track.result_sha256);
+assert.deepEqual(pass.effects.filter(({ phase }) => phase === "LATE_FAILURE").map(({ event }) => event),
+  ["ATTEMPT_ACK", "ATTACHMENT_ACK", "ROLLBACK_ACK"]);
+assert.equal(byPhase.LATE_FAILURE.runtime.terminal, "rollback");
+assert.equal(byPhase.LATE_FAILURE.issuer.terminal, "commit");
+assert.equal(byPhase.LATE_FAILURE.track.injected_after_attachment, true);
+assert.equal(byPhase.REPLAY.track.attempt_insert_count, 0);
+assert.equal(byPhase.RETRY.track.attempt_insert_count, 1);
+assert.equal(byPhase.STALE.track.live_work_rows, 0);
+assert.equal(byPhase.STALE.track.attachment_rows, 0);
+assert.equal(Object.keys(pass.committed).length, 11);
+assert.equal(new Set(Object.values(pass.committed)).size, 11);
+assert.equal(Object.values(pass.subjects).filter(({ enrollment }) => enrollment).length, 2);
+assert.deepEqual(pass.scopes.map(({ count }) => count), [179, 25, 20, 358, 358, 179, 25, 20, 358, 358, 358]);
+const emitted = JSON.stringify(pass.outputs);
+for (const secret of [...Object.values(secrets), ...pass.protectedBindings]) assert(!emitted.includes(secret));
+
+for (const [mode, phase, code, step, sqlstate] of [
+  ["wrong-order", "CLAIM", "PHASE_ORDER", undefined, undefined],
+  ["before-seam-driver-error", "LATE_FAILURE", "OBSERVATION_UNCONFIRMED", "TRACK_ATTACHMENT", "42501"],
+  ["no-attempt", "LATE_FAILURE", "OBSERVATION_UNCONFIRMED", "TRACK_ATTEMPT", null],
+  ["no-attachment", "LATE_FAILURE", "OBSERVATION_UNCONFIRMED", "TRACK_ATTACHMENT", null],
+  ["stale-still-live", "STALE", "OUTCOME_UNCONFIRMED", "TRACK_LIVE_WORK", null],
+]) {
+  const stopped = await stubSession(mode);
+  const terminal = stopped.outputs.at(-1);
+  assert.equal(stopped.code, 1);
+  assert.equal(terminal.status, "STOPPED");
+  assert.equal(terminal.phase, phase);
+  assert.equal(terminal.code, code, JSON.stringify(terminal));
+  assert.equal(terminal.diagnostic?.step, step);
+  assert.equal(terminal.diagnostic?.sqlstate, sqlstate);
+  assert(stopped.pools.every((pool) => pool.ended));
+  assert(!JSON.stringify(stopped.outputs).includes("sensitive query data"));
+}
+
+console.log("known Track child compiled protocol and fault controls passed");

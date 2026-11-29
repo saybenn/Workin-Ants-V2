@@ -1,0 +1,123 @@
+{
+  "CLAIM": {
+    "action": "runtime.claim_work.v1",
+    "fields_sha256": "a5b52faab4d3feb908d63cd00fc9b703ffe280b708b6d195fdb5ca6edbb1f027",
+    "generation": 0,
+    "owner": "platform_integration_owner",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "work.claim",
+    "role": "wa_worker",
+    "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "CUSTOMER": {
+    "action": "SH-004.v1",
+    "fields_sha256": "684bc408a16638003b12e3a6b19e5dc17e0da1d7f728d12af237c0e396e6f3ec",
+    "generation": 0,
+    "owner": "customer_buyer_profile",
+    "principal": "8136b2ae-cea6-5c8d-a04e-9bd70784c943",
+    "purpose": "provision",
+    "role": "wa_app_runtime",
+    "target_id": "cdfa190f-3235-5c98-b217-bf27a5d03d66",
+    "target_kind": "CustomerProfile"
+  },
+  "ENROLL": {
+    "action": "assignDefaultFreeTrack.v1",
+    "fields_sha256": "75fa6ee76a69526a8c6a3b69f0d5a9a166bf323aecb407e2561eccae7ab085c0",
+    "generation": 1,
+    "owner": "track_subscription_entitlement",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "default_free_enrollment",
+    "role": "wa_worker",
+    "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "FAULT_CLAIM": {
+    "action": "runtime.claim_work.v1",
+    "fields_sha256": "6372ed8f8020aea85eb5943fa6b15f014707f4ef90cc327bd1da99c77e9fc783",
+    "generation": 0,
+    "owner": "platform_integration_owner",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "work.claim",
+    "role": "wa_worker",
+    "target_id": "bd16c4aa-52bd-50f6-950e-c55e501f2b21",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "FAULT_CUSTOMER": {
+    "action": "SH-004.v1",
+    "fields_sha256": "e6f65144276a71d4b077087be5962cbfba80ead34de996bf608d39ffb9d6d5a6",
+    "generation": 0,
+    "owner": "customer_buyer_profile",
+    "principal": "0c0ba942-ce1f-5fd4-aa1f-466be695de97",
+    "purpose": "provision",
+    "role": "wa_app_runtime",
+    "target_id": "a806260b-2295-579f-a3ec-3173582e0528",
+    "target_kind": "CustomerProfile"
+  },
+  "FAULT_SCHEDULE": {
+    "action": "runtime.schedule_work.v1",
+    "fields_sha256": "aab102db53b2c4b1ab6a12deb7bf90f4b49545a791307bc96064f9737f440c01",
+    "generation": 0,
+    "owner": "platform_integration_owner",
+    "principal": "0c0ba942-ce1f-5fd4-aa1f-466be695de97",
+    "purpose": "work.schedule",
+    "role": "wa_app_runtime",
+    "target_id": "bd16c4aa-52bd-50f6-950e-c55e501f2b21",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "LATE_FAILURE": {
+    "action": "assignDefaultFreeTrack.v1",
+    "fields_sha256": "2dd4a89c53f2c9ae062858139f4831fe3072ff4c9ff50d218b9cf9322e0b6a09",
+    "generation": 1,
+    "owner": "track_subscription_entitlement",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "default_free_enrollment",
+    "role": "wa_worker",
+    "target_id": "bd16c4aa-52bd-50f6-950e-c55e501f2b21",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "REPLAY": {
+    "action": "assignDefaultFreeTrack.v1",
+    "fields_sha256": "75fa6ee76a69526a8c6a3b69f0d5a9a166bf323aecb407e2561eccae7ab085c0",
+    "generation": 1,
+    "owner": "track_subscription_entitlement",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "default_free_enrollment",
+    "role": "wa_worker",
+    "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "RETRY": {
+    "action": "assignDefaultFreeTrack.v1",
+    "fields_sha256": "2dd4a89c53f2c9ae062858139f4831fe3072ff4c9ff50d218b9cf9322e0b6a09",
+    "generation": 1,
+    "owner": "track_subscription_entitlement",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "default_free_enrollment",
+    "role": "wa_worker",
+    "target_id": "bd16c4aa-52bd-50f6-950e-c55e501f2b21",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "SCHEDULE": {
+    "action": "runtime.schedule_work.v1",
+    "fields_sha256": "4ff4de04bba7227ea2a3185232b48d10fad7c8b47ffdb5b33c56f4d0d6801e75",
+    "generation": 0,
+    "owner": "platform_integration_owner",
+    "principal": "8136b2ae-cea6-5c8d-a04e-9bd70784c943",
+    "purpose": "work.schedule",
+    "role": "wa_app_runtime",
+    "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+    "target_kind": "RuntimeWorkItem"
+  },
+  "STALE": {
+    "action": "assignDefaultFreeTrack.v1",
+    "fields_sha256": "75fa6ee76a69526a8c6a3b69f0d5a9a166bf323aecb407e2561eccae7ab085c0",
+    "generation": 1,
+    "owner": "track_subscription_entitlement",
+    "principal": "lease-revoke-worker.v1",
+    "purpose": "default_free_enrollment",
+    "role": "wa_worker",
+    "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+    "target_kind": "RuntimeWorkItem"
+  }
+}

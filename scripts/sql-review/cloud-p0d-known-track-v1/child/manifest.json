@@ -1,0 +1,149 @@
+{
+  "assertion_promotions": 0,
+  "author": "/root/track_node",
+  "child": {
+    "bytes": 29658,
+    "sha256": "07ca1f2eebbbf8694f403beaf09348548afb3bc60beb8fcec86241b2a5792521"
+  },
+  "compiled": {
+    "compiler_sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "files": {
+      "features/customer_buyer_profile/application/resolve-customer-actor.js": {
+        "bytes": 5301,
+        "sha256": "68d598781f3cd5c2aa5292568c3836b9e23b62faa3d02b7f0999465064d0ecd1"
+      },
+      "features/customer_buyer_profile/infrastructure/customer-repository.js": {
+        "bytes": 3473,
+        "sha256": "17d3bdd62ef3c5430df2ff9a01c2a34d722be3718b0bec4d96e0d833537e7dde"
+      },
+      "features/track_subscription_entitlement/application/assign-default-free-track.js": {
+        "bytes": 5455,
+        "sha256": "7c6b56012747a129f5c7a8d0062f9fed8b39b307ac3c82a9dc1bbb8f230ef658"
+      },
+      "features/track_subscription_entitlement/infrastructure/track-enrollment-repository.js": {
+        "bytes": 16662,
+        "sha256": "b85550b9e097667d8605003cda72df2c111b12945343197173641c387eef163e"
+      },
+      "features/track_subscription_entitlement/infrastructure/track-enrollment-scope.js": {
+        "bytes": 7277,
+        "sha256": "e20418e95961295204b97a095766a141eeb5034e1ded07316399722df79dfb4f"
+      },
+      "package.json": {
+        "bytes": 35,
+        "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+      },
+      "server/platform/persistence/owner-transaction.js": {
+        "bytes": 9946,
+        "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+      },
+      "server/platform/runtime/command-receipts.js": {
+        "bytes": 2748,
+        "sha256": "7a9163373638187746b8c08cdfe98923a2291f52c3ef2e53efdf943f97bb17a6"
+      },
+      "server/platform/runtime/outbox.js": {
+        "bytes": 1285,
+        "sha256": "568d7721f90e7a07979e12f556e21c381399817e2808ccd4ead125f9c16e8224"
+      },
+      "server/platform/runtime/work-leases.js": {
+        "bytes": 8671,
+        "sha256": "2b36dec832364d3818f74d6baab8024a11508e0bcd5b5d67ffa7884d32db17a9"
+      }
+    },
+    "version": "5.9.3"
+  },
+  "execution": "NOT_RUN",
+  "node": {
+    "bytes": 126879696,
+    "sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb"
+  },
+  "posture": "D",
+  "rehearsal_tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5",
+  "runtime_files": {
+    "compiled/features/customer_buyer_profile/application/resolve-customer-actor.js": {
+      "bytes": 5301,
+      "sha256": "68d598781f3cd5c2aa5292568c3836b9e23b62faa3d02b7f0999465064d0ecd1"
+    },
+    "compiled/features/customer_buyer_profile/infrastructure/customer-repository.js": {
+      "bytes": 3473,
+      "sha256": "17d3bdd62ef3c5430df2ff9a01c2a34d722be3718b0bec4d96e0d833537e7dde"
+    },
+    "compiled/features/track_subscription_entitlement/application/assign-default-free-track.js": {
+      "bytes": 5455,
+      "sha256": "7c6b56012747a129f5c7a8d0062f9fed8b39b307ac3c82a9dc1bbb8f230ef658"
+    },
+    "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-repository.js": {
+      "bytes": 16662,
+      "sha256": "b85550b9e097667d8605003cda72df2c111b12945343197173641c387eef163e"
+    },
+    "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-scope.js": {
+      "bytes": 7277,
+      "sha256": "e20418e95961295204b97a095766a141eeb5034e1ded07316399722df79dfb4f"
+    },
+    "compiled/package.json": {
+      "bytes": 35,
+      "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+    },
+    "compiled/server/platform/persistence/owner-transaction.js": {
+      "bytes": 9946,
+      "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+    },
+    "compiled/server/platform/runtime/command-receipts.js": {
+      "bytes": 2748,
+      "sha256": "7a9163373638187746b8c08cdfe98923a2291f52c3ef2e53efdf943f97bb17a6"
+    },
+    "compiled/server/platform/runtime/outbox.js": {
+      "bytes": 1285,
+      "sha256": "568d7721f90e7a07979e12f556e21c381399817e2808ccd4ead125f9c16e8224"
+    },
+    "compiled/server/platform/runtime/work-leases.js": {
+      "bytes": 8671,
+      "sha256": "2b36dec832364d3818f74d6baab8024a11508e0bcd5b5d67ffa7884d32db17a9"
+    },
+    "known-track-child.mjs": {
+      "bytes": 29658,
+      "sha256": "07ca1f2eebbbf8694f403beaf09348548afb3bc60beb8fcec86241b2a5792521"
+    },
+    "track-fixture.json": {
+      "bytes": 37526,
+      "sha256": "317c7ad3bc5066fd90cf24c809453663dcc25ac3281411651380d286470bc1cb"
+    }
+  },
+  "schema": "workinants.p0d-known-track-child-source-manifest.v1",
+  "source_pins": {
+    "features/customer_buyer_profile/application/resolve-customer-actor.ts": "d89a4d3429ed88c4c0aaf0a318453ecfbbfd603a24bb8f76646dced66d72001f",
+    "features/customer_buyer_profile/infrastructure/customer-repository.ts": "b0d2509b69a6c8d736f953f83eeede4e32a64bc3da1e28e2951a170801a9c2a5",
+    "features/track_subscription_entitlement/application/assign-default-free-track.ts": "c0ea8a44c742015958acba3c95da16e984d946105b652624519b6c4a1262909d",
+    "features/track_subscription_entitlement/infrastructure/track-enrollment-repository.ts": "a57c9eb2ab4ffbcab83958b9286e68bf6703e789a288fff5232e3ae3c5c9433c",
+    "features/track_subscription_entitlement/infrastructure/track-enrollment-scope.ts": "d728844f42a710655cd2a95b123c8ef25655f2a00d84ffacffc5be1c8eccbf43",
+    "node_modules/typescript/lib/typescript.js": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "node_modules/typescript/package.json": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+    "package-lock.json": "89ed7e1a71409fbab67118d310ffde9f6e76d1cea65992d234bdd08d7e1bc3de",
+    "review-output/worker-recovery-control-rehearsal/fixtures.json": "497275a81de4c06bef1033a461f8cc3ada6d6b42bc1899ae77a7a1f0ca7678f0",
+    "scripts/sql-review/cloud-p0d-known-customer-v1/proof/fixture.json": "1b73d5682f7aec460911d2c12ef42f54d9c6642fcccc6afcee2aef7df26a5d14",
+    "scripts/sql-review/cloud-p0d-known-work-v1/child/emit.cjs.txt": "3eba3b6b3dce407f2a881dd2597adb582984cb2c78c1ec60e98a4cbc7600e136",
+    "scripts/sql-review/cloud-p0d-known-work-v1/child/worker-fixture.json": "b8d19e25202fc0e71cf083fb9c66fe1059653be0b7d21cabc8ac8569b97f8c1b",
+    "scripts/sql-review/cloud-p0d-owner-transaction-v1/fixture.ts.txt": "a58c9282610121ced1de4605fd3f7621d9001bb23a0e1cc05308b8b435ff55d2",
+    "server/platform/persistence/owner-transaction.ts": "fb94f8843d89d33bd3025eab49aeed498101efd392983f76b3db2b6b4fca2c84",
+    "server/platform/runtime/command-receipts.ts": "0c2e6942de322b32375f4ec4bc588cc19785f0d8c72c66ae55fc28aac8117d1d",
+    "server/platform/runtime/outbox.ts": "6cf2e9745f2864f53a029384fe31fc5d8b2b03aacc9e5c4a7445c4aec2eb5969",
+    "server/platform/runtime/work-leases.ts": "c63d836f064616c54b9b44dbb6d350df7b973f3b1b23227c785b0fb95b9e75c4"
+  },
+  "support_files": {
+    "emit.cjs": {
+      "bytes": 1753,
+      "sha256": "3eba3b6b3dce407f2a881dd2597adb582984cb2c78c1ec60e98a4cbc7600e136"
+    },
+    "prepare.py": {
+      "bytes": 8934,
+      "sha256": "de9c020b957e91e852826bfa08ee0609a62d3b3f98cee932cb5e2678daffa34d"
+    },
+    "test-child.mjs": {
+      "bytes": 13992,
+      "sha256": "ce101ea37ec5404590bdec4156e26c96c76abc1bc885d856d0863d43e3a474c6"
+    }
+  },
+  "track_fixture": {
+    "bytes": 37526,
+    "sha256": "317c7ad3bc5066fd90cf24c809453663dcc25ac3281411651380d286470bc1cb"
+  }
+}
