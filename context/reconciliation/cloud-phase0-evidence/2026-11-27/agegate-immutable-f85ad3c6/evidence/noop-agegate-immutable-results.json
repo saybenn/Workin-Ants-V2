@@ -1,0 +1,2674 @@
+{
+  "agegate_recipe_sha256": "2ff45dcc7eea6ea86a37e1cef63ecbf69f96e62c6465e9c710511fdec766399d",
+  "assertion_id": "vector.AGE-APPEND.adversarial",
+  "assertion_promotions": 0,
+  "case_id": "P0C-IMMUTABLE-01",
+  "case_order": [
+    "attempt-result-rewrite",
+    "attempt-delete",
+    "block-extension",
+    "block-delete"
+  ],
+  "complete_final_client_closure": true,
+  "container_id": "376a0f1fc4099ae59c52f9e61f2633715b9d598a8b6228a9d0be22e98c23b227",
+  "current_case": null,
+  "current_stage": "COMPLETE",
+  "evidence_complete": true,
+  "first_failure": null,
+  "full_native_baseline_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+  "operations": [
+    {
+      "exact_current_login_controls": true,
+      "roles": [
+        "postgres",
+        "wa_context_issuer",
+        "wa_app_runtime"
+      ],
+      "stage": "ACTUAL_AUTHENTICATION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "actual_login": "postgres",
+      "commit_acknowledged": true,
+      "operation_closed": true,
+      "stage": "TRUSTED_AGEGATE_SEED_ONLY"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "case": "attempt-result-rewrite",
+      "observed": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "stage": "APP_NATIVE_ACL"
+    },
+    {
+      "case": "attempt-result-rewrite",
+      "same_app_tuple": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "case": "attempt-result-rewrite",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_attempts",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "stage": "APP_NATIVE_DENIAL"
+    },
+    {
+      "case": "attempt-result-rewrite",
+      "exact_backend_absence": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "case": "attempt-delete",
+      "observed": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "stage": "APP_NATIVE_ACL"
+    },
+    {
+      "case": "attempt-delete",
+      "same_app_tuple": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "case": "attempt-delete",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_attempts",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "stage": "APP_NATIVE_DENIAL"
+    },
+    {
+      "case": "attempt-delete",
+      "exact_backend_absence": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "case": "block-extension",
+      "observed": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "stage": "APP_NATIVE_ACL"
+    },
+    {
+      "case": "block-extension",
+      "same_app_tuple": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "case": "block-extension",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_blocks",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "stage": "APP_NATIVE_DENIAL"
+    },
+    {
+      "case": "block-extension",
+      "exact_backend_absence": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "case": "block-delete",
+      "observed": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "stage": "APP_NATIVE_ACL"
+    },
+    {
+      "case": "block-delete",
+      "same_app_tuple": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "case": "block-delete",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_blocks",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "stage": "APP_NATIVE_DENIAL"
+    },
+    {
+      "case": "block-delete",
+      "exact_backend_absence": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    }
+  ],
+  "packet_sha256": "4020888e12a500de3796c7161e1a6f7e91b5c676a288718b518cfbf9c610d158",
+  "posture": "D",
+  "readbacks": {
+    "attempt-delete": {
+      "fixture": {
+        "attempt_exact": true,
+        "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+        "block_exact": true,
+        "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+        "same_setup_xid": true,
+        "security_profile_exact": true,
+        "user_exact": true
+      },
+      "full42": [
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.access_audit_logs"
+        },
+        {
+          "count": 1,
+          "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+          "table": "app.age_gate_attempts"
+        },
+        {
+          "count": 1,
+          "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+          "table": "app.age_gate_blocks"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.audit_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.auth_provider_accounts"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.candidate_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_content_revision"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_disposition"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_logs"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_presentation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profile_lifecycle_event"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_owner_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_requests"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_restore_marker"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_target_instruction"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.professional_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_base_selection"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_enrollment_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_definitions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_grants"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plan_entitlements"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plans"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscription_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscriptions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_counters"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.user_roles"
+        },
+        {
+          "count": 1,
+          "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+          "table": "app.user_security_profiles"
+        },
+        {
+          "count": 1,
+          "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+          "table": "app.users"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.database_action_grant"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.owner_mutation_evidence"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_attempt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_command_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_effect_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_inbox_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_outbox_message"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_work_item"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_authorization"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_receipt"
+        }
+      ]
+    },
+    "attempt-result-rewrite": {
+      "fixture": {
+        "attempt_exact": true,
+        "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+        "block_exact": true,
+        "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+        "same_setup_xid": true,
+        "security_profile_exact": true,
+        "user_exact": true
+      },
+      "full42": [
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.access_audit_logs"
+        },
+        {
+          "count": 1,
+          "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+          "table": "app.age_gate_attempts"
+        },
+        {
+          "count": 1,
+          "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+          "table": "app.age_gate_blocks"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.audit_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.auth_provider_accounts"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.candidate_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_content_revision"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_disposition"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_logs"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_presentation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profile_lifecycle_event"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_owner_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_requests"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_restore_marker"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_target_instruction"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.professional_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_base_selection"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_enrollment_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_definitions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_grants"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plan_entitlements"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plans"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscription_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscriptions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_counters"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.user_roles"
+        },
+        {
+          "count": 1,
+          "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+          "table": "app.user_security_profiles"
+        },
+        {
+          "count": 1,
+          "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+          "table": "app.users"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.database_action_grant"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.owner_mutation_evidence"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_attempt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_command_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_effect_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_inbox_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_outbox_message"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_work_item"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_authorization"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_receipt"
+        }
+      ]
+    },
+    "block-delete": {
+      "fixture": {
+        "attempt_exact": true,
+        "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+        "block_exact": true,
+        "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+        "same_setup_xid": true,
+        "security_profile_exact": true,
+        "user_exact": true
+      },
+      "full42": [
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.access_audit_logs"
+        },
+        {
+          "count": 1,
+          "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+          "table": "app.age_gate_attempts"
+        },
+        {
+          "count": 1,
+          "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+          "table": "app.age_gate_blocks"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.audit_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.auth_provider_accounts"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.candidate_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_content_revision"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_disposition"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_logs"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_presentation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profile_lifecycle_event"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_owner_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_requests"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_restore_marker"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_target_instruction"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.professional_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_base_selection"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_enrollment_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_definitions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_grants"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plan_entitlements"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plans"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscription_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscriptions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_counters"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.user_roles"
+        },
+        {
+          "count": 1,
+          "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+          "table": "app.user_security_profiles"
+        },
+        {
+          "count": 1,
+          "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+          "table": "app.users"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.database_action_grant"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.owner_mutation_evidence"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_attempt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_command_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_effect_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_inbox_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_outbox_message"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_work_item"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_authorization"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_receipt"
+        }
+      ]
+    },
+    "block-extension": {
+      "fixture": {
+        "attempt_exact": true,
+        "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+        "block_exact": true,
+        "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+        "same_setup_xid": true,
+        "security_profile_exact": true,
+        "user_exact": true
+      },
+      "full42": [
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.access_audit_logs"
+        },
+        {
+          "count": 1,
+          "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+          "table": "app.age_gate_attempts"
+        },
+        {
+          "count": 1,
+          "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+          "table": "app.age_gate_blocks"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.audit_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.auth_provider_accounts"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.candidate_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_content_revision"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_disposition"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_logs"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.consent_presentation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profile_lifecycle_event"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.customer_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_owner_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_requests"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_restore_marker"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.privacy_target_instruction"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.professional_profiles"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_base_selection"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_enrollment_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_definitions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_entitlement_grants"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plan_entitlements"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_plans"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscription_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_subscriptions"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_counters"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_events"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.track_usage_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "app.user_roles"
+        },
+        {
+          "count": 1,
+          "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+          "table": "app.user_security_profiles"
+        },
+        {
+          "count": 1,
+          "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+          "table": "app.users"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.database_action_grant"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.owner_mutation_evidence"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_attempt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_command_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_effect_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_inbox_receipt"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_outbox_message"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_reservation"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform.runtime_work_item"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_authorization"
+        },
+        {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "table": "platform_private.identity_service_receipt"
+        }
+      ]
+    }
+  },
+  "remote_outcome_unconfirmed": false,
+  "results": [
+    {
+      "acl": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "after": {
+        "fixture": {
+          "attempt_exact": true,
+          "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+          "block_exact": true,
+          "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+          "same_setup_xid": true,
+          "security_profile_exact": true,
+          "user_exact": true
+        },
+        "full42": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 1,
+            "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 1,
+            "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 1,
+            "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 1,
+            "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "all_100_triggers_restored": true,
+      "all_other_clients_absent": true,
+      "app_backend_absent": true,
+      "case": "attempt-result-rewrite",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_attempts",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "native_catalog_unchanged": true,
+      "same_app_tuple": true,
+      "status": "PASS_EXACT_APP_TABLE_ACL_ROLLBACK",
+      "verb": "UPDATE"
+    },
+    {
+      "acl": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "after": {
+        "fixture": {
+          "attempt_exact": true,
+          "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+          "block_exact": true,
+          "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+          "same_setup_xid": true,
+          "security_profile_exact": true,
+          "user_exact": true
+        },
+        "full42": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 1,
+            "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 1,
+            "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 1,
+            "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 1,
+            "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "all_100_triggers_restored": true,
+      "all_other_clients_absent": true,
+      "app_backend_absent": true,
+      "case": "attempt-delete",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_attempts",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "native_catalog_unchanged": true,
+      "same_app_tuple": true,
+      "status": "PASS_EXACT_APP_TABLE_ACL_ROLLBACK",
+      "verb": "DELETE"
+    },
+    {
+      "acl": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "after": {
+        "fixture": {
+          "attempt_exact": true,
+          "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+          "block_exact": true,
+          "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+          "same_setup_xid": true,
+          "security_profile_exact": true,
+          "user_exact": true
+        },
+        "full42": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 1,
+            "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 1,
+            "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 1,
+            "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 1,
+            "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "all_100_triggers_restored": true,
+      "all_other_clients_absent": true,
+      "app_backend_absent": true,
+      "case": "block-extension",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_blocks",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "native_catalog_unchanged": true,
+      "same_app_tuple": true,
+      "status": "PASS_EXACT_APP_TABLE_ACL_ROLLBACK",
+      "verb": "UPDATE"
+    },
+    {
+      "acl": {
+        "delete_table": false,
+        "login_exact": true,
+        "no_bound_context": true,
+        "read_committed": true,
+        "relation_rls_forced": true,
+        "role_is_restricted": true,
+        "schema_create": false,
+        "schema_usage": true,
+        "select_change_column": true,
+        "select_id": true,
+        "transaction_read_write": true,
+        "update_any_column": false,
+        "update_table": false
+      },
+      "after": {
+        "fixture": {
+          "attempt_exact": true,
+          "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+          "block_exact": true,
+          "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+          "same_setup_xid": true,
+          "security_profile_exact": true,
+          "user_exact": true
+        },
+        "full42": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 1,
+            "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 1,
+            "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 1,
+            "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 1,
+            "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "all_100_triggers_restored": true,
+      "all_other_clients_absent": true,
+      "app_backend_absent": true,
+      "case": "block-delete",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_gate": "TABLE",
+        "native_location": "aclcheck_error@aclchk.c",
+        "native_object": "app.age_gate_blocks",
+        "no_success_acknowledgment": true,
+        "source_position_verified": false,
+        "sqlstate": "42501",
+        "terminal_client_exit_3": true
+      },
+      "native_catalog_unchanged": true,
+      "same_app_tuple": true,
+      "status": "PASS_EXACT_APP_TABLE_ACL_ROLLBACK",
+      "verb": "DELETE"
+    }
+  ],
+  "run_id": "f85ad3c6-bbe9-402d-8440-49d0aa3569f7",
+  "schema": "workinants.cloud-agegate-immutable-result.v1",
+  "seeded": {
+    "fixture": {
+      "attempt_exact": true,
+      "attempt_sha256": "ecf28f9d7bd3071ea46c986f16f5715d475c37fd0d419e0baa2a44b8d45fca59",
+      "block_exact": true,
+      "block_sha256": "4d1fd161c107ea630d55b24f5523fbb9d6986d60beaaa9cd40ac193386b39078",
+      "same_setup_xid": true,
+      "security_profile_exact": true,
+      "user_exact": true
+    },
+    "full42": [
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.access_audit_logs"
+      },
+      {
+        "count": 1,
+        "sha256": "7ea052ce70da726221552800187599cb4b2048f2e057a93f908fcc3e38eead77",
+        "table": "app.age_gate_attempts"
+      },
+      {
+        "count": 1,
+        "sha256": "b87f85fd36746d5ca39f8969184337b33353d609c23e41b41bc5db86e3e93199",
+        "table": "app.age_gate_blocks"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.audit_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.auth_provider_accounts"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.candidate_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_content_revision"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_disposition"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_logs"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_presentation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.customer_profile_lifecycle_event"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.customer_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_owner_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_requests"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_restore_marker"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_target_instruction"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.professional_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_base_selection"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_enrollment_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_entitlement_definitions"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_entitlement_grants"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_plan_entitlements"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_plans"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_subscription_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_subscriptions"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_counters"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_reservation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.user_roles"
+      },
+      {
+        "count": 1,
+        "sha256": "63c9a22c13d8b450bb25eecabeb79dbeac6bfe6d3838bbf51ba76f9b899714d2",
+        "table": "app.user_security_profiles"
+      },
+      {
+        "count": 1,
+        "sha256": "2cffbb2c25f31047e35fb93eec7965fcc9ef3fbe0bee046fc9e2027d521de3a2",
+        "table": "app.users"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.database_action_grant"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.owner_mutation_evidence"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_attempt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_command_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_effect_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_inbox_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_outbox_message"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_reservation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_work_item"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform_private.identity_service_authorization"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform_private.identity_service_receipt"
+      }
+    ]
+  },
+  "source_commit": "81b6c4fd4283f3c2272a69acbb8d4f6b7158286d",
+  "source_tree": "4101ad33d03e9f479213130413baf9f0e8a66e4a",
+  "status": "PASS_FOUR_AGEGATE_NATIVE_APP_ACL_DENIALS_ONLY",
+  "unborn": [
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.access_audit_logs"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.age_gate_attempts"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.age_gate_blocks"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.audit_events"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.auth_provider_accounts"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.candidate_profiles"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.consent_content_revision"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.consent_disposition"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.consent_logs"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.consent_presentation"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.customer_profile_lifecycle_event"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.customer_profiles"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.privacy_owner_receipt"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.privacy_requests"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.privacy_restore_marker"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.privacy_target_instruction"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.professional_profiles"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_base_selection"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_enrollment_receipt"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_entitlement_definitions"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_entitlement_grants"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_plan_entitlements"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_plans"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_subscription_events"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_subscriptions"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_usage_counters"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_usage_events"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.track_usage_reservation"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.user_roles"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.user_security_profiles"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "app.users"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.database_action_grant"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.owner_mutation_evidence"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_attempt"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_command_receipt"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_effect_receipt"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_inbox_receipt"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_outbox_message"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_reservation"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform.runtime_work_item"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform_private.identity_service_authorization"
+    },
+    {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "table": "platform_private.identity_service_receipt"
+    }
+  ],
+  "volume_created_at": "2026-11-29T03:12:14Z"
+}

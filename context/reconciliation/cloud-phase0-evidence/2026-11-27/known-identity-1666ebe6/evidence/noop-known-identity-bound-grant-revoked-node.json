@@ -1,0 +1,29 @@
+{
+  "bound": true,
+  "issuer": {
+    "grant_id": "86b8bc86-d52b-4e09-8356-13cc198821cb",
+    "pid": 1537,
+    "terminal": "commit",
+    "xid": "776"
+  },
+  "outcome": "unavailable",
+  "phase": "BOUND_GRANT_REVOKED",
+  "pools_closed": true,
+  "read_rows": 0,
+  "revocation": {
+    "grant_id": "86b8bc86-d52b-4e09-8356-13cc198821cb",
+    "immutable_sha256": "d47524949d5f7d231207e7ce954291a5bbed2e2cc33cd8ed3e21dae92d7d799c",
+    "pid": 1538,
+    "revoked_at_ms": 1795922312619,
+    "terminal": "commit",
+    "xid": "777"
+  },
+  "runtime": {
+    "pid": 1536,
+    "terminal": "commit",
+    "xid": "775"
+  },
+  "schema": "workinants.p0e-known-identity-node.v1",
+  "sequence": 2,
+  "status": "PHASE_PASS"
+}

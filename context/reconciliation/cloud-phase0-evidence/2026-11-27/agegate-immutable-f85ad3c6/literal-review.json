@@ -1,0 +1,27 @@
+{
+  "bindings": {
+    "agegate_fixture_sql_sha256": "99e8606e644200ebb5b303f9d02b808d2d18161b1264cd3f10f9adc86750a0bc",
+    "agegate_recipe_sha256": "2ff45dcc7eea6ea86a37e1cef63ecbf69f96e62c6465e9c710511fdec766399d",
+    "all_sources_sha256": "ba58a1aa15edc6d5e260b54fa4560e5807bd5b485ac88ea27155d20f744e3f81",
+    "nested_plan_sha256": "65816e019327cebedba3fea7f49f1f5e22f65f93c0b42b29660c10ffe8ce837e",
+    "operation_run_id": "f85ad3c6-bbe9-402d-8440-49d0aa3569f7",
+    "packet_sha256": "4020888e12a500de3796c7161e1a6f7e91b5c676a288718b518cfbf9c610d158",
+    "sixread_evidence_sha256": "07b49506e56918515816949e628569f89ba12066d2b7ecc2ecf60977bf92fe7f",
+    "source_archive_sha256": "cd57e555adcb4df0b3b29e46f96c93d8d173a82784c28c5cf4c84c2a108b9c62",
+    "source_commit": "81b6c4fd4283f3c2272a69acbb8d4f6b7158286d",
+    "source_review_sha256": "a624e307dabf57992d3f86699393a61105a3d75775114e6069c74caeac2538d8",
+    "source_tree": "4101ad33d03e9f479213130413baf9f0e8a66e4a",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/age_review",
+  "schema": "workinants.cloud-f0-agegate-immutable-owned-literal-review.v1",
+  "scopes": [
+    "exact_live_socket_daemon_image_and_fresh_owned_target",
+    "source8_tool_archive_identities_and_exact_test_assets",
+    "restored_guards_before_actual_app_and_postgres_operations",
+    "per_case_client_native_full42_and_full8_ledger_parity",
+    "bounded_sanitized_evidence_and_exact_independent_cleanup"
+  ],
+  "source_author": "/root/track_fixture"
+}

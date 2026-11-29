@@ -1,0 +1,22 @@
+{
+  "bound": true,
+  "issuer": {
+    "grant_id": "3def7239-8d7b-45b8-a4fb-42612417365e",
+    "pid": 1507,
+    "terminal": "commit",
+    "xid": "774"
+  },
+  "outcome": "confirmed",
+  "phase": "ACTIVE",
+  "pools_closed": true,
+  "read_rows": 1,
+  "revocation": null,
+  "runtime": {
+    "pid": 1506,
+    "terminal": "commit",
+    "xid": "773"
+  },
+  "schema": "workinants.p0e-known-identity-node.v1",
+  "sequence": 1,
+  "status": "PHASE_PASS"
+}

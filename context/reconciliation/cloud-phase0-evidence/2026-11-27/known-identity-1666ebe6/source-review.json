@@ -1,0 +1,56 @@
+{
+  "bindings": {
+    "all_sources_sha256": "1167442513f237b3df7a1046a9cd1e973f035e2dd070cf7e52d4ccc3c8bdb86a",
+    "driver_sha256": "dc0924068d659b4b1090eb57afbf22f573f8c320de228a6a8049542ee4708381",
+    "fixture_provenance": {
+      "component_sha256": "0da12d353efc4ae71474cb2f9637ce0870ea0813e456637d22fc8861e45b7dde",
+      "historical_run_id": "c662f807-c784-41ef-b937-ff2cce9bfd37",
+      "provenance_status": "HISTORICAL_FIXTURE_READ_ONLY",
+      "qualified_evidence_sha256": "07b49506e56918515816949e628569f89ba12066d2b7ecc2ecf60977bf92fe7f",
+      "source_commit": "5f189aa6262bd5ecbffda0940e404038993fce05",
+      "source_projection_sha256": "380d082367bc74b234a5bf7b99f7e16d16c2563d6e7f3400567457ca6dc86705",
+      "source_tree": "fd736f36633b28267602759c0da0d368bd625ef6"
+    },
+    "manifest_sha256": "b512bd55f495402d56e75a6bc2c96933672c072968d7840399e8ed9f8d9b359f",
+    "nested_plan_sha256": "7522856e27b516e60d4c742a1f74c823ced91194d9891b844f44e64cd91828bf",
+    "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+    "operation_run_id": "1666ebe6-b1a8-4331-901f-1717e1c92f6a",
+    "packet_sha256": "8ad612e353dfdc82237801ca8cb27a82364a1d23e7a202a8fe29593e19c393de",
+    "roles": [
+      "wa_app_runtime",
+      "wa_context_issuer"
+    ],
+    "runtime_files": {
+      "compiled/package.json": {
+        "bytes": 35,
+        "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+      },
+      "compiled/proof/confirm-known-provider-account.js": {
+        "bytes": 3412,
+        "sha256": "8a83f8f9f3689ece46111ab18a320dfdb55181e7e2246ec6615ed32b3ac38b6c"
+      },
+      "compiled/server/platform/persistence/owner-transaction.js": {
+        "bytes": 9946,
+        "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+      },
+      "known-identity-child.mjs": {
+        "bytes": 20532,
+        "sha256": "94f3623f004ca6dbecaf4bfc364fea15ea51e9f37d516ac4f3e5ea12937e000d"
+      }
+    },
+    "source_archive_sha256": "820a272e17db1f65e49a3522321949a978a0f48614de2c56529be90e58e6bb43",
+    "source_commit": "fa453caee016ab060f15a277f771c33139ac75f5",
+    "source_tree": "ee5a1cb6439001b0d65cecc1da153167a1a70c10",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/track_review",
+  "schema": "workinants.cloud-p0e-known-identity-source-review.v1",
+  "scopes": [
+    "accepted_synthetic_account_user_security_projection_and_unchanged_source8",
+    "exact_compiled_SH001_known_account_boolean_confirmation",
+    "current_App_grant_and_separate_issuer_revocation_after_bind",
+    "typed_phase_closure_and_full42_native_full8_parity"
+  ],
+  "source_author": "/root/track_owner"
+}

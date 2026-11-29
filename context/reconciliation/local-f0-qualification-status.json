@@ -4,11 +4,11 @@
   "Brain_acceptance": "PENDING",
   "counts_are_obligations_not_experiments": true,
   "assertion_status_counts": {
-    "PASS": 700,
+    "PASS": 701,
     "PARTIAL": 35,
     "FAILED": 0,
     "DEPENDENCY_BLOCKED": 32,
-    "NOT_RUN": 260,
+    "NOT_RUN": 259,
     "UNRESOLVED_SOURCE": 7
   },
   "case_status_counts": {
@@ -247,6 +247,16 @@
       "evidence_sha256": "f7b217bbe1529946b3ce279c139658861b0afeed0d219ed512961ff615f7886c",
       "qualification_scope": "Four restricted Consent proof denials on Cloud PostgreSQL source8 for NULL context, empty context, wrong action, and wrong context kind.",
       "actual_result": "DERIVED_REVIEWED_CLOUD_CONSENT_CONTEXT_ADVERSARIAL_ASSERTION_ONLY"
+    },
+    {
+      "run_id": "f85ad3c6-bbe9-402d-8440-49d0aa3569f7",
+      "source_commit": "81b6c4fd4283f3c2272a69acbb8d4f6b7158286d",
+      "source_tree": "4101ad33d03e9f479213130413baf9f0e8a66e4a",
+      "packet_sha256": "4020888e12a500de3796c7161e1a6f7e91b5c676a288718b518cfbf9c610d158",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/agegate-immutable-f85ad3c6/qualified-evidence.json",
+      "evidence_sha256": "b80f1e0d8117afc8c6f7207758aac513c6e51f7e868d09ba952d7eb6be719e24",
+      "qualification_scope": "Four restricted App UPDATE and DELETE denials on retained synthetic AgeGate attempt and block evidence, including in-place block extension, on reviewed Cloud source8.",
+      "actual_result": "DERIVED_REVIEWED_CLOUD_AGEGATE_IMMUTABLE_ADVERSARIAL_ASSERTION_ONLY"
     }
   ],
   "cases": [
@@ -18566,8 +18576,24 @@
         {
           "id": "vector.AGE-APPEND.adversarial",
           "mandatory": true,
-          "status": "NOT_RUN",
-          "dependency_ids": []
+          "status": "PASS",
+          "dependency_ids": [],
+          "evidence": {
+            "run_id": "f85ad3c6-bbe9-402d-8440-49d0aa3569f7",
+            "source_commit": "81b6c4fd4283f3c2272a69acbb8d4f6b7158286d",
+            "source_tree": "4101ad33d03e9f479213130413baf9f0e8a66e4a",
+            "packet_sha256": "4020888e12a500de3796c7161e1a6f7e91b5c676a288718b518cfbf9c610d158",
+            "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/agegate-immutable-f85ad3c6/qualified-evidence.json",
+            "evidence_sha256": "b80f1e0d8117afc8c6f7207758aac513c6e51f7e868d09ba952d7eb6be719e24",
+            "qualification_scope": "Four restricted App UPDATE and DELETE denials on retained synthetic AgeGate attempt and block evidence, including in-place block extension, on reviewed Cloud source8.",
+            "case_id": "P0C-IMMUTABLE-01",
+            "assertion_id": "vector.AGE-APPEND.adversarial",
+            "status": "PASS",
+            "expected_assertion_sha256": "ba9e777a5f813efec1fb5872f59e910afd34a001d7e7e4cf856ef155c27a7849",
+            "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+            "json_pointer": "/claims/0",
+            "qualification_limit": "PostgreSQL denied all four statements at the App table ACL before any physical guard executed. The result qualifies only this adversarial assertion. AgeGate append, eligibility, current policy, hosting, and release qualification remain outside its scope."
+          }
         },
         {
           "id": "vector.CONSENT-EMPTY.positive",

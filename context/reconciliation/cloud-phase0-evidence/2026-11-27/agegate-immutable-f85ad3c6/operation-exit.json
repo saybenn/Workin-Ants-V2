@@ -1,0 +1,17 @@
+{
+  "agegate_status": "PASS_FOUR_AGEGATE_NATIVE_APP_ACL_DENIALS_ONLY",
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observer": "/root",
+  "outer_evidence_sha256": "ed8842bf949bfee539e4804703415ca02a7eab463fbbfc74784f197e63246951",
+  "packet_sha256": "4020888e12a500de3796c7161e1a6f7e91b5c676a288718b518cfbf9c610d158",
+  "persistence_failure": false,
+  "recorded_at_utc": "2026-11-29T03:13:33.386563+00:00",
+  "run_id": "f85ad3c6-bbe9-402d-8440-49d0aa3569f7",
+  "schema": "workinants.cloud-agegate-immutable-exit-observation.v1",
+  "source_commit": "81b6c4fd4283f3c2272a69acbb8d4f6b7158286d",
+  "source_tree": "4101ad33d03e9f479213130413baf9f0e8a66e4a",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

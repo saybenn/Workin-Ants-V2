@@ -1,0 +1,232 @@
+{
+  "full42": {
+    "app.access_audit_logs": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.age_gate_attempts": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.age_gate_blocks": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.audit_events": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.auth_provider_accounts": {
+      "count": 1,
+      "rows_sha256": "fa1a1cff24b1a31afe93298d97d2a3c55f062ffab2d3f91ea099edc1d2552e78"
+    },
+    "app.candidate_profiles": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.consent_content_revision": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.consent_disposition": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.consent_logs": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.consent_presentation": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.customer_profile_lifecycle_event": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.customer_profiles": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.privacy_owner_receipt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.privacy_requests": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.privacy_restore_marker": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.privacy_target_instruction": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.professional_profiles": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_base_selection": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_enrollment_receipt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_entitlement_definitions": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_entitlement_grants": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_plan_entitlements": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_plans": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_subscription_events": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_subscriptions": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_usage_counters": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_usage_events": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.track_usage_reservation": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.user_roles": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "app.user_security_profiles": {
+      "count": 1,
+      "rows_sha256": "0526299cdb54080657dad595e3a287fee9022d75e311ec4e7970adc53697f86d"
+    },
+    "app.users": {
+      "count": 1,
+      "rows_sha256": "37e5177d11e0f9aa6c0e58ac7520c0116fca355d51b775e54066d9f73994f38b"
+    },
+    "platform.database_action_grant": {
+      "count": 2,
+      "rows_sha256": "dc1f2eb0be5220211b7d6fdade29296247761a3423da58065157be023c616cb0"
+    },
+    "platform.owner_mutation_evidence": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_attempt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_command_receipt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_effect_receipt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_inbox_receipt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_outbox_message": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_reservation": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform.runtime_work_item": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform_private.identity_service_authorization": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "platform_private.identity_service_receipt": {
+      "count": 0,
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "full42_sha256": "538980c947617130494f6d991391296c07b2d7b1cbda52d497831a78205a98a8",
+  "scope": {
+    "distinct_grant_tokens": 2,
+    "fixture": {
+      "coherent": true,
+      "xid": "772"
+    },
+    "grants": [
+      {
+        "action": "SH-001.v1",
+        "field_count": 17,
+        "fields_sha256": "5a777a31ee4f8a6f7ed35b53b1a23dd5dd0c647e169cefaf4f7e479e790cd8e1",
+        "id": "3def7239-8d7b-45b8-a4fb-42612417365e",
+        "immutable_sha256": "0127ee33d88ff49926d09ad2e44ff2a820af01b711c8e6f71f2777e8f0846944",
+        "issuer": "wa_context_issuer",
+        "metadata_exact": true,
+        "mutation_xid": "774",
+        "owner": "identity_access",
+        "policy": "scoped-read-companion.v1",
+        "principal": "8a9a4b27-ce71-52f9-aa47-c45f09f71952",
+        "purpose": "owner:resolveAuthenticatedActor",
+        "revoked_at_ms": null,
+        "role": "wa_app_runtime",
+        "row_sha256": "513e17cbe192aedf46d9b0fddce84748a081372d90b59505278ba3c45ad123ec",
+        "runtime_pid": 1506,
+        "runtime_xid": "773",
+        "security_generation": 0,
+        "service_principal_null": true,
+        "source_generation": 0,
+        "target_id": "e8181c41-caad-5c3d-bacc-4b07ec218909",
+        "target_kind": "AuthProviderAccount"
+      },
+      {
+        "action": "SH-001.v1",
+        "field_count": 17,
+        "fields_sha256": "5a777a31ee4f8a6f7ed35b53b1a23dd5dd0c647e169cefaf4f7e479e790cd8e1",
+        "id": "86b8bc86-d52b-4e09-8356-13cc198821cb",
+        "immutable_sha256": "d47524949d5f7d231207e7ce954291a5bbed2e2cc33cd8ed3e21dae92d7d799c",
+        "issuer": "wa_context_issuer",
+        "metadata_exact": true,
+        "mutation_xid": "777",
+        "owner": "identity_access",
+        "policy": "scoped-read-companion.v1",
+        "principal": "8a9a4b27-ce71-52f9-aa47-c45f09f71952",
+        "purpose": "owner:resolveAuthenticatedActor",
+        "revoked_at_ms": 1795922312619,
+        "role": "wa_app_runtime",
+        "row_sha256": "10f21add2aa1dd053703b0baa93dd94d0e2b5974e7246fa702b3d9a5f093776a",
+        "runtime_pid": 1536,
+        "runtime_xid": "775",
+        "security_generation": 0,
+        "service_principal_null": true,
+        "source_generation": 0,
+        "target_id": "e8181c41-caad-5c3d-bacc-4b07ec218909",
+        "target_kind": "AuthProviderAccount"
+      }
+    ],
+    "restricted_clients": 0
+  },
+  "scope_sha256": "a2e0cfaaf1c0371ffa0ab374eea9c582e2a07c0a6a5a3356fe7202f2b1a74c95"
+}

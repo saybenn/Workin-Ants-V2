@@ -1,0 +1,24 @@
+{
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "identity_status": "PASS_FINITE_P0E_KNOWN_LOCAL_ACCOUNT_AND_CURRENT_GRANT_ONLY",
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_status": "PASS_FINITE_P0E_KNOWN_LOCAL_ACCOUNT_AND_CURRENT_GRANT_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "1b29409d9f976be3b9a57d8fb770ffe188502ae67e060144fc348466ec790f03",
+  "packet_sha256": "8ad612e353dfdc82237801ca8cb27a82364a1d23e7a202a8fe29593e19c393de",
+  "persistence_failure": false,
+  "phase_sha256": {
+    "ACTIVE": "099212f255f12e71772790bd2df55e88e2285f6a509600ac1d01fb66a4b004c6",
+    "BOUND_GRANT_REVOKED": "04488f2dd5c032bcaaf859f3b30bf4f90a03015275cde681feaafa45e90779e9",
+    "FINISH": "431d83558e0fd64bb548bb5e5e96ec489339cb8dbc1e285278462c065e1de6ed",
+    "INIT": "febc07fe4a0234d4cfdbd4f256b2d6d9b57861962661f246a5dc81c7974d9939"
+  },
+  "recorded_at_utc": "2026-11-29T03:19:11.411589+00:00",
+  "run_id": "1666ebe6-b1a8-4331-901f-1717e1c92f6a",
+  "schema": "workinants.cloud-p0e-known-identity-exit-observation.v1",
+  "source_commit": "fa453caee016ab060f15a277f771c33139ac75f5",
+  "source_tree": "ee5a1cb6439001b0d65cecc1da153167a1a70c10",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

@@ -1,0 +1,41 @@
+{
+  "Posture": "D",
+  "business_assertions_qualified": 0,
+  "container_id": "376a0f1fc4099ae59c52f9e61f2633715b9d598a8b6228a9d0be22e98c23b227",
+  "full8_noop": {
+    "all_eight_columns_unchanged": true,
+    "database_qualification_claimed": false,
+    "history_count": 2,
+    "schema": "workinants.runtime-lease-noop-full-ledger-proof.v1",
+    "status": "PASS_EXACT_TWO_ROW_HASH_PRESERVATION_ONLY"
+  },
+  "native": {
+    "initial": {
+      "applied_rows": 2,
+      "catalog_check_counts": {
+        "PASS": 29089
+      },
+      "ledger_checks": 22,
+      "native_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+      "oracle_expressions": 416
+    },
+    "noop": {
+      "applied_rows": 2,
+      "catalog_check_counts": {
+        "PASS": 29089
+      },
+      "ledger_checks": 22,
+      "native_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+      "oracle_expressions": 416,
+      "oracle_proof": "REUSED_INITIAL_AFTER_IDENTICAL_COMPLETE_NATIVE_NO_SECOND_ORACLE"
+    }
+  },
+  "original_grantor_finalized": true,
+  "packet_sha256": "4020888e12a500de3796c7161e1a6f7e91b5c676a288718b518cfbf9c610d158",
+  "run_id": "f85ad3c6-bbe9-402d-8440-49d0aa3569f7",
+  "schema": "workinants.cloud-two-history-owned-results.v2",
+  "source_commit": "81b6c4fd4283f3c2272a69acbb8d4f6b7158286d",
+  "source_expected_sha256": "cfb1c1cc9855e72978eadcd9e4902174e2e97a39383d480a71133c1fb07360c4",
+  "source_tree": "4101ad33d03e9f479213130413baf9f0e8a66e4a",
+  "status": "PASS_MACHINERY_SUBSET_ONLY"
+}
