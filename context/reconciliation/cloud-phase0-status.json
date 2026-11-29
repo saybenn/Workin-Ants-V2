@@ -66,6 +66,9 @@
     "known_track_lost_acknowledgment_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-ack-140a0f39/acceptance.json",
     "known_work_process_replacement_qualification": "PASS_FINITE_KNOWN_TRACK_WORKER_PROCESS_REPLACEMENT_ONLY",
     "known_work_process_replacement_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-worker-restart-24457898/acceptance.json",
+    "retained_selection_compiled_qualification": "PASS_TWO_COMPILED_TRACK_RETENTIONS_AND_LIVE_REPLAYS_ONLY",
+    "retained_selection_compiled_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-retained-compiled-56dffe62/acceptance.json",
+    "retained_selection_compiled_startup_stop": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-retained-compiled-stop-ea16892e/independent-stop-closure.json",
     "integrated_runtime_qualification": "NOT_RUN"
   },
   "P0_E": "NOT_QUALIFIED",

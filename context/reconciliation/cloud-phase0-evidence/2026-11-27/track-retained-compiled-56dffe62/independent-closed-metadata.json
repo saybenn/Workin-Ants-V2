@@ -1,0 +1,102 @@
+{
+  "daemon": {
+    "architecture": "amd64",
+    "daemon_id": "e6fda295-df2c-493f-b082-a5f20dab7392",
+    "docker_binary_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+    "os": "linux",
+    "rootless": true,
+    "socket": {
+      "device": 32,
+      "gid": 1000,
+      "inode": 31,
+      "mode": 432,
+      "real_path": "/run/codex-docker/docker.sock",
+      "uid": 65534
+    },
+    "version": "29.9.2"
+  },
+  "database_commands": 0,
+  "docker_mutating_commands": 0,
+  "image": {
+    "architecture": "amd64",
+    "config_digest": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_id": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_store_identity": "CONFIG",
+    "manifest_content_hash_verified": true,
+    "os": "linux",
+    "pg_version": "17.11-1.pgdg13+2",
+    "pinned_repo_digest_verified": true,
+    "pulled_this_run": false,
+    "reference": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "removed": false
+  },
+  "observation": {
+    "created_container": {
+      "id": "a58cfbbbb03d7c8db16663fae614ff31d8a65b46c46bf3237d6e1d651bdd7f03",
+      "labels": {
+        "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+        "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+      },
+      "name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+      "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+    },
+    "created_container_sha256": "7d40ece8468a84c01a1628d6dc247ee6fc5140fd0aef270e4d55ad062f76ad23",
+    "created_volume": {
+      "created_at": "2026-11-29T06:07:11Z",
+      "labels": {
+        "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+        "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+      },
+      "name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d-data",
+      "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+    },
+    "created_volume_sha256": "e19be1920c948a79e1f95956e601dcae34ca435349ce30b362e0e068f57f3b7b",
+    "live_metadata_sha256": "32e3333573752d085038cd468bad44c27d404cc275a59bba008b5b5d084b802e",
+    "observations": [
+      {
+        "checked_at_utc": "2026-11-29T06:10:21.783989+00:00",
+        "container_full_id_absent": true,
+        "container_name_absent": true,
+        "current_run_and_scope_labels_absent": true,
+        "daemon_and_socket_exact": true,
+        "pinned_image_retained": true,
+        "private_path_absent": true,
+        "volume_name_absent": true
+      },
+      {
+        "checked_at_utc": "2026-11-29T06:10:22.025055+00:00",
+        "container_full_id_absent": true,
+        "container_name_absent": true,
+        "current_run_and_scope_labels_absent": true,
+        "daemon_and_socket_exact": true,
+        "pinned_image_retained": true,
+        "private_path_absent": true,
+        "volume_name_absent": true
+      }
+    ],
+    "operator_exit_receipt_sha256": "a307bbaeb849ddb4fefa5f1f7ac5d8f89dd8542307b7e1bcc9ae707deecd6fee",
+    "outer_evidence_sha256": "d3504280d31fe6df0b425e55b7e083e0bdd10945749c96980d8d492d449db111"
+  },
+  "packet_sha256": "411504cbabc6e1a5e0608a132dff0e329eb934579de38d731f67d896f4ff9d0f",
+  "reviewer": "/root/known_worker_restart_review",
+  "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+  "schema": "workinants.cloud-track-compiled-selection-independent-closed-metadata.v1",
+  "target": {
+    "bootstrap": {
+      "container_path": "/run/wa-secrets/bootstrap-password",
+      "startup_gate_sha256": "2cbfda9bca8a7f2f4970eb49cbec3270dfc12310adfec5ef5dd6c4870a96793b",
+      "tmpfs_options": "rw,nosuid,nodev,noexec,mode=0700,size=8m",
+      "transport": "exact_container_stdin_to_private_tmpfs",
+      "write_gate_sha256": "7402460740b59686578fd8389a713fd5ce237c07452d64d8a2b017fbabcd37da"
+    },
+    "container_name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+    "database": "wa_p0c_rehearsal",
+    "image": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+      "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+    },
+    "network": "none",
+    "volume_name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d-data"
+  }
+}

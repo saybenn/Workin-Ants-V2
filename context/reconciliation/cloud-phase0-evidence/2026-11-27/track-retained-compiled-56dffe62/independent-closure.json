@@ -1,0 +1,369 @@
+{
+  "assertion_promotions": 0,
+  "business": {
+    "cases": {
+      "retained-free": {
+        "business_table_hashes_preserved_on_replay": 41,
+        "compiled_worker_invocations": {
+          "COMMIT": {
+            "issuer": {
+              "grant_id": "62ab0c31-d359-4f0d-bf91-24c1cb75f549",
+              "pid": 3530,
+              "terminal": "commit",
+              "xid": "797"
+            },
+            "outcome": "already_enrolled",
+            "result": {
+              "outcome": "already_enrolled",
+              "receipt": "fa39454d-b041-5e10-9634-08d73ecfbaa4",
+              "selectionRevision": "0"
+            },
+            "runtime": {
+              "pid": 3529,
+              "terminal": "commit",
+              "xid": "796"
+            },
+            "server_clock_after": {
+              "lease_ms": 1795932806836,
+              "server_ms": 1795932514857
+            },
+            "server_clock_before": {
+              "lease_ms": 1795932806836,
+              "server_ms": 1795932513245
+            }
+          },
+          "REPLAY": {
+            "issuer": {
+              "grant_id": "c2f6e4a2-ccae-4a26-8062-6eea1df663b8",
+              "pid": 4039,
+              "terminal": "commit",
+              "xid": "799"
+            },
+            "outcome": "replay",
+            "result": {
+              "outcome": "already_enrolled",
+              "receipt": "fa39454d-b041-5e10-9634-08d73ecfbaa4",
+              "selectionRevision": "0"
+            },
+            "runtime": {
+              "pid": 4038,
+              "terminal": "commit",
+              "xid": "798"
+            },
+            "server_clock_after": {
+              "lease_ms": 1795932806836,
+              "server_ms": 1795932523705
+            },
+            "server_clock_before": {
+              "lease_ms": 1795932806836,
+              "server_ms": 1795932522350
+            }
+          }
+        },
+        "prior_subscription_and_base_selection_preserved": true,
+        "replay_issuer_append": 1
+      },
+      "retained-paid-shape": {
+        "business_table_hashes_preserved_on_replay": 41,
+        "compiled_worker_invocations": {
+          "COMMIT": {
+            "issuer": {
+              "grant_id": "fd33282e-bde9-48b2-8888-0fb47f58fea9",
+              "pid": 5585,
+              "terminal": "commit",
+              "xid": "808"
+            },
+            "outcome": "already_enrolled",
+            "result": {
+              "outcome": "already_enrolled",
+              "receipt": "cd887c14-6508-5059-a868-04886b984718",
+              "selectionRevision": "0"
+            },
+            "runtime": {
+              "pid": 5584,
+              "terminal": "commit",
+              "xid": "807"
+            },
+            "server_clock_after": {
+              "lease_ms": 1795932843463,
+              "server_ms": 1795932552173
+            },
+            "server_clock_before": {
+              "lease_ms": 1795932843463,
+              "server_ms": 1795932550192
+            }
+          },
+          "REPLAY": {
+            "issuer": {
+              "grant_id": "3e786e99-f5c0-4236-9d4a-c6fdb14bd2c1",
+              "pid": 6095,
+              "terminal": "commit",
+              "xid": "810"
+            },
+            "outcome": "replay",
+            "result": {
+              "outcome": "already_enrolled",
+              "receipt": "cd887c14-6508-5059-a868-04886b984718",
+              "selectionRevision": "0"
+            },
+            "runtime": {
+              "pid": 6094,
+              "terminal": "commit",
+              "xid": "809"
+            },
+            "server_clock_after": {
+              "lease_ms": 1795932843463,
+              "server_ms": 1795932560921
+            },
+            "server_clock_before": {
+              "lease_ms": 1795932843463,
+              "server_ms": 1795932559582
+            }
+          }
+        },
+        "prior_subscription_and_base_selection_preserved": true,
+        "replay_issuer_append": 1
+      }
+    },
+    "closed_observations": 26,
+    "compiled_pair_count": 4,
+    "final_42_table_sha256": "d71f41e8c3acc85ff1d5e3b28bfd955beab026f4efb60f122677f26072e932d5",
+    "initial_restricted_steps": 6,
+    "issuer_grants": 10,
+    "tables_checked": 42
+  },
+  "business_evidence_sha256": "990228458ba16994fc46709d7d57417640fae8c8517848d12571c9caa00cf0b3",
+  "candidate_adopted": false,
+  "cleanup_observations": [
+    {
+      "checked_at_utc": "2026-11-29T06:10:21.783989+00:00",
+      "container_full_id_absent": true,
+      "container_name_absent": true,
+      "current_run_and_scope_labels_absent": true,
+      "daemon_and_socket_exact": true,
+      "pinned_image_retained": true,
+      "private_path_absent": true,
+      "volume_name_absent": true
+    },
+    {
+      "checked_at_utc": "2026-11-29T06:10:22.025055+00:00",
+      "container_full_id_absent": true,
+      "container_name_absent": true,
+      "current_run_and_scope_labels_absent": true,
+      "daemon_and_socket_exact": true,
+      "pinned_image_retained": true,
+      "private_path_absent": true,
+      "volume_name_absent": true
+    }
+  ],
+  "cleanup_verified": true,
+  "compiled_business_status": "PASS_TWO_COMPILED_TRACK_RETENTIONS_AND_LIVE_REPLAYS_ONLY",
+  "created_container": {
+    "id": "a58cfbbbb03d7c8db16663fae614ff31d8a65b46c46bf3237d6e1d651bdd7f03",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+      "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+    },
+    "name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+    "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+  },
+  "created_volume": {
+    "created_at": "2026-11-29T06:07:11Z",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+      "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+    },
+    "name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d-data",
+    "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+  },
+  "daemon": {
+    "architecture": "amd64",
+    "daemon_id": "e6fda295-df2c-493f-b082-a5f20dab7392",
+    "docker_binary_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+    "os": "linux",
+    "rootless": true,
+    "socket": {
+      "device": 32,
+      "gid": 1000,
+      "inode": 31,
+      "mode": 432,
+      "real_path": "/run/codex-docker/docker.sock",
+      "uid": 65534
+    },
+    "version": "29.9.2"
+  },
+  "decision": "EXACT_COMPILED_TWO_RETAINED_TRACK_SELECTIONS_AND_SAME_LIVE_REPLAYS_AND_CLEANUP_VERIFIED",
+  "evidence_complete": true,
+  "file_sha256": {
+    "attempt.json": "864708d907533eb8a455ddf55adaf7f71981e01e8b330741749f754cf4d57775",
+    "created-container.json": "7d40ece8468a84c01a1628d6dc247ee6fc5140fd0aef270e4d55ad062f76ad23",
+    "created-volume.json": "e19be1920c948a79e1f95956e601dcae34ca435349ce30b362e0e068f57f3b7b",
+    "docker-client/config.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "evidence/initial-acl-preflight.json": "9c4512f14956c11adbc1f7182bcba9f43baac2025a3f4d5e874e06b02815ba66",
+    "evidence/initial-after-noop-fingerprints.json": "978446d3d512b2b75cd070186ac7306c4ee72bf2138ac6a318d638fc7c2a8941",
+    "evidence/initial-before-noop-fingerprints.json": "978446d3d512b2b75cd070186ac7306c4ee72bf2138ac6a318d638fc7c2a8941",
+    "evidence/initial-catalog-comparison.json": "d6e59acbb9d08d8c3a99a32e778a4dd6f74e27bf426f9e2a5eddca08bbd6bfe1",
+    "evidence/initial-ledger-comparison.json": "42bc952cd1103030a7d19a22ab08a3615ded391dd168a0c2667a57b3e1cd42c3",
+    "evidence/initial-ledger-evidence.json": "4a31459e60d9a70eea8cd2e3a0979c295f32339d6d96e00398ed47772b4fe530",
+    "evidence/initial-ledger-observation.json": "194a21adb50e7bf559bcb34f7c66740b547a36e8e59c5e28330022aa0069cdd4",
+    "evidence/initial-ledger-registration.json": "71e5bf64ab6033116c0451daf7950064998a259f94fb80854b7f9c0cf6fb30d0",
+    "evidence/initial-native-after-ledger.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/initial-native-after-oracle.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/initial-native-before.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/initial-oracle-closure.json": "db2d59acb199d21388706cb1fa3bef3f4cbe3ba6abc61e378fef946a5fc8b0dd",
+    "evidence/initial-oracle-evidence.json": "9c9b1cbe77918d46b005931b45cf5b88097bceefb4b46d30fc4838bdf0d14f3b",
+    "evidence/initial-oracle-preflight.json": "014487a24158e0b4a64b0d2d2e7c704c2429ff6c6125476e2bcdb2451fe4424f",
+    "evidence/initial-oracle-results.json": "a3496b4f383a02b3d35985f9a215e3aa9d035cdaa0da3048d43bfb925fe6cc95",
+    "evidence/initial-text-preflight.json": "6a211a9dc2c830d3e8efaa0f2b385082444a537ad0b7c0a0d9ea72b2c773465a",
+    "evidence/noop-catalog-comparison.json": "d6e59acbb9d08d8c3a99a32e778a4dd6f74e27bf426f9e2a5eddca08bbd6bfe1",
+    "evidence/noop-ledger-comparison.json": "42bc952cd1103030a7d19a22ab08a3615ded391dd168a0c2667a57b3e1cd42c3",
+    "evidence/noop-ledger-evidence.json": "4a31459e60d9a70eea8cd2e3a0979c295f32339d6d96e00398ed47772b4fe530",
+    "evidence/noop-ledger-observation.json": "194a21adb50e7bf559bcb34f7c66740b547a36e8e59c5e28330022aa0069cdd4",
+    "evidence/noop-ledger-registration.json": "71e5bf64ab6033116c0451daf7950064998a259f94fb80854b7f9c0cf6fb30d0",
+    "evidence/noop-native-after-ledger.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/noop-native-before.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/noop-post-noop-track-authority.json": "8b61764ee9dd6fff9834aeb7153e32b2dab1d50d7c0cd060840cb9d2bd604b03",
+    "evidence/post-finalization-track-authority.json": "8b61764ee9dd6fff9834aeb7153e32b2dab1d50d7c0cd060840cb9d2bd604b03",
+    "evidence/pre-activation-ledger-evidence.json": "4a31459e60d9a70eea8cd2e3a0979c295f32339d6d96e00398ed47772b4fe530",
+    "evidence/pre-activation-native-after-ledger.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/pre-activation-native-before.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/pre-deploy-track-authority.json": "cc5a1c277fbd15b9f00d412ff27e7d74b126573089b634fa666f0cab8e1b5d44",
+    "evidence/pre-finalization-track-authority.json": "12d6cea786b70a72c950b4a810fdcb5e0025efd7c9ba781cf8cc8fc8fef39838",
+    "evidence/run-evidence.json": "d3504280d31fe6df0b425e55b7e083e0bdd10945749c96980d8d492d449db111",
+    "evidence/track-before-finalization-fingerprints.json": "978446d3d512b2b75cd070186ac7306c4ee72bf2138ac6a318d638fc7c2a8941",
+    "evidence/track-business-after-fingerprints.json": "978446d3d512b2b75cd070186ac7306c4ee72bf2138ac6a318d638fc7c2a8941",
+    "evidence/track-business-fixture-native-1.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-fixture-native-2.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-fixture-native-3.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-fixture-native-4.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-fixture-native-5.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-fixture-native-6.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-ledger-evidence.json": "4a31459e60d9a70eea8cd2e3a0979c295f32339d6d96e00398ed47772b4fe530",
+    "evidence/track-business-machinery-baseline.json": "38e5d5991640e57f70b2abe339042b92fada7f5ed11365243d168ca27b7c91d9",
+    "evidence/track-business-native-after-ledger.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-business-native-after.json": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+    "evidence/track-prefinal-ledger-comparison.json": "3e0ab7777ed8cc9c5592151e48d5ad88e25e40c8564acac5df7be5d837b08981",
+    "evidence/track-prefinal-ledger-evidence.json": "c5b9198171c814950407861a5937d50fcc46d266959369ff07b27228a2db3165",
+    "evidence/track-prefinal-ledger-registration.json": "71e5bf64ab6033116c0451daf7950064998a259f94fb80854b7f9c0cf6fb30d0",
+    "evidence/track-prefinal-native-after.json": "7c25cd409a29102947b9c17eef6a667ddff9e29de5c70e2f7f9777ee1ad50d12",
+    "evidence/track-prefinal-native-before.json": "7c25cd409a29102947b9c17eef6a667ddff9e29de5c70e2f7f9777ee1ad50d12",
+    "evidence/track-retained-base-results.json": "87acd670cb1dd1df3c3f80742110b12ed5eaae928165752341979b60e041433e",
+    "evidence/track-retained-selection-business-results.json": "990228458ba16994fc46709d7d57417640fae8c8517848d12571c9caa00cf0b3",
+    "independent-closed-metadata.json": "b64ec6a60bc01726bd12c712f131f9ffdefd341c09258e3b470c453a2708a20c",
+    "independent-fresh-metadata.json": "41240b9a772164794c5c0301f67bf05883575a683cf31c3ce48b158d8c604f06",
+    "independent-live-metadata.json": "32e3333573752d085038cd468bad44c27d404cc275a59bba008b5b5d084b802e",
+    "literal-review.json": "db520f5ecd8dc338a262f1165a2e3b7e5d815fe0c7bfe97f7f07fb934ce10a3a",
+    "operation-exit.json": "a307bbaeb849ddb4fefa5f1f7ac5d8f89dd8542307b7e1bcc9ae707deecd6fee",
+    "operation.json": "411504cbabc6e1a5e0608a132dff0e329eb934579de38d731f67d896f4ff9d0f",
+    "run-manifest.json": "037f2c4fc7e0e1b0249480abecaf13b7034f2c376b83d3949a07dbb62e0b97b3",
+    "source-review.json": "c8c72676b573595ee0d0e3ec7daaeefc37b43dcae31c567e149dde886311a257"
+  },
+  "image": {
+    "architecture": "amd64",
+    "config_digest": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_id": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+    "image_store_identity": "CONFIG",
+    "manifest_content_hash_verified": true,
+    "os": "linux",
+    "pg_version": "17.11-1.pgdg13+2",
+    "pinned_repo_digest_verified": true,
+    "pulled_this_run": false,
+    "reference": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "removed": false
+  },
+  "machinery": {
+    "genuine_migration_order": [
+      {
+        "id": "20261117000100_f0_local_initial",
+        "path": "prisma/local-f0-track-retained-base-v1/migrations/20261117000100_f0_local_initial/migration.sql",
+        "sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad"
+      },
+      {
+        "id": "20261120000100_f0_runtime_lease_branch_v1",
+        "path": "prisma/local-f0-track-retained-base-v1/migrations/20261120000100_f0_runtime_lease_branch_v1/migration.sql",
+        "sha256": "49c3345c281d8ef62355d5392d02085d5fdfa71f7193e7e0bd4264562c33cfb7"
+      },
+      {
+        "id": "20261128000100_f0_track_retained_base_v1",
+        "path": "prisma/local-f0-track-retained-base-v1/migrations/20261128000100_f0_track_retained_base_v1/migration.sql",
+        "sha256": "ae7b94aae1689b54d6da0b9443b2512087018270774124f2b1d012f65f6ddcdb"
+      }
+    ],
+    "identical_finalized_snapshots": 15,
+    "ledger_checks_each": 22,
+    "ledger_independent_replays": 5,
+    "native_catalog_pass_count": 29089,
+    "native_sha256": "a17eea93a4bd7b76a75885ef2786ebb7c6f211b360ceaa8479f4abdd2d8ef44b",
+    "native_snapshots": 17,
+    "oracle_expressions_rolled_back": 416,
+    "source_expected_sha256": "59a6a99a96748b72d8d639977c457857058777bf99346afb59804df926c107a9",
+    "three_migration_rows_all_eight_columns_preserved": true
+  },
+  "machinery_result_sha256": "87acd670cb1dd1df3c3f80742110b12ed5eaae928165752341979b60e041433e",
+  "metadata_receipt_sha256": {
+    "closed": "b64ec6a60bc01726bd12c712f131f9ffdefd341c09258e3b470c453a2708a20c",
+    "fresh": "41240b9a772164794c5c0301f67bf05883575a683cf31c3ce48b158d8c604f06",
+    "live": "32e3333573752d085038cd468bad44c27d404cc275a59bba008b5b5d084b802e"
+  },
+  "operator": "/root",
+  "operator_exit_code": 0,
+  "operator_exit_receipt_sha256": "a307bbaeb849ddb4fefa5f1f7ac5d8f89dd8542307b7e1bcc9ae707deecd6fee",
+  "outer_evidence_sha256": "d3504280d31fe6df0b425e55b7e083e0bdd10945749c96980d8d492d449db111",
+  "packet_sha256": "411504cbabc6e1a5e0608a132dff0e329eb934579de38d731f67d896f4ff9d0f",
+  "posture": "D",
+  "qualification_scope": {
+    "existing_revision_zero_selection_only": true,
+    "fresh_worker_same_lease_replay": true,
+    "known_synthetic_cases": [
+      "retained-free",
+      "retained-paid-shape"
+    ],
+    "post_lease_terminal_read": false,
+    "provider_outcome": false,
+    "qualified_populated_usage": false,
+    "subscription_validity_race": false
+  },
+  "recorded_at_utc": "2026-11-29T06:10:32.392214+00:00",
+  "retained_empty_docker_client_config_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "reviewer": "/root/known_worker_restart_review",
+  "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+  "schema": "workinants.cloud-track-retained-selection-compiled-independent-closure.v1",
+  "source": {
+    "commit": "4527698da5ec27c6910dd461a93eff0e1fa3e029",
+    "tree": "0ed11b260e20e4c6080df2e2c7c1cb8c1d389d15"
+  },
+  "source_review": {
+    "literal": "db520f5ecd8dc338a262f1165a2e3b7e5d815fe0c7bfe97f7f07fb934ce10a3a",
+    "literal_reviewer": "/root/known_worker_restart_review",
+    "source": "c8c72676b573595ee0d0e3ec7daaeefc37b43dcae31c567e149dde886311a257",
+    "source_reviewer": "/root/known_worker_restart_review"
+  },
+  "step20_active": false,
+  "target": {
+    "bootstrap": {
+      "container_path": "/run/wa-secrets/bootstrap-password",
+      "startup_gate_sha256": "2cbfda9bca8a7f2f4970eb49cbec3270dfc12310adfec5ef5dd6c4870a96793b",
+      "tmpfs_options": "rw,nosuid,nodev,noexec,mode=0700,size=8m",
+      "transport": "exact_container_stdin_to_private_tmpfs",
+      "write_gate_sha256": "7402460740b59686578fd8389a713fd5ce237c07452d64d8a2b017fbabcd37da"
+    },
+    "container_name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+    "database": "wa_p0c_rehearsal",
+    "image": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+    "labels": {
+      "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+      "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+    },
+    "network": "none",
+    "volume_name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d-data"
+  },
+  "transport": {
+    "all_roles_and_databases_closed_observations": 174,
+    "confirmed_transport_dispatches": 1795,
+    "sanitized_files": 50,
+    "unknown_closure": false
+  },
+  "verified_committed_source_files": 560,
+  "verified_runtime_members": 10,
+  "verified_source9_members": 9
+}

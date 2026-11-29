@@ -1,0 +1,15 @@
+{
+  "catalog_file_sha256": "d6e59acbb9d08d8c3a99a32e778a4dd6f74e27bf426f9e2a5eddca08bbd6bfe1",
+  "container_id": "a58cfbbbb03d7c8db16663fae614ff31d8a65b46c46bf3237d6e1d651bdd7f03",
+  "current_three_history_noop_checked": true,
+  "ledger_file_sha256": "194a21adb50e7bf559bcb34f7c66740b547a36e8e59c5e28330022aa0069cdd4",
+  "ledger_fingerprints_file_sha256": "978446d3d512b2b75cd070186ac7306c4ee72bf2138ac6a318d638fc7c2a8941",
+  "native_file_sha256": "eb50abe8256f667a64dda17932ea01184922d83e18266b9b52d2f8be67ec385c",
+  "original_grantor_finalized": true,
+  "packet_sha256": "411504cbabc6e1a5e0608a132dff0e329eb934579de38d731f67d896f4ff9d0f",
+  "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+  "source_commit": "4527698da5ec27c6910dd461a93eff0e1fa3e029",
+  "source_expected_sha256": "59a6a99a96748b72d8d639977c457857058777bf99346afb59804df926c107a9",
+  "source_tree": "0ed11b260e20e4c6080df2e2c7c1cb8c1d389d15",
+  "volume_created_at": "2026-11-29T06:07:11Z"
+}

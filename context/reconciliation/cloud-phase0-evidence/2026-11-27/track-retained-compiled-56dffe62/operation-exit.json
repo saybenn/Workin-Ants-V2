@@ -1,0 +1,19 @@
+{
+  "business_evidence_sha256": "990228458ba16994fc46709d7d57417640fae8c8517848d12571c9caa00cf0b3",
+  "business_status": "PASS_TWO_COMPILED_TRACK_RETENTIONS_AND_LIVE_REPLAYS_ONLY",
+  "cleanup_exact_absence_stdout": true,
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_failure": null,
+  "first_save_io": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observed_by": "/root",
+  "outer_evidence_sha256": "d3504280d31fe6df0b425e55b7e083e0bdd10945749c96980d8d492d449db111",
+  "packet_sha256": "411504cbabc6e1a5e0608a132dff0e329eb934579de38d731f67d896f4ff9d0f",
+  "persistence_failure": false,
+  "run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+  "schema": "workinants.cloud-f0-track-retained-selection-compiled-operation-exit.v1",
+  "source_commit": "4527698da5ec27c6910dd461a93eff0e1fa3e029",
+  "source_tree": "0ed11b260e20e4c6080df2e2c7c1cb8c1d389d15",
+  "stdout_status": "PASS_TRACK_THREE_MIGRATION_MACHINERY_ONLY"
+}

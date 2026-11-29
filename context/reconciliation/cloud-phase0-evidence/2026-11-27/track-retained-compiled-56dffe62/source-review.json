@@ -1,0 +1,106 @@
+{
+  "bindings": {
+    "all_sources_sha256": "e19b34929a145cfc7402ea24bbf9780346df38d458fcb4ab465382fbf5c6e9a0",
+    "candidate_native_sha256": "59a6a99a96748b72d8d639977c457857058777bf99346afb59804df926c107a9",
+    "candidate_review_sha256": "88dd682505df6b3d52a39c9eab9ceda75fc7dee04f35849d5596ff605c5f802d",
+    "compiled_track": {
+      "candidate_adopted": false,
+      "driver_sha256": "dc0924068d659b4b1090eb57afbf22f573f8c320de228a6a8049542ee4708381",
+      "executed": false,
+      "grant_budget": 10,
+      "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+      "node_tool": "/workspace/scratch/workin-ants-phase0-toolchain-24.22.1-11.9.0/node_modules/node-linux-x64/bin/node",
+      "phases": [
+        "COMMIT",
+        "REPLAY"
+      ],
+      "predecessor_container_id": "678b8a69d72cde38222b2f7273f3bba300b1fee79e2d88f568797663eb0f4526",
+      "predecessor_run_id": "005ce121-f2a3-4f14-96ad-b11bd6dcdc26",
+      "predecessor_sha256": "5cccb5f32763933ffb6b33474c233fb7de14d69606ffa2c98f4dc2de8468fd9b",
+      "runtime_files": {
+        "compiled/features/track_subscription_entitlement/application/retain-default-free-track-selection.js": "a8d0b955e888a698d7403dc074317488fa20c15437754927cda13371010a2fa4",
+        "compiled/features/track_subscription_entitlement/infrastructure/retained-selection-repository.js": "8e05d567521723453328a2c00f28640d5b4c9f6c7f066b1029a5204da85ca61b",
+        "compiled/features/track_subscription_entitlement/infrastructure/retained-selection-scope.js": "7144c5053adec7bd3b6fffec01fdb86de97d72a2a1df2dbc1412abc622b763a5",
+        "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-repository.js": "b85550b9e097667d8605003cda72df2c111b12945343197173641c387eef163e",
+        "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-scope.js": "e20418e95961295204b97a095766a141eeb5034e1ded07316399722df79dfb4f",
+        "compiled/package.json": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4",
+        "compiled/server/platform/persistence/owner-transaction.js": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20",
+        "compiled/server/platform/runtime/command-receipts.js": "7a9163373638187746b8c08cdfe98923a2291f52c3ef2e53efdf943f97bb17a6",
+        "fixture.json": "6d00e42dd3f939968a1d4c3c81736177cc8f8f49337c5faf4bbe40db13d50408",
+        "retained-track-child.mjs": "fa46de83d69eb94f9a45c120c330195276774799408067c8a7467c1f239c44b7"
+      },
+      "step_20_active": false
+    },
+    "daemon": {
+      "architecture": "amd64",
+      "daemon_id": "e6fda295-df2c-493f-b082-a5f20dab7392",
+      "docker_binary_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+      "os": "linux",
+      "rootless": true,
+      "socket": {
+        "device": 32,
+        "gid": 1000,
+        "inode": 31,
+        "mode": 432,
+        "real_path": "/run/codex-docker/docker.sock",
+        "uid": 65534
+      },
+      "version": "29.9.2"
+    },
+    "image": {
+      "architecture": "amd64",
+      "config_digest": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+      "image_id": "sha256:eb0fb2377534e65aad04f37838956b3dfb888e1a3dd3c1acf957bc6557eb6c7d",
+      "image_store_identity": "CONFIG",
+      "manifest_content_hash_verified": true,
+      "os": "linux",
+      "pg_version": "17.11-1.pgdg13+2",
+      "pinned_repo_digest_verified": true,
+      "pulled_this_run": false,
+      "reference": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+      "removed": false
+    },
+    "manifest_sha256": "642d361d24b0c87aee8a11539ade9e85795e40a0802a6a9c54f4c21182a88a26",
+    "nested_plan_sha256": "037f2c4fc7e0e1b0249480abecaf13b7034f2c376b83d3949a07dbb62e0b97b3",
+    "operation_run_id": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+    "packet_sha256": "411504cbabc6e1a5e0608a132dff0e329eb934579de38d731f67d896f4ff9d0f",
+    "prior_independent_machinery_acceptance_sha256": "fb5cf480938d978c845ea61e3fb7c021d8077c6869e391ced018b970377a1404",
+    "prior_two_acceptance_sha256": "9ecf3628b388ef11c504def7422bf53c1d67926820a6662d60a44dbc0fe61d76",
+    "proof_sha256": "93aaad3108c339b1e8b3da64b6b32abe1f763da09b7a073e8f7df5197c6430a5",
+    "recipe_capsule_sha256": "a2d9d3d02241986b406226cb505b2dcb2c96c0dda6eebfae9099bca3917a0519",
+    "source_archive_sha256": "27d275ef92ff74e73d2cee315ae339cd8a45fcbd1e78e6bf1781269b8dd3a871",
+    "source_commit": "4527698da5ec27c6910dd461a93eff0e1fa3e029",
+    "source_review_sha256": "b7047fcc4cb4de45d6e11d465069d083e2d68c4a08b28bf6554e68b5ba10db80",
+    "source_tree": "0ed11b260e20e4c6080df2e2c7c1cb8c1d389d15",
+    "target": {
+      "bootstrap": {
+        "container_path": "/run/wa-secrets/bootstrap-password",
+        "startup_gate_sha256": "2cbfda9bca8a7f2f4970eb49cbec3270dfc12310adfec5ef5dd6c4870a96793b",
+        "tmpfs_options": "rw,nosuid,nodev,noexec,mode=0700,size=8m",
+        "transport": "exact_container_stdin_to_private_tmpfs",
+        "write_gate_sha256": "7402460740b59686578fd8389a713fd5ce237c07452d64d8a2b017fbabcd37da"
+      },
+      "container_name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d",
+      "database": "wa_p0c_rehearsal",
+      "image": "docker.io/library/postgres:17.11@sha256:996e9dc583ba9f0265a2c75547a9c95fb22c251e394749cab205a0a00e1856a1",
+      "labels": {
+        "workinants.rehearsal": "p0c-cloud-f0-track-retained-base-v1",
+        "workinants.rehearsal.run": "56dffe62-0f8d-4f5d-8aef-57c2ffcb263d"
+      },
+      "network": "none",
+      "volume_name": "wa-p0c-cloud-track-retained-56dffe62-0f8d-4f5d-8aef-57c2ffcb263d-data"
+    },
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/known_worker_restart_review",
+  "schema": "workinants.cloud-f0-track-retained-selection-compiled-source-review.v1",
+  "scopes": [
+    "three_history_and_candidate_provenance",
+    "finite_compiled_known_selection_and_immutable_v4_grants",
+    "compiled_result_and_same_lease_readback",
+    "separate_issuer_append_and_42_table_comparisons",
+    "owned_transport_failure_and_exact_cleanup"
+  ],
+  "source_author": "/root"
+}

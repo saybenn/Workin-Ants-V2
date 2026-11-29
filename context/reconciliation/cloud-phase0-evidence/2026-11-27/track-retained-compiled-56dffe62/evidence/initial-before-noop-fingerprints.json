@@ -1,0 +1,26 @@
+{
+  "collected_as": "postgres",
+  "collector_is_superuser": true,
+  "database": "wa_p0c_rehearsal",
+  "history_count": 3,
+  "read_only": true,
+  "rows": [
+    {
+      "checksum_sha256": "0b49ce958ac762acad2705f29e480cc7d38354e5c46ddc8c38096767639ee38c",
+      "name_sha256": "45bda41cbf8bc23eda6a6cb1005a51bdcdb00281848b9caa7e1b8a7ca9e940d8",
+      "row_sha256": "0e4011896bc32c176517530f53e96b09901c332c06d54dcfc7b6ddb73c33c502"
+    },
+    {
+      "checksum_sha256": "cf7c485a32b87ee2c7cb0e93cb352fb6e49eebf064a3694107d93755af7e8efc",
+      "name_sha256": "794dd4cab4c377cc6467bf168d7b5dc0181b9f8444b470d450e1ea7f3df37ccc",
+      "row_sha256": "a2fe0187e10be7f82273fbab52b92dda948262d72e1abb889e780dab40829d4e"
+    },
+    {
+      "checksum_sha256": "11ae7a25fc20825975a385629aec3f8fcaa058379110445d669b4c28a4915aac",
+      "name_sha256": "ea9470aa5445140cc6f94d6cfab09db60f82ffede53e49569cffe6d9b3a48670",
+      "row_sha256": "902caa1e6a145ad39b9c610380cfdaabab48c34197f718387d7aa3ad66eecebb"
+    }
+  ],
+  "schema": "workinants.runtime-lease-history-fingerprints.v1",
+  "server_version_num": 170011
+}
