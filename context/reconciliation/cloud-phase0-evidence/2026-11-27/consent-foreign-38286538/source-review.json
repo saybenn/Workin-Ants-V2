@@ -1,0 +1,26 @@
+{
+  "bindings": {
+    "all_sources_sha256": "5cc8b6420020971b46033017ded4ee3e9fc014873f9934a990a1b325f8bbf3ca",
+    "consent_recipe_sha256": "aa497b637869d63e38930546e31f8b1e52ebfdf15e50839b5929e6f57ffa1640",
+    "fixture_run_id": "2a192d9e-0dbf-4ea0-af90-5aaf776c5c1d",
+    "nested_plan_sha256": "3c4b5cd4376b495bb8bcb2fa060370fb1d289463bf9f81709a280c2b111d245d",
+    "operation_run_id": "38286538-a5c3-4011-a277-53c3cee968e9",
+    "packet_sha256": "ec78c06216af2547be25af382d931f9dc7c67c72cbf53dff296c17ff3bca4177",
+    "pg17_strict_reference_sha256": "a26fddedc0a27c1ee570c4cda76bd88d1661b6a3c19368729def14e4dc8c8c9e",
+    "predecessor_consent_acceptance_sha256": "7ca748f16b8292bc8a32d138b76bc17afdfb7a8840389648feb4404d41fb718f",
+    "source_archive_sha256": "d29774c332e7dc209fb49b27b62dd9775ee23fe6d724a55e06b4c2722bcdc7c6",
+    "source_commit": "2b797e3bb0b5d642709f0a335d3d22cbe917544b",
+    "source_tree": "7253f5f3e1feb23de651845b4681f1b9a06aceab",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5"
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/consent_review",
+  "schema": "workinants.cloud-f0-consent-foreign-owned-source-review.v1",
+  "scopes": [
+    "immutable_source8_and_accepted_cloud_consent_transport",
+    "ten_independent_foreign_consent_factors_and_pg17_strict_source",
+    "two_synthetic_identities_and_exact_thirty_one_issuer_grants",
+    "full42_per_case_closed_native_and_ledger_parity"
+  ],
+  "source_author": "/root/track_fixture"
+}

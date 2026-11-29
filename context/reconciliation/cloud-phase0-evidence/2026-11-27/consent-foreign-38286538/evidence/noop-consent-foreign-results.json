@@ -1,0 +1,4425 @@
+{
+  "assertion_id": "control.foreign_consent",
+  "assertion_promotions": 0,
+  "case_id": "P0C-IMMUTABLE-01",
+  "case_order": [
+    "foreign-user",
+    "foreign-content",
+    "wrong-action-owner",
+    "wrong-action",
+    "wrong-context-owner",
+    "wrong-context-kind",
+    "wrong-context-id",
+    "wrong-rendered-hash",
+    "missing-presentation-edge",
+    "missing-content-edge"
+  ],
+  "complete_final_client_closure": true,
+  "consent_recipe_sha256": "aa497b637869d63e38930546e31f8b1e52ebfdf15e50839b5929e6f57ffa1640",
+  "container_id": "e662b2846fb1210fe6b677a3e3883a4c4bf05b527b352e62aaad04d1d280162a",
+  "current_case": null,
+  "current_stage": "COMPLETE",
+  "evidence_complete": true,
+  "first_failure": null,
+  "fixture_run_id": "2a192d9e-0dbf-4ea0-af90-5aaf776c5c1d",
+  "full_native_baseline_sha256": "c795fa7d78516e6b39c3e8995bcbace8ac31bef66704b8e360b767c639e711dc",
+  "operations": [
+    {
+      "exact_current_login_controls": true,
+      "roles": [
+        "postgres",
+        "wa_context_issuer",
+        "wa_app_runtime"
+      ],
+      "stage": "ACTUAL_AUTHENTICATION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "actual_login": "postgres",
+      "commit_acknowledged": true,
+      "operation_closed": true,
+      "stage": "TRUSTED_TWO_IDENTITY_FIXTURES_ONLY"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-user",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-user",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "foreign-user",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:35.931332Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-user",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": false,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "foreign-user",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 4,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "42501",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "foreign-user",
+      "grants_exact": 3,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 3,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-content",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-content",
+      "exact_uncommitted_prefix": true,
+      "stage": "alternate-publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-content",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "foreign-content",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:38.691233Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "foreign-content",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "foreign-content",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "foreign-content",
+      "grants_exact": 7,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 7,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-action-owner",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-action-owner",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "wrong-action-owner",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:41.080036Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-action-owner",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "wrong-action-owner",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "wrong-action-owner",
+      "grants_exact": 10,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 10,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-action",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-action",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "wrong-action",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:43.448513Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-action",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "wrong-action",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "wrong-action",
+      "grants_exact": 13,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 13,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-owner",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-owner",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "wrong-context-owner",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:45.894224Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-owner",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "wrong-context-owner",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "wrong-context-owner",
+      "grants_exact": 16,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 16,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-kind",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-kind",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "wrong-context-kind",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:48.311690Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-kind",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "wrong-context-kind",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "wrong-context-kind",
+      "grants_exact": 19,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 19,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-id",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-id",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "wrong-context-id",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:50.751694Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-context-id",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "wrong-context-id",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "wrong-context-id",
+      "grants_exact": 22,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 22,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-rendered-hash",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-rendered-hash",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "wrong-rendered-hash",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:53.143685Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "wrong-rendered-hash",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "wrong-rendered-hash",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "wrong-rendered-hash",
+      "grants_exact": 25,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 25,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "missing-presentation-edge",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "missing-presentation-edge",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "missing-presentation-edge",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:55.559518Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "missing-presentation-edge",
+      "observed": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 0,
+        "presentation_count": 0,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "missing-presentation-edge",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_execsql@pl_exec.c:4378",
+        "no_success_acknowledgment": true,
+        "source_body_line": 6,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "SQL statement",
+        "sqlstate": "P0002",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "missing-presentation-edge",
+      "grants_exact": 28,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 28,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "actual_read_committed": true,
+      "stage": "FRESH_APP_TUPLE_CAPTURE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "publishConsentVersion.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "missing-content-edge",
+      "exact_uncommitted_prefix": true,
+      "stage": "publisher.sql"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "recordConsentPresentation.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "missing-content-edge",
+      "exact_uncommitted_prefix": true,
+      "stage": "presentation.sql"
+    },
+    {
+      "case": "missing-content-edge",
+      "observed": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:57.956255Z"
+      },
+      "stage": "VISIBLE_BEFORE_PROOF_SCOPE"
+    },
+    {
+      "commit_acknowledged": true,
+      "created_at_return_verified": true,
+      "issuer_committed": true,
+      "operation_closed": true,
+      "stage": "SEPARATE_ISSUER_COMMIT"
+    },
+    {
+      "same_backend_transaction": true,
+      "stage": "APP_TUPLE_RECAPTURE"
+    },
+    {
+      "acknowledged": true,
+      "action": "SH-007.v1",
+      "stage": "SCOPED_GRANT_BIND"
+    },
+    {
+      "case": "missing-content-edge",
+      "observed": {
+        "content_count": 0,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 0,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "stage": "preread.sql"
+    },
+    {
+      "case": "missing-content-edge",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_execsql@pl_exec.c:4378",
+        "no_success_acknowledgment": true,
+        "source_body_line": 7,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "SQL statement",
+        "sqlstate": "P0002",
+        "terminal_exit_3": true
+      },
+      "stage": "EXACT_CONSENT_GUARD_DENIAL"
+    },
+    {
+      "backend_absence_observed": true,
+      "exit_code": 3,
+      "stage": "APP_BACKEND_CLOSED"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "all_triggers_verified": 100,
+      "native_catalog_unchanged": true,
+      "stage": "UNCHANGED_NATIVE_AND_TRIGGERS"
+    },
+    {
+      "all_21_columns_verified": true,
+      "case": "missing-content-edge",
+      "grants_exact": 31,
+      "observed": {
+        "all_immutable_fields_equal": true,
+        "exact_count": 31,
+        "issuer_owned": true,
+        "revoked_false": true,
+        "unexpired": true
+      },
+      "stage": "ISSUER_RETENTION"
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    },
+    {
+      "stage": "GLOBAL_CLIENT_CLOSURE",
+      "zero_other_clients": true
+    }
+  ],
+  "packet_sha256": "ec78c06216af2547be25af382d931f9dc7c67c72cbf53dff296c17ff3bca4177",
+  "posture": "D",
+  "remote_outcome_unconfirmed": false,
+  "results": [
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:35.931332Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "foreign-user",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 4,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "42501",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "user_id",
+      "issued_grants_exact": 3,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": false,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": true,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:38.691233Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "foreign-content",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "content_revision_id",
+      "issued_grants_exact": 7,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:41.080036Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "wrong-action-owner",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "action_owner",
+      "issued_grants_exact": 10,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:43.448513Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "wrong-action",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "action",
+      "issued_grants_exact": 13,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:45.894224Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "wrong-context-owner",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "context_owner",
+      "issued_grants_exact": 16,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:48.311690Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "wrong-context-kind",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "context_kind",
+      "issued_grants_exact": 19,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:50.751694Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "wrong-context-id",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "context_id",
+      "issued_grants_exact": 22,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:53.143685Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "wrong-rendered-hash",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_raise@pl_exec.c:3897",
+        "no_success_acknowledgment": true,
+        "source_body_line": 17,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "RAISE",
+        "sqlstate": "P0001",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "presentation_hash",
+      "issued_grants_exact": 25,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": false,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 1,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:55.559518Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "missing-presentation-edge",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_execsql@pl_exec.c:4378",
+        "no_success_acknowledgment": true,
+        "source_body_line": 6,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "SQL statement",
+        "sqlstate": "P0002",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "presentation",
+      "issued_grants_exact": 28,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": true,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 1,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 0,
+        "presentation_count": 0,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    },
+    {
+      "alternate_content_present": false,
+      "anchor": {
+        "count": 1,
+        "full_binding_exact": true,
+        "presented_at": "2026-11-29T03:36:57.956255Z"
+      },
+      "app_and_issuer_closed": true,
+      "bound_time_verified": true,
+      "case": "missing-content-edge",
+      "diagnostic": {
+        "before_marker_only": true,
+        "native_location": "exec_stmt_execsql@pl_exec.c:4378",
+        "no_success_acknowledgment": true,
+        "source_body_line": 7,
+        "source_body_sha256": "61dc444ce22f462fbbfcfa706f0cfdce5a7e16a028592b51d1fec07fa219e7ae",
+        "source_statement": "SQL statement",
+        "sqlstate": "P0002",
+        "terminal_exit_3": true
+      },
+      "exact_case_residue_zero": true,
+      "factor": "contentRevision",
+      "issued_grants_exact": 31,
+      "native_catalog_unchanged": true,
+      "omitted_relation_only": true,
+      "original_triggers_verified": 100,
+      "preread": {
+        "content_count": 0,
+        "current_subject_matches": true,
+        "payload_mismatch_count": 0,
+        "presentation_count": 1,
+        "strict_params_off": true,
+        "submitted_subject_matches": true,
+        "visible_binding_exact": true
+      },
+      "status": "PASS_EXACT_DENIED_ROLLBACK_ONLY",
+      "tables_unchanged": 42
+    }
+  ],
+  "run_id": "38286538-a5c3-4011-a277-53c3cee968e9",
+  "schema": "workinants.cloud-f0-consent-foreign-result.v1",
+  "source_commit": "2b797e3bb0b5d642709f0a335d3d22cbe917544b",
+  "source_tree": "7253f5f3e1feb23de651845b4681f1b9a06aceab",
+  "status": "PASS_TEN_FOREIGN_CONSENT_SCOPE_DENIALS_ONLY",
+  "table_observations": {
+    "after_cases": {
+      "foreign-content": {
+        "excluded_issuer_grant_count": 7,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "foreign-user": {
+        "excluded_issuer_grant_count": 3,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "missing-content-edge": {
+        "excluded_issuer_grant_count": 31,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "missing-presentation-edge": {
+        "excluded_issuer_grant_count": 28,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "wrong-action": {
+        "excluded_issuer_grant_count": 13,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "wrong-action-owner": {
+        "excluded_issuer_grant_count": 10,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "wrong-context-id": {
+        "excluded_issuer_grant_count": 22,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "wrong-context-kind": {
+        "excluded_issuer_grant_count": 19,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "wrong-context-owner": {
+        "excluded_issuer_grant_count": 16,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      },
+      "wrong-rendered-hash": {
+        "excluded_issuer_grant_count": 25,
+        "rows": [
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.access_audit_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_attempts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.age_gate_blocks"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.audit_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.auth_provider_accounts"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.candidate_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_content_revision"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_disposition"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_logs"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.consent_presentation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profile_lifecycle_event"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.customer_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_owner_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_requests"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_restore_marker"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.privacy_target_instruction"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.professional_profiles"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_base_selection"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_enrollment_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_definitions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_entitlement_grants"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plan_entitlements"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_plans"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscription_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_subscriptions"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_counters"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_events"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.track_usage_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "app.user_roles"
+          },
+          {
+            "count": 2,
+            "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+            "table": "app.user_security_profiles"
+          },
+          {
+            "count": 2,
+            "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+            "table": "app.users"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.database_action_grant"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.owner_mutation_evidence"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_attempt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_command_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_effect_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_inbox_receipt"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_outbox_message"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_reservation"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform.runtime_work_item"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_authorization"
+          },
+          {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "table": "platform_private.identity_service_receipt"
+          }
+        ]
+      }
+    },
+    "after_seed": [
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.access_audit_logs"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.age_gate_attempts"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.age_gate_blocks"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.audit_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.auth_provider_accounts"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.candidate_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_content_revision"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_disposition"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_logs"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_presentation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.customer_profile_lifecycle_event"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.customer_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_owner_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_requests"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_restore_marker"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_target_instruction"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.professional_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_base_selection"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_enrollment_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_entitlement_definitions"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_entitlement_grants"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_plan_entitlements"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_plans"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_subscription_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_subscriptions"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_counters"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_reservation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.user_roles"
+      },
+      {
+        "count": 2,
+        "sha256": "deb2b6598a1ef305ebbb9e669a177115381a4da0a6cc0bfd7e11c0df98d55318",
+        "table": "app.user_security_profiles"
+      },
+      {
+        "count": 2,
+        "sha256": "3e94f6a5a4e910c8a6987b88cb8d881d430792e53ab318d74d760f3f871ab04f",
+        "table": "app.users"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.database_action_grant"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.owner_mutation_evidence"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_attempt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_command_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_effect_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_inbox_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_outbox_message"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_reservation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_work_item"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform_private.identity_service_authorization"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform_private.identity_service_receipt"
+      }
+    ],
+    "before_seed": [
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.access_audit_logs"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.age_gate_attempts"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.age_gate_blocks"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.audit_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.auth_provider_accounts"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.candidate_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_content_revision"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_disposition"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_logs"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.consent_presentation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.customer_profile_lifecycle_event"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.customer_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_owner_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_requests"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_restore_marker"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.privacy_target_instruction"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.professional_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_base_selection"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_enrollment_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_entitlement_definitions"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_entitlement_grants"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_plan_entitlements"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_plans"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_subscription_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_subscriptions"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_counters"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_events"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.track_usage_reservation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.user_roles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.user_security_profiles"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "app.users"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.database_action_grant"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.owner_mutation_evidence"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_attempt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_command_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_effect_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_inbox_receipt"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_outbox_message"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_reservation"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform.runtime_work_item"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform_private.identity_service_authorization"
+      },
+      {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "table": "platform_private.identity_service_receipt"
+      }
+    ]
+  },
+  "volume_created_at": "2026-11-29T03:35:50Z"
+}

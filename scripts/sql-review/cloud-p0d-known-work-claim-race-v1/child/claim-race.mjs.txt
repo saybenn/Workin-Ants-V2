@@ -1,0 +1,235 @@
+import { createHash } from "node:crypto";
+import work from "./compiled/server/platform/runtime/work-leases.js";
+
+const hash = (value) => createHash("sha256").update(value).digest("hex");
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const hex = /^[0-9a-f]{64}$/;
+const xid = /^[1-9][0-9]{0,19}$/;
+const epoch = /^[1-9][0-9]{0,11}\.[0-9]{6}$/;
+const backend = "885677c1cd8a53b6e9ce8a4bac09d0837d1841b64766d48996ef8af4cb9898bf";
+const templates = new Map([
+  [backend, "BACKEND"],
+  ["d0bb5d285ae001034e278cbbe9cd378b0ab12d12cdfa326ba64e42e89614cd1a", "ISSUE"],
+  ["f683d67a3dbb2adeedb5dd5046ef74223b37f7b1939ab47a036e28f7ede0dbf7", "BIND"],
+  ["f80acc1bec73833f6d9ba1c5e69cc636e231137b99edb62c86faef85deec1cb3", "LEASE"],
+  ["f686ef7ff9dbc7207e0fb7efba7fdf0a216a17eb64960fe1ced27d2c03107c52", "UPDATE"],
+]);
+const traces = {
+  runtime: ["BACKEND", "BACKEND", "BIND", "LEASE", "UPDATE", "BACKEND"],
+  issuer: ["BACKEND", "ISSUE", "BACKEND"],
+};
+const login = { runtime: "wa_worker", issuer: "wa_context_issuer" };
+const isolation = "isolation level read committed";
+export const barrierMs = 3500;
+
+function need(value) {
+  if (!value) throw new Error("RACE_OBSERVATION_UNCONFIRMED");
+}
+
+function same(left, right) {
+  return left.length === right.length && left.every((value, index) => value === right[index]);
+}
+
+function txState() {
+  return { backend: null, trace: [], settled: false, terminal: [] };
+}
+
+function participant(label) {
+  return { label, runtime: txState(), issuer: txState(), grant: null, bound: false, leaseHash: null, updateRows: null };
+}
+
+function rememberBackend(side, state, rows) {
+  const row = rows[0];
+  need(rows.command === "SELECT" && rows.count === 1 && rows.length === 1 && row.login === login[side] && row.role === login[side]
+    && row.database === "wa_p0c_rehearsal" && row.isolation === "read committed" && row.serverAddress === "127.0.0.1/32"
+    && row.serverPort === 5432 && Number.isSafeInteger(row.pid) && row.pid > 0 && row.pid < 2 ** 31
+    && typeof row.xid === "string" && xid.test(row.xid) && typeof row.backendStart === "string" && epoch.test(row.backendStart)
+    && typeof row.serverStart === "string" && epoch.test(row.serverStart));
+  need(!state.backend || ["pid", "xid", "backendStart", "serverStart"].every((key) => state.backend[key] === row[key]));
+  state.backend = row;
+}
+
+function complete(side, value) {
+  const { backend: identity, terminal, settled, trace } = value[side];
+  need(identity && settled && same(terminal, ["commit"]) && same(trace, traces[side]));
+  return { pid: identity.pid, xid: identity.xid, terminal: "commit" };
+}
+
+function fourBackends(entries) {
+  const opened = entries.flatMap((entry) => [entry.runtime.backend, entry.issuer.backend]);
+  need(opened.every((row) => row !== null && row.serverStart === opened[0].serverStart)
+    && ["pid", "xid"].every((key) => new Set(opened.map((row) => row[key])).size === 4));
+}
+
+function makeBarrier(entries, check) {
+  const atBoundary = new Set();
+  let wake;
+  let succeeded = false;
+  const promise = new Promise((resolve) => { wake = resolve; });
+  const timer = setTimeout(() => wake(false), barrierMs);
+  function cancel() { wake(false); }
+  return {
+    cancel,
+    async arrive(entry) {
+      need(!atBoundary.has(entry.label) && entry.grant && entry.runtime.terminal.length === 0 && !entry.runtime.settled);
+      check(entry);
+      atBoundary.add(entry.label);
+      if (atBoundary.size === entries.length) {
+        fourBackends(entries);
+        need(new Set(entries.map((value) => value.grant)).size === 2);
+        succeeded = true;
+        wake(true);
+      }
+      need(await promise && succeeded);
+    },
+    closed() {
+      clearTimeout(timer);
+      need(succeeded && atBoundary.size === 2);
+    },
+    dispose() {
+      clearTimeout(timer);
+      cancel();
+    },
+  };
+}
+
+function issue(entry, rows, values, context) {
+  const id = rows[0]?.id;
+  const runtime = entry.runtime.backend;
+  need(entry.grant === null && runtime && entry.issuer.backend && rows.command === "INSERT" && rows.length === 1 && rows.count === 1
+    && typeof id === "string" && uuid.test(id) && values[0] === id && typeof values[1] === "string" && hex.test(values[1])
+    && same(values.slice(2, 10), [null, context.principal.servicePrincipal, login.runtime, context.owner,
+      context.action, context.purpose, context.targetKind, context.targetId])
+    && values[10]?.value && same(values[10].value, context.allowedFields)
+    && same(values.slice(11), [context.policyVersion, "0", "0", runtime.pid, runtime.xid, context.expiresAt.toISOString()]));
+  entry.grant = id;
+}
+
+function rawLeaseHash(token) {
+  const secret = Buffer.from(token, "hex");
+  try { return hash(secret); } finally { secret.fill(0); }
+}
+
+function readOnlyBound(rows) {
+  return rows.command === "SELECT" && rows.length === 1 && rows.count === 1;
+}
+
+async function query(entry, side, tx, parts, values, parameters) {
+  const state = entry[side];
+  const step = templates.get(hash(parts.join("?").trim().replace(/\s+/g, " ")));
+  need(step && traces[side][state.trace.length] === step);
+  state.trace.push(step);
+  if (step === "UPDATE") {
+    const expiry = parameters.due.toISOString();
+    need(same(values, [entry.leaseHash, expiry, parameters.workId, "0", expiry]));
+    await parameters.updates.arrive(entry);
+  }
+  const rows = await tx(parts, ...values);
+  if (step === "BACKEND") rememberBackend(side, state, rows);
+  if (step === "ISSUE") {
+    issue(entry, rows, values, parameters.context);
+    await parameters.issuance.arrive(entry);
+  }
+  if (step === "BIND") {
+    complete("issuer", entry);
+    need(readOnlyBound(rows) && values.length === 1 && typeof values[0] === "string" && hex.test(values[0]));
+    entry.bound = true;
+  }
+  if (step === "LEASE") {
+    need(entry.bound && readOnlyBound(rows) && rows[0].secret_bound === true && rows[0].fence_bound === true
+      && values.length === 2 && typeof values[0] === "string" && hex.test(values[0]) && values[1] === "0");
+    entry.leaseHash = rawLeaseHash(values[0]);
+  }
+  if (step === "UPDATE") {
+    need(rows.command === "UPDATE" && rows.count === rows.length && (rows.length === 0 || rows.length === 1));
+    if (rows.length) {
+      need(rows[0].id === parameters.workId && rows[0].fence === "1" && rows[0].lease_expires_at instanceof Date
+        && rows[0].lease_expires_at.getTime() === parameters.due.getTime());
+    }
+    entry.updateRows = rows.length;
+  }
+  return rows;
+}
+
+function observedPool(entry, side, raw, parameters) {
+  return {
+    async begin(level, callback) {
+      need(level === isolation && !entry[side].settled);
+      const result = await raw.begin(level, (tx) => {
+        const observed = (parts, ...values) => query(entry, side, tx, parts, values, parameters);
+        if (side === "issuer") observed.array = (...args) => tx.array(...args);
+        return callback(observed);
+      });
+      entry[side].settled = true;
+      return result;
+    },
+    end: (options) => raw.end(options),
+  };
+}
+
+function open(entry, side, createPool, options) {
+  return createPool({ ...options, debug(_connection, text) {
+    const verb = text.trim().toLowerCase();
+    if (verb === "commit" || verb === "rollback") entry[side].terminal.push(verb);
+  } });
+}
+
+function checkedParticipant(entry, result, workId, due) {
+  const won = entry.updateRows === 1;
+  need(result?.status === (won ? "claimed" : "unavailable") && entry.updateRows === Number(won));
+  let lease = null;
+  if (won) {
+    const observed = result.lease;
+    need(observed.workId === workId && observed.fence === 1n && observed.expiresAt.getTime() === due.getTime()
+      && typeof observed.token === "string" && hex.test(observed.token) && rawLeaseHash(observed.token) === entry.leaseHash);
+    lease = { fence: 1, deadline_ms: due.getTime(), lease_digest_sha256: hash(entry.leaseHash) };
+  }
+  return { label: entry.label, outcome: result.status, update_rows: entry.updateRows, lease,
+    runtime: complete("runtime", entry), issuer: { ...complete("issuer", entry), grant_id: entry.grant } };
+}
+
+export async function claimRace(createPool, runtimeOptions, issuerOptions, context, workId, due) {
+  const entries = [participant("first"), participant("second")];
+  const issuance = makeBarrier(entries, (entry) => need(entry.issuer.terminal.length === 0 && !entry.issuer.settled));
+  const updates = makeBarrier(entries, (entry) => {
+    need(entry.bound && entry.leaseHash && entry.updateRows === null);
+    complete("issuer", entry);
+  });
+  const parameters = { context, workId, due, issuance, updates };
+  const pools = [];
+  let value;
+  let failure;
+  try {
+    const pairs = entries.map((entry) => {
+      const runtime = open(entry, "runtime", createPool, runtimeOptions);
+      pools.push(runtime);
+      const issuer = open(entry, "issuer", createPool, issuerOptions);
+      pools.push(issuer);
+      return {
+        runtime: observedPool(entry, "runtime", runtime, parameters), issuer: observedPool(entry, "issuer", issuer, parameters),
+        runtimeLogin: login.runtime, expectedDatabase: "wa_p0c_rehearsal",
+      };
+    });
+    const settled = await Promise.allSettled(pairs.map(async (pair) => {
+      try { return await work.claimKnownWorkLease(pair, context, workId, 0n, due); }
+      catch (error) { issuance.cancel(); updates.cancel(); throw error; }
+    }));
+    issuance.closed();
+    updates.closed();
+    need(settled.every((result) => result.status === "fulfilled"));
+    const participants = entries.map((entry, index) => checkedParticipant(entry, settled[index].value, workId, due));
+    fourBackends(entries);
+    const winners = participants.filter((entry) => entry.outcome === "claimed");
+    need(winners.length === 1);
+    value = { outcome: "single_winner", lease: winners[0].lease, issuer_overlap: true, preupdate_both: true, participants };
+  } catch (error) {
+    failure = error;
+  } finally {
+    issuance.dispose();
+    updates.dispose();
+  }
+  const ended = await Promise.allSettled(pools.map(async (pool) => pool.end({ timeout: 3 })));
+  const closed = ended.every((result) => result.status === "fulfilled");
+  for (const entry of entries) entry.leaseHash = null;
+  return { closed, value: !failure && closed ? value : null };
+}

@@ -12088,6 +12088,22 @@
       "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
       "json_pointer": "/claims/0",
       "qualification_limit": "PostgreSQL denied all four statements at the App table ACL before any physical guard executed. The result qualifies only this adversarial assertion. AgeGate append, eligibility, current policy, hosting, and release qualification remain outside its scope."
+    },
+    {
+      "run_id": "dafba375-4c8c-4167-9a2d-1f31e59cd6d6",
+      "source_commit": "1496f8d8f594d8e271aa5eff3a452b63bb31f6f5",
+      "source_tree": "c949e723a689e623c06bdd5ccb3d3f8a8922a08f",
+      "packet_sha256": "52269fa8b3ccaa5705d6c944124bbc5a9972ba48a40d1744aba0d30259a0fa8a",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/privacy-submitted-dafba375/qualified-evidence.json",
+      "evidence_sha256": "7f816991ae154097c2f3db5e087a66a5011f22c573e56cb3c8c975441162a65f",
+      "qualification_scope": "One restricted App SH-049 INSERT of a synthetic submitted access request with same-transaction owner proof on Cloud source8.",
+      "case_id": "P0C-TABLE-PrivacyRequest-ALLOW",
+      "assertion_id": "positive.wa_app_runtime.insert",
+      "status": "PASS",
+      "expected_assertion_sha256": "2236f315d3df2a396b663522bb48f170d88ee4acbe2513d4f4b691d848dad47c",
+      "application_sql_sha256": "5ae39abf991f9c189e367eb6ab6968b0ad50836bf4220ac27ef8c18306ac26ad",
+      "json_pointer": "/claims/0",
+      "qualification_limit": "The claim covers the physical submitted source8 INSERT and atomic proof with SQL NULL command result_body. The deferred missing-proof control rolled back its source and command rows and retained its separately committed issuer grant."
     }
   ],
   "executions": [
@@ -12328,6 +12344,16 @@
       "evidence_sha256": "b80f1e0d8117afc8c6f7207758aac513c6e51f7e868d09ba952d7eb6be719e24",
       "qualification_scope": "Four restricted App UPDATE and DELETE denials on retained synthetic AgeGate attempt and block evidence, including in-place block extension, on reviewed Cloud source8.",
       "actual_result": "DERIVED_REVIEWED_CLOUD_AGEGATE_IMMUTABLE_ADVERSARIAL_ASSERTION_ONLY"
+    },
+    {
+      "run_id": "dafba375-4c8c-4167-9a2d-1f31e59cd6d6",
+      "source_commit": "1496f8d8f594d8e271aa5eff3a452b63bb31f6f5",
+      "source_tree": "c949e723a689e623c06bdd5ccb3d3f8a8922a08f",
+      "packet_sha256": "52269fa8b3ccaa5705d6c944124bbc5a9972ba48a40d1744aba0d30259a0fa8a",
+      "evidence_path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/privacy-submitted-dafba375/qualified-evidence.json",
+      "evidence_sha256": "7f816991ae154097c2f3db5e087a66a5011f22c573e56cb3c8c975441162a65f",
+      "qualification_scope": "One restricted App SH-049 INSERT of a synthetic submitted access request with same-transaction owner proof on Cloud source8.",
+      "actual_result": "DERIVED_REVIEWED_CLOUD_PRIVACY_SUBMITTED_INSERT_ASSERTION_ONLY"
     }
   ],
   "scope": "EXACT_ASSERTION_LINKS_NOT_WHOLE_CASE_PROMOTION"

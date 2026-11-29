@@ -1,0 +1,17 @@
+{
+  "cleanup_verified": true,
+  "consent_status": "PASS_TEN_FOREIGN_CONSENT_SCOPE_DENIALS_ONLY",
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observer": "/root",
+  "outer_evidence_sha256": "cfd742083ad4e25125f3270723a533ee80a26bf28710d216f5b03e623e0fb043",
+  "packet_sha256": "ec78c06216af2547be25af382d931f9dc7c67c72cbf53dff296c17ff3bca4177",
+  "persistence_failure": false,
+  "recorded_at_utc": "2026-11-29T03:37:36.532219+00:00",
+  "run_id": "38286538-a5c3-4011-a277-53c3cee968e9",
+  "source_commit": "2b797e3bb0b5d642709f0a335d3d22cbe917544b",
+  "source_tree": "7253f5f3e1feb23de651845b4681f1b9a06aceab",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

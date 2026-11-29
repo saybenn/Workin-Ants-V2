@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { claimRace } from "./claim-race.mjs";
+import { loadWorkerTemplates } from "./known-work-claim-race-child.mjs";
+
+const worker = loadWorkerTemplates(await readFile(new URL("./worker-fixture.json", import.meta.url), "utf8"))["claim-0"];
+const due = new Date(1790000018000);
+const context = { ...worker, policyVersion: "wa-p0d-known-work.v1", expiresAt: new Date(1790000120000) };
+const workId = context.targetId;
+
+function result(command, rows) {
+  return Object.assign(rows, { command, count: rows.length });
+}
+
+function fake({ winner = 0, sharedPid = false, twoWinners = false, failCommit = false } = {}) {
+  const events = [];
+  const opened = [];
+  const createPool = (options) => {
+    const ordinal = opened.length;
+    const pair = Math.floor(ordinal / 2);
+    const issuer = ordinal % 2 === 1;
+    const label = `${issuer ? "issuer" : "worker"}-${pair}`;
+    const pid = sharedPid && issuer ? 1000 : 1000 + ordinal;
+    const xid = String(7000 + ordinal);
+    opened.push(label);
+    return {
+      async begin(level, callback) {
+        assert.equal(level, "isolation level read committed");
+        events.push(`begin-${label}`);
+        const tx = async (parts, ...values) => {
+          const sql = parts.join("?").trim().replace(/\s+/g, " ");
+          if (sql.includes("pg_catalog.pg_stat_activity")) {
+            return result("SELECT", [{ login: options.username, role: options.username, database: "wa_p0c_rehearsal",
+              isolation: "read committed", pid, xid, backendStart: "1790000000.000000", serverStart: "1789999999.000000",
+              serverAddress: "127.0.0.1/32", serverPort: 5432 }]);
+          }
+          if (sql.startsWith("INSERT INTO platform.database_action_grant")) {
+            assert.equal(options.username, "wa_context_issuer");
+            assert.equal(values[9], workId);
+            assert.equal(values[13], "0");
+            assert.deepEqual(values[10].value, context.allowedFields);
+            events.push(`insert-${label}`);
+            return result("INSERT", [{ id: values[0] }]);
+          }
+          assert.equal(options.username, "wa_worker");
+          if (sql.startsWith("SELECT platform_private.bind_request_context")) {
+            events.push(`request-bind-${label}`);
+            return result("SELECT", [{}]);
+          }
+          if (sql.startsWith("SELECT pg_catalog.set_config('wa.lease_secret'")) {
+            assert.equal(values[1], "0");
+            events.push(`lease-bind-${label}`);
+            return result("SELECT", [{ secret_bound: true, fence_bound: true }]);
+          }
+          assert(sql.startsWith("UPDATE platform.runtime_work_item SET state = 'leased', fence = fence + 1"));
+          assert.deepEqual(values.slice(1), [due.toISOString(), workId, "0", due.toISOString()]);
+          events.push(`update-${label}`);
+          return result("UPDATE", pair === winner || twoWinners ? [{ id: workId, fence: "1", lease_expires_at: due }] : []);
+        };
+        tx.array = (value) => ({ value });
+        try {
+          const value = await callback(tx);
+          options.debug(1, "commit");
+          events.push(`commit-${label}`);
+          if (failCommit && label === "worker-0") throw new Error("private driver details");
+          return value;
+        } catch (error) {
+          options.debug(1, "rollback");
+          events.push(`rollback-${label}`);
+          throw error;
+        }
+      },
+      async end() { events.push(`close-${label}`); },
+    };
+  };
+  const call = () => claimRace(createPool, { username: "wa_worker" }, { username: "wa_context_issuer" }, context, workId, due);
+  return { call, events, opened };
+}
+
+for (const winner of [0, 1]) test(`the compiled claim allows exactly participant ${winner + 1} to win after both gates`, async () => {
+  const work = fake({ winner });
+  const { value, closed } = await work.call();
+  assert.equal(closed, true);
+  assert.equal(value.outcome, "single_winner");
+  assert.equal(value.preupdate_both, true);
+  assert.equal(value.issuer_overlap, true);
+  assert.equal(value.lease.fence, 1);
+  assert.equal(value.lease.deadline_ms, due.getTime());
+  assert.deepEqual(value.participants.map((entry) => entry.update_rows), winner ? [0, 1] : [1, 0]);
+  assert.equal(work.opened.length, 4);
+  const lastOf = (prefix) => Math.max(...work.events.map((event, index) => event.startsWith(prefix) ? index : -1));
+  const firstOf = (prefix) => work.events.findIndex((event) => event.startsWith(prefix));
+  assert(lastOf("insert-issuer-") < firstOf("commit-issuer-"));
+  assert(lastOf("lease-bind-worker-") < firstOf("update-worker-"));
+  assert(lastOf("commit-issuer-") < firstOf("update-worker-"));
+  assert.equal(work.events.filter((event) => event.startsWith("close-")).length, 4);
+});
+
+test("shared backend, two winners, and unconfirmed commit refuse a receipt", async () => {
+  for (const mode of [{ sharedPid: true }, { twoWinners: true }, { failCommit: true }]) {
+    const work = fake(mode);
+    const result = await work.call();
+    assert.deepEqual(result, { closed: true, value: null });
+    if (mode.sharedPid) assert(!work.events.some((event) => event.startsWith("update-")));
+  }
+});
