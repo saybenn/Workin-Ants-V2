@@ -60,6 +60,8 @@ The corrected matching Consent run inserted one proof, read it back in the same 
 
 All 27 offline reference cases passed, including three new WA-R027 and WF-01 scenarios for eligibility before account creation, bound one-time callbacks, and preservation of the pending attempt after modeled provisioning failure. Independent source review confirmed the scope. The durable Consent decision now specifies the result and exact receipt constraints for owner review. [AgeGate reference evidence](reconciliation/cloud-phase0-evidence/2026-11-27/pre-account-age-reference.json) · [Consent receipt decision proposal](reconciliation/first-m1-consent-receipt-decision.md)
 
+The controlled worker replacement proof passed on PostgreSQL. The first process committed the Track effect, closed its connections and exited while the known Work item was leased. After PostgreSQL observed expiry, a separate process reclaimed it at fence 2 and completed it once with the original result. Independent review verified both process lifetimes, the original 12-row effect, 13 full 42-table checkpoints, seven issuer grants, both migration records and exact cleanup. The broader dispatcher and terminal receipt still need their registered authority. [Process replacement acceptance](reconciliation/cloud-phase0-evidence/2026-11-27/track-worker-restart-24457898/acceptance.json)
+
 See the [execution checklist](reconciliation/cloud-phase0-execution.md), [starting Cloud results](reconciliation/cloud-phase0-evidence/2026-11-27/baseline.json), and [reviewed P0-B update](reconciliation/cloud-phase0-evidence/2026-11-27/p0b-requalification.json).
 
 ---

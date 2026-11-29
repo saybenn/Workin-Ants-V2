@@ -1,0 +1,9 @@
+{
+  "assertion_promotions": 0,
+  "phase": "FINISH",
+  "pools_closed": true,
+  "schema": "workinants.p0d-known-track-worker-restart-node.v1",
+  "sequence": 4,
+  "status": "PASS",
+  "worker_pid": 1929
+}

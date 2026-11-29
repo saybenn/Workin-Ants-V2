@@ -1,0 +1,162 @@
+{
+  "bindings": {
+    "all_sources_sha256": "1c4d912737770a7e29fbbd7b4a9dbcebf1a3d4999933845cd2045b94089739ed",
+    "child_manifest_sha256": "5155be5cd72bfcddf0a8db99b252bded518fe5228d96596fe700b1b3751ca9a1",
+    "driver_sha256": "dc0924068d659b4b1090eb57afbf22f573f8c320de228a6a8049542ee4708381",
+    "entrypoint_derivation": {
+      "base_path": "scripts/sql-review/cloud-p0d-known-track-recovery-v1/child/known-track-recovery-child.mjs.txt",
+      "base_sha256": "481870a52773aa69464230b0c418bba1cfc8cbf5b7563db33f3197ad7c66de73",
+      "derivation_path": "scripts/sql-review/cloud-p0d-known-track-worker-restart-v1/variant.py",
+      "runtime_sha256": "34789359597b2cc1dae84db4020e7e0ee56ca1b18f5c0be3397a4f570f6f6fa6"
+    },
+    "nested_plan_sha256": "5446914fa9066e1907702652c4cea83d9d3b1c3fab85e6637e0d5152d4680c83",
+    "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+    "observer_sql_sha256": "890973dcfae011fb80b9dec4ba0c32e93857d2b7f5bf12defc779e65a154acc9",
+    "old_lease_credential_transfer": false,
+    "operation_run_id": "24457898-6903-492b-9789-e2c8f564aca4",
+    "packet_sha256": "ce5c99fd57863062a09f966d86d47f5b688735af8bd2e55f015190fb28cd6626",
+    "previous_track_acceptance_sha256": "bce502f66bb3be669af1de1d18ea8c2760cb2d1ec8af17876e71ac8b47f5c069",
+    "prior_completion_and_ack": {
+      "higher_fence": {
+        "artifact_count": 79,
+        "closure_sha256": "8e5139e92eaea28d80b7200f7006ac3d77327782bb9767bd0c87e0b00c8f779b",
+        "path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-recovery-e2d7e2d0/acceptance.json",
+        "run_id": "e2d7e2d0-bb60-46f9-88ab-cc5a8847cc00",
+        "sha256": "7f79b19f551be51b099da59d3560f34181765a575cf3a659b56327abfa1cfb35",
+        "source": {
+          "commit": "28d57ae66bc5d343fc4af5cadbd82f035af9ba0c",
+          "tree": "bb195da11f2273fe5b60a661c0df537a62cb2e9e"
+        }
+      },
+      "withheld_ack": {
+        "artifact_count": 70,
+        "closure_sha256": "da0e2a86279cfc1822ab5cb879f5f1c387c20a75a2ecdf5c0aaac9f1dc329d0f",
+        "path": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-ack-140a0f39/acceptance.json",
+        "run_id": "140a0f39-b88c-4e73-9cd7-75decafb7db4",
+        "sha256": "f2f92b0e67eb28191c83efa6774ac778a530d34252934ed816576615d438985a",
+        "source": {
+          "commit": "dc896ddd4fd17a68a6ee0d39d65748f5547c3fba",
+          "tree": "c34b5300de4d2f4752c0e7c4b60328c4a6fee6c7"
+        }
+      }
+    },
+    "recovery_grants": {
+      "COMPLETE": {
+        "action": "assignDefaultFreeTrack.v1",
+        "fields_sha256": "049ac48dabd9686b37e6d4380bca4b9886c638dd148001714e6e70dc20b40167",
+        "generation": 2,
+        "owner": "track_subscription_entitlement",
+        "principal": "lease-revoke-worker.v1",
+        "purpose": "default_free_enrollment",
+        "role": "wa_worker",
+        "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+        "target_kind": "RuntimeWorkItem"
+      },
+      "COMPLETE_AGAIN": {
+        "action": "assignDefaultFreeTrack.v1",
+        "fields_sha256": "049ac48dabd9686b37e6d4380bca4b9886c638dd148001714e6e70dc20b40167",
+        "generation": 2,
+        "owner": "track_subscription_entitlement",
+        "principal": "lease-revoke-worker.v1",
+        "purpose": "default_free_enrollment",
+        "role": "wa_worker",
+        "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+        "target_kind": "RuntimeWorkItem"
+      },
+      "RECLAIM": {
+        "action": "runtime.claim_work.v1",
+        "fields_sha256": "283162ed4613ee711578fd4dad8413ca649285de12ec089fc9f1e7ae0edbe3a3",
+        "generation": 1,
+        "owner": "platform_integration_owner",
+        "principal": "lease-revoke-worker.v1",
+        "purpose": "work.claim",
+        "role": "wa_worker",
+        "target_id": "7ce05560-4c08-5c4b-a975-9d521f2d2864",
+        "target_kind": "RuntimeWorkItem"
+      }
+    },
+    "replacement_phases": [
+      "INIT",
+      "RECLAIM",
+      "COMPLETE",
+      "COMPLETE_AGAIN",
+      "FINISH"
+    ],
+    "runtime_files": {
+      "compiled/features/customer_buyer_profile/application/resolve-customer-actor.js": {
+        "bytes": 5301,
+        "sha256": "68d598781f3cd5c2aa5292568c3836b9e23b62faa3d02b7f0999465064d0ecd1"
+      },
+      "compiled/features/customer_buyer_profile/infrastructure/customer-repository.js": {
+        "bytes": 3473,
+        "sha256": "17d3bdd62ef3c5430df2ff9a01c2a34d722be3718b0bec4d96e0d833537e7dde"
+      },
+      "compiled/features/track_subscription_entitlement/application/assign-default-free-track.js": {
+        "bytes": 5455,
+        "sha256": "7c6b56012747a129f5c7a8d0062f9fed8b39b307ac3c82a9dc1bbb8f230ef658"
+      },
+      "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-repository.js": {
+        "bytes": 16662,
+        "sha256": "b85550b9e097667d8605003cda72df2c111b12945343197173641c387eef163e"
+      },
+      "compiled/features/track_subscription_entitlement/infrastructure/track-enrollment-scope.js": {
+        "bytes": 7277,
+        "sha256": "e20418e95961295204b97a095766a141eeb5034e1ded07316399722df79dfb4f"
+      },
+      "compiled/package.json": {
+        "bytes": 35,
+        "sha256": "7d38de102f9d211b8a221ab5943610473c4b23aeee36e9a9cf0e22848e04b9d4"
+      },
+      "compiled/proof/complete-known-track-recovery.js": {
+        "bytes": 6839,
+        "sha256": "560891f39ddde6927130bed16a025e0625249eef33e619407b5987458b405cbf"
+      },
+      "compiled/server/platform/persistence/owner-transaction.js": {
+        "bytes": 9946,
+        "sha256": "058d27dff6cd71d95fb5647ada527a16d3e7ee6386c1a568a3ba01e3ff765b20"
+      },
+      "compiled/server/platform/runtime/command-receipts.js": {
+        "bytes": 2748,
+        "sha256": "7a9163373638187746b8c08cdfe98923a2291f52c3ef2e53efdf943f97bb17a6"
+      },
+      "compiled/server/platform/runtime/outbox.js": {
+        "bytes": 1285,
+        "sha256": "568d7721f90e7a07979e12f556e21c381399817e2808ccd4ead125f9c16e8224"
+      },
+      "compiled/server/platform/runtime/work-leases.js": {
+        "bytes": 8671,
+        "sha256": "2b36dec832364d3818f74d6baab8024a11508e0bcd5b5d67ffa7884d32db17a9"
+      },
+      "known-track-recovery-child.mjs": {
+        "bytes": 32476,
+        "sha256": "34789359597b2cc1dae84db4020e7e0ee56ca1b18f5c0be3397a4f570f6f6fa6"
+      },
+      "track-fixture.json": {
+        "bytes": 37526,
+        "sha256": "317c7ad3bc5066fd90cf24c809453663dcc25ac3281411651380d286470bc1cb"
+      }
+    },
+    "source_archive_sha256": "4ecae2704d8748770cb5b30a1e46f153cdade91316b72bb1e2b725d0ac0752cc",
+    "source_commit": "97b3d031533aa8ebe8ac2e6d1c6e68e85738b8f4",
+    "source_tree": "1032599a02a844ef963529969ef8e8cba1ba13de",
+    "tool_archive_sha256": "5a5deaff7aa721dd3b26be84f3ab1e9da1c1880ad902bced3be39dd5cc9e15f5",
+    "worker_1_phases": [
+      "INIT",
+      "CUSTOMER",
+      "SCHEDULE",
+      "CLAIM",
+      "ENROLL",
+      "FINISH"
+    ]
+  },
+  "decision": "APPROVE",
+  "reviewer": "/root/known_worker_restart_review",
+  "schema": "workinants.cloud-p0d-known-track-worker-restart-source-review.v1",
+  "scopes": [
+    "exact_accepted_source8_track_customer_and_work",
+    "actual_first_worker_exit_and_confirmed_db_expiry_before_second_start",
+    "same_known_fixture_and_approved_track_higher_fence_completion",
+    "no_old_lease_credential_or_new_authority"
+  ],
+  "source_author": "/root/known_worker_restart_source"
+}

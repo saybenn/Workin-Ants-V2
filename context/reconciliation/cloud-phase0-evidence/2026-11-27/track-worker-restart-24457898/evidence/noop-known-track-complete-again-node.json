@@ -1,0 +1,30 @@
+{
+  "issuer": {
+    "grant_id": "f25b0b44-2a95-4882-b6c4-9a691d2d800c",
+    "pid": 2100,
+    "terminal": "commit",
+    "xid": "799"
+  },
+  "lease": null,
+  "outcome": "unavailable",
+  "phase": "COMPLETE_AGAIN",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 2099,
+    "terminal": "commit",
+    "xid": "798"
+  },
+  "schema": "workinants.p0d-known-track-worker-restart-node.v1",
+  "sequence": 3,
+  "status": "PHASE_PASS",
+  "track": {
+    "attachment_rows": 0,
+    "attempt_insert_count": 0,
+    "completion_rows": 0,
+    "injected_after_attachment": false,
+    "live_work_at_ms": null,
+    "live_work_rows": 0,
+    "result_sha256": null
+  },
+  "worker_pid": 1929
+}

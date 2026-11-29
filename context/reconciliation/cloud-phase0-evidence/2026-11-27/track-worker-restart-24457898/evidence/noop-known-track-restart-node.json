@@ -1,0 +1,8 @@
+{
+  "phase": "INIT",
+  "pools_closed": true,
+  "schema": "workinants.p0d-known-track-worker-restart-node.v1",
+  "sequence": 0,
+  "status": "READY",
+  "worker_pid": 1929
+}

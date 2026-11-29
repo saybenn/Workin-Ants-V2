@@ -64,6 +64,8 @@
     "known_work_track_completion_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-recovery-e2d7e2d0/acceptance.json",
     "known_track_lost_acknowledgment": "PASS_FINITE_KNOWN_TRACK_WITHHELD_COMMIT_ACK_AND_LIVE_REPLAY_ONLY",
     "known_track_lost_acknowledgment_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-ack-140a0f39/acceptance.json",
+    "known_work_process_replacement_qualification": "PASS_FINITE_KNOWN_TRACK_WORKER_PROCESS_REPLACEMENT_ONLY",
+    "known_work_process_replacement_acceptance": "context/reconciliation/cloud-phase0-evidence/2026-11-27/track-worker-restart-24457898/acceptance.json",
     "integrated_runtime_qualification": "NOT_RUN"
   },
   "P0_E": "NOT_QUALIFIED",

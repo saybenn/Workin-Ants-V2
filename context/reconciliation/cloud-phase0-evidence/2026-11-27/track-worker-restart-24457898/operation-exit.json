@@ -1,0 +1,30 @@
+{
+  "cleanup_verified": true,
+  "evidence_complete": true,
+  "exit_code": 0,
+  "first_reported_failure": null,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "node_status": "PASS_FINITE_KNOWN_TRACK_WORKER_PROCESS_REPLACEMENT_ONLY",
+  "observer": "/root",
+  "outer_evidence_sha256": "bfe9e4b5a14ca576a117fb9318658ea7566eed3f0c9a1c0c47e4f9f6cbc4db84",
+  "packet_sha256": "ce5c99fd57863062a09f966d86d47f5b688735af8bd2e55f015190fb28cd6626",
+  "persistence_failure": false,
+  "phase_sha256": {
+    "CLAIM": "2112225c4f84714eb1cde32ca0d8661f607d55f9319264a765519aa3b5e3e6cb",
+    "COMPLETE": "6ca429b3820297db60168219f6aa7b2fbfc523c471a4181cc1e44172df5b3c6b",
+    "COMPLETE_AGAIN": "f228228b99e05e4d4d8bdcfe731b4c0eaeeaa9158a21569d7f4edb817cd7b67c",
+    "CUSTOMER": "ef6747a123e933ecd9dd1249dc49b4eaef307830de0020bd7b3f8d0afaca4b4f",
+    "ENROLL": "962f5dc45ae827bf7d6bd9f3da72059aa57dccba10c5bd926125150a3e77998f",
+    "FINISH": "f2aa6884f074743a98cdaf78477a5b6d2a12e84f20eb3d4d440bac3c8920cf3d",
+    "FIRST_EXIT": "9487a4e90dcbd4e3829a72be44b79bf31e0893413b41efbe6c36170c0c558396",
+    "INIT": "19f2a8751dcf1b69c9b2875da7ebb557c349d92496da2f1c8965963cd589421c",
+    "RECLAIM": "bb1d3d6b4cd34922a44c60656bf3732ae7ec327beb63e28c563c2849040185c1",
+    "RESTART": "bfaab4d42cdecf00225f884aa000de43411e3ce7e5433ca62c2f45d9e2ad50ae",
+    "SCHEDULE": "feb3d8294ac34c989662719a7211b4234e441a6d006ad73c405016baa0ee4039"
+  },
+  "recorded_at_utc": "2026-11-29T05:04:09.528927+00:00",
+  "run_id": "24457898-6903-492b-9789-e2c8f564aca4",
+  "source_commit": "97b3d031533aa8ebe8ac2e6d1c6e68e85738b8f4",
+  "source_tree": "1032599a02a844ef963529969ef8e8cba1ba13de",
+  "stdout_status": "PASS_MACHINERY_SUBSET_ONLY"
+}

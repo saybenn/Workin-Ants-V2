@@ -1,0 +1,22 @@
+{
+  "issuer": {
+    "grant_id": "daf2ac3f-524e-4a6e-a05a-4204e4544b32",
+    "pid": 1727,
+    "terminal": "commit",
+    "xid": "778"
+  },
+  "lease": null,
+  "outcome": "scheduled",
+  "phase": "SCHEDULE",
+  "pools_closed": true,
+  "runtime": {
+    "pid": 1726,
+    "terminal": "commit",
+    "xid": "777"
+  },
+  "schema": "workinants.p0d-known-track-worker-restart-node.v1",
+  "sequence": 2,
+  "status": "PHASE_PASS",
+  "track": null,
+  "worker_pid": 1637
+}
