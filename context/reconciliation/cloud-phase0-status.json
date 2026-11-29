@@ -73,10 +73,13 @@
     "verified_provider_subject_to_local_actor": "REQUIRES_IDENTITY_BINDING_AND_PROVIDER_EVIDENCE"
   },
   "P0_E_first_m1_entry": {
-    "status": "OFFLINE_IDENTITY_REFERENCE_CHECKS_PASSED",
+    "status": "OFFLINE_IDENTITY_AND_PRE_ACCOUNT_AGE_REFERENCE_CHECKS_PASSED",
     "entry_requirements": "context/reconciliation/first-m1-identity-age-consent-entry.md",
     "evidence": "context/reconciliation/cloud-phase0-evidence/2026-11-27/first-m1-entry-review.json",
+    "pre_account_reference_evidence": "context/reconciliation/cloud-phase0-evidence/2026-11-27/pre-account-age-reference.json",
     "pre_account_age_registration": "REQUIRES_IDENTITY_AND_ROLE_APPROVAL",
+    "durable_consent_receipt_proposal": "context/reconciliation/first-m1-consent-receipt-decision.md",
+    "durable_consent_receipt_registration": "REQUIRES_OWNER_REGISTRATION_AND_REVIEWED_APPEND",
     "integrated_onboarding_qualification": "NOT_RUN"
   },
   "P0_F": "NOT_QUALIFIED",

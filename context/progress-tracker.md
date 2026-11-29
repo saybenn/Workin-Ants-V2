@@ -58,6 +58,8 @@ The first matching Consent run stopped before the synthetic Identity seed becaus
 
 The corrected matching Consent run inserted one proof, read it back in the same App transaction, and acknowledged explicit rollback. Independent review confirmed the three separately committed issuer grants, three full 42-table checkpoints, both migration records, and exact cleanup. The ledger grades the matching nonempty context PARTIAL. Durable Consent acceptance and the full chain remain open. [Matching Consent qualification](reconciliation/cloud-phase0-evidence/2026-11-27/consent-matching-prefix-eb725c6a/qualified-evidence.json)
 
+All 27 offline reference cases passed, including three new WA-R027 and WF-01 scenarios for eligibility before account creation, bound one-time callbacks, and preservation of the pending attempt after modeled provisioning failure. Independent source review confirmed the scope. The durable Consent decision now specifies the result and exact receipt constraints for owner review. [AgeGate reference evidence](reconciliation/cloud-phase0-evidence/2026-11-27/pre-account-age-reference.json) · [Consent receipt decision proposal](reconciliation/first-m1-consent-receipt-decision.md)
+
 See the [execution checklist](reconciliation/cloud-phase0-execution.md), [starting Cloud results](reconciliation/cloud-phase0-evidence/2026-11-27/baseline.json), and [reviewed P0-B update](reconciliation/cloud-phase0-evidence/2026-11-27/p0b-requalification.json).
 
 ---

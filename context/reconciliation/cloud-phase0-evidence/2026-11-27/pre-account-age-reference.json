@@ -1,0 +1,69 @@
+{
+  "assertion_board_sha256": "67619576bf47178b6e7703136ca13f1586a40eec88faa731bcc07713888c7779",
+  "assertion_promotions": 0,
+  "consent_receipt": {
+    "durable_consent_runtime": "NOT_RUN",
+    "independent_reviewed_draft_sha256": "d7073da6234ec732c827c24e4bfef6a85bf4a846d869c5cfc15ff57744f892bd",
+    "proposal": "context/reconciliation/first-m1-consent-receipt-decision.md",
+    "proposal_sha256": "39727506c49b5c3146e9c09830a225dd550f1b59ada902f66b48d70e0a083baa",
+    "review_findings_applied": [
+      "Separate current authority to return a historical result from current applicability of the proof.",
+      "Require a nonnull registered SH-007 result body and matching digest in the proposed committed constraint."
+    ],
+    "reviewer": "/root/durable_consent_scope",
+    "status": "PROPOSED_OWNER_REGISTRATION_PENDING"
+  },
+  "database_posture": "D",
+  "offline_agegate": {
+    "actual_output_sha256": "58fccc4c1329926d2500e8e2aa04eeba6dbef0eb12bfac29e393f155938e37ac",
+    "agegate_runtime": "NOT_RUN",
+    "command": "python -B tests/contracts/reference_protocols.py",
+    "identity_provider_runtime": "REQUIRES_APPROVED_NONPRODUCTION_TENANT",
+    "new_cases": [
+      {
+        "case": "current AgeGate evidence and approved redirect before account flow",
+        "contracts": [],
+        "result": "PASS",
+        "source_references": [
+          "WA-R027",
+          "WF-01"
+        ]
+      },
+      {
+        "case": "provider callback binds to current and single-use pre-account proof",
+        "contracts": [],
+        "result": "PASS",
+        "source_references": [
+          "WA-R027",
+          "WF-01"
+        ]
+      },
+      {
+        "case": "modeled provisioning failure preserves the pending age attempt",
+        "contracts": [],
+        "result": "PASS",
+        "source_references": [
+          "WA-R027",
+          "WF-01"
+        ]
+      }
+    ],
+    "qualification_limit": "Fixed synthetic fixtures for pre-account eligibility, callback binding, and single-use attempt consumption.",
+    "source": "tests/contracts/reference_protocols.py",
+    "source_review": {
+      "decision": "PASS_OFFLINE_MODEL_ONLY",
+      "reviewer": "/root/durable_consent_scope"
+    },
+    "source_sha256": "c61d855b069580361dbe8f92072a452603220a94ec1feb97b882e06c479c6ed8",
+    "status": "PASS_PRE_ACCOUNT_AGE_REFERENCE_ONLY",
+    "total_reference_cases": 27
+  },
+  "published_start": {
+    "branch": "codex/phase0-cloud-2026-11-27",
+    "commit": "32fa7caefe330ac26003df43dacf661c9e086282",
+    "tree": "92ced5a66eebd3cee6adab517d0a5d8a53cd6d2a"
+  },
+  "recorded_at_utc": "2026-11-29T04:53:10.895653+00:00",
+  "schema": "workinants.cloud-phase0-pre-account-age-reference.v1",
+  "step20_active": false
+}

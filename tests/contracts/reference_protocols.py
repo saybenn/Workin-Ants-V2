@@ -89,6 +89,61 @@ def resolve_provider_actor(session, bindings, current_generations, expected_gene
     return user
 
 
+@dataclass(frozen=True)
+class AgeEligibilityEvidence:
+    reference: str
+    eligible: bool
+    policy_version: str
+    jurisdiction_version: str
+    expires_at: int
+
+
+@dataclass(frozen=True)
+class PreAccountAttempt:
+    age_evidence_ref: str
+    issuer_scope: str
+    state: str
+    nonce: str
+    redirect: str
+    expires_at: int
+    consumed: bool = False
+
+
+@dataclass(frozen=True)
+class VerifiedPreAccountCallback:
+    """Synthetic evidence already verified by the Identity provider fixture."""
+
+    issuer_scope: str
+    normalized_subject: str
+    state: str
+    nonce: str
+    redirect: str
+
+
+def require_current_age_evidence(attempt, evidence, policy_version, jurisdiction_version, now):
+    if (evidence is None or not evidence.eligible or evidence.reference != attempt.age_evidence_ref
+            or evidence.policy_version != policy_version or evidence.jurisdiction_version != jurisdiction_version
+            or evidence.expires_at <= now or attempt.expires_at <= now or attempt.consumed):
+        raise Blocked('current pre-account eligibility required')
+
+
+def begin_pre_account_attempt(attempt, evidence, approved_redirects, policy_version, jurisdiction_version, now):
+    require_current_age_evidence(attempt, evidence, policy_version, jurisdiction_version, now)
+    if attempt.redirect not in approved_redirects:
+        raise Blocked('unregistered redirect')
+    return attempt
+
+
+def finish_pre_account_attempt(attempt, evidence, callback, policy_version, jurisdiction_version, now, stage_user):
+    """Use the current saved attempt and a staging-only User fixture in the modeled commit."""
+    require_current_age_evidence(attempt, evidence, policy_version, jurisdiction_version, now)
+    if (callback is None or callback.issuer_scope != attempt.issuer_scope or callback.state != attempt.state
+            or callback.nonce != attempt.nonce or callback.redirect != attempt.redirect):
+        raise Blocked('callback does not match the server attempt')
+    user = stage_user(callback.issuer_scope, callback.normalized_subject)
+    return replace(attempt, consumed=True), user
+
+
 def cycle_exists(edges):
     graph={}
     for a,b in edges:graph.setdefault(a,[]).append(b);graph.setdefault(b,[])
@@ -135,8 +190,12 @@ def conserved_ledger(entries):
 
 def tests():
     out=[]
-    def case(name,ops,fn):
-        fn();out.append({'case':name,'contracts':ops.split(),'result':'PASS'})
+    def case(name, ops, fn, *, source_references=()):
+        fn()
+        row = {'case': name, 'contracts': ops.split(), 'result': 'PASS'}
+        if source_references:
+            row['source_references'] = list(source_references)
+        out.append(row)
     def assert_true(v):
         if not v:raise AssertionError('invariant failed')
     def rejects(fn,kind=(Conflict,Blocked)):
@@ -206,6 +265,58 @@ def tests():
         assert_true(resolve_provider_actor(session, bindings, advanced_generation, 'generation-3', 19) is None)
         assert_true(resolve_provider_actor(session, bindings, {}, 'generation-2', 19) is None)
     case('current verified session and local security generation before actor', 'SH-001', current_session)
+
+    age_proof = AgeEligibilityEvidence('age-evidence-1', True, 'age-policy-2', 'jurisdiction-source-3', 15)
+    attempt = PreAccountAttempt(age_proof.reference, 'tenant-a', 'server-state', 'server-nonce', 'approved-return', 12)
+    callback = VerifiedPreAccountCallback('tenant-a', 'Subject-5', attempt.state, attempt.nonce, attempt.redirect)
+    policy, jurisdiction = age_proof.policy_version, age_proof.jurisdiction_version
+    age_sources = ('WA-R027', 'WF-01')
+
+    def pre_account_start():
+        for evidence in (None, replace(age_proof, eligible=False), replace(age_proof, reference='unrelated-proof'),
+                         replace(age_proof, policy_version='prior-policy'),
+                         replace(age_proof, jurisdiction_version='prior-jurisdiction')):
+            rejects(lambda: begin_pre_account_attempt(attempt, evidence, {attempt.redirect}, policy, jurisdiction, 9), Blocked)
+        rejects(lambda: begin_pre_account_attempt(attempt, age_proof, set(), policy, jurisdiction, 9), Blocked)
+        assert_true(begin_pre_account_attempt(attempt, age_proof, {attempt.redirect}, policy, jurisdiction, 9) == attempt)
+    case('current AgeGate evidence and approved redirect before account flow', '', pre_account_start, source_references=age_sources)
+
+    def bound_pre_account_callback():
+        staged = []
+
+        def stage_user(issuer, subject):
+            staged.append((issuer, subject))
+            return 'synthetic-local-user'
+
+        changed_callbacks = [None, replace(callback, issuer_scope='tenant-b'), replace(callback, state='different-state'),
+                             replace(callback, nonce='different-nonce'), replace(callback, redirect='different-return')]
+        for candidate in changed_callbacks:
+            rejects(lambda: finish_pre_account_attempt(attempt, age_proof, candidate, policy, jurisdiction, 10, stage_user), Blocked)
+        rejects(lambda: finish_pre_account_attempt(attempt, None, callback, policy, jurisdiction, 10, stage_user), Blocked)
+        rejects(lambda: finish_pre_account_attempt(attempt, replace(age_proof, expires_at=10), callback,
+                                                   policy, jurisdiction, 10, stage_user), Blocked)
+        rejects(lambda: finish_pre_account_attempt(attempt, age_proof, callback, policy, jurisdiction, 12, stage_user), Blocked)
+        rejects(lambda: finish_pre_account_attempt(attempt, age_proof, callback, 'new-policy', jurisdiction, 10, stage_user), Blocked)
+        rejects(lambda: finish_pre_account_attempt(attempt, age_proof, callback, policy, 'new-jurisdiction', 10, stage_user), Blocked)
+        assert_true(not staged)
+        done, user = finish_pre_account_attempt(attempt, age_proof, callback, policy, jurisdiction, 10, stage_user)
+        assert_true(done.consumed and user == 'synthetic-local-user')
+        rejects(lambda: finish_pre_account_attempt(done, age_proof, callback, policy, jurisdiction, 10, stage_user), Blocked)
+        assert_true(staged == [('tenant-a', 'Subject-5')])
+    case('provider callback binds to current and single-use pre-account proof', '', bound_pre_account_callback,
+         source_references=age_sources)
+
+    def failed_provisioning_model():
+        def fail_to_stage(issuer, subject):
+            raise Conflict('synthetic provisioning failed')
+
+        rejects(lambda: finish_pre_account_attempt(attempt, age_proof, callback, policy, jurisdiction, 10, fail_to_stage), Conflict)
+        assert_true(not attempt.consumed)
+        done, user = finish_pre_account_attempt(attempt, age_proof, callback, policy, jurisdiction, 10,
+                                                lambda issuer, subject: 'synthetic-local-user')
+        assert_true(done.consumed and user == 'synthetic-local-user')
+    case('modeled provisioning failure preserves the pending age attempt', '', failed_provisioning_model,
+         source_references=age_sources)
 
     case('liveness separate from dependent business readiness','SH-039 SH-047 SH-038',lambda:assert_true(not cycle_exists([('config','runtime'),('runtime','owners'),('owners','diagnostics')])) )
     case('diagnostic startup backedge detected','SH-038 SH-039 SH-047',lambda:assert_true(cycle_exists([('runtime','diagnostics'),('diagnostics','runtime')])))
