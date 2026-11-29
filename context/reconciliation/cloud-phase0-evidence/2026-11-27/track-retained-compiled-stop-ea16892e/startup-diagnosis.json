@@ -1,0 +1,13 @@
+{
+  "conclusion": "The owner constructor stopped before the managed resource preflight or any application transaction.",
+  "exception": "frozenset object has no attribute add",
+  "exception_type": "AttributeError",
+  "location": "scripts/sql-review/cloud-track-retained-selection-compiled-v1/run.py:260",
+  "method": "OFFLINE_FRESH_OWNER_CONSTRUCTION_WITHOUT_RUN",
+  "registry": "SAFE_FAILURE_STAGES",
+  "schema": "workinants.cloud-f0-track-retained-selection-compiled-stop-diagnosis.v1",
+  "source": {
+    "commit": "b0f7f1b0b46f59a169d64dd82c4e6174569546c3",
+    "tree": "0f9c22876ff06936c69c9d262e9094d27e129caa"
+  }
+}

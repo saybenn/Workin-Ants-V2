@@ -257,11 +257,10 @@ def owner_type(track, two, steps, native, material, bundle):
             self.report['limits'].update(candidate_history_only=False, track_business_cases=list(proof.CASES),
                                          candidate_adopted=False, step_20_active=False)
             self.report['compiled_track'] = {'status': 'NOT_RUN', 'invocations': {}}
-            self.program.SAFE_FAILURE_STAGES.add(runtime.STAGE)
+            self.program.SAFE_FAILURE_STAGES |= {runtime.STAGE}
             codes = re.findall(r"'((?:TRACK_COMPILED_|TRACK_FRESH_)[A-Z0-9_]+)'", self.blobs[
                 (HERE / 'retained_runtime.py').relative_to(ROOT).as_posix()].decode())
-            self.program.SAFE_FAILURE_CODES |= previous.scoped_codes(self.blobs) | set(codes)
-            self.program.SAFE_FAILURE_CODES.add('TRACK_COMPILED_TERMINAL_RECEIPT')
+            self.program.SAFE_FAILURE_CODES |= previous.scoped_codes(self.blobs) | set(codes) | {'TRACK_COMPILED_TERMINAL_RECEIPT'}
 
         def provision(self):
             super().provision()

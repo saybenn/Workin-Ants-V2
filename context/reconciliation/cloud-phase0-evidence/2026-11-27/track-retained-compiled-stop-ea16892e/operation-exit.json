@@ -1,0 +1,14 @@
+{
+  "business_evidence_sha256": null,
+  "evidence_complete": false,
+  "exit_code": 1,
+  "method": "ACTUAL_OPERATING_PROCESS_EXIT",
+  "observed_by": "/root",
+  "outer_evidence_sha256": null,
+  "packet_sha256": "19392296db0c1f66a0594e2f0f18d32b49ea3e02617172c8dc7233971812101a",
+  "run_id": "ea16892e-1b93-4d18-b664-7c2d9b7f8a78",
+  "schema": "workinants.cloud-f0-track-retained-selection-compiled-operation-exit.v1",
+  "source_commit": "b0f7f1b0b46f59a169d64dd82c4e6174569546c3",
+  "source_tree": "0f9c22876ff06936c69c9d262e9094d27e129caa",
+  "stdout_status": "TRACK_COMPILED_HELD_OR_STOPPED"
+}

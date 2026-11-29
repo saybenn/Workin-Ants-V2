@@ -59,6 +59,23 @@ class RetainedProofTests(unittest.TestCase):
         with self.assertRaisesRegex(run.proof.Held, 'TRACK_COMPILED_EXPLICIT_OPERATION_REQUIRED'):
             run.execute(None, approved=False)
 
+    def test_owner_configuration_extends_the_inherited_immutable_registries(self):
+        class Original:
+            def configure_program(self):
+                self.program = SimpleNamespace(SAFE_FAILURE_STAGES=frozenset({'INHERITED_STAGE'}),
+                                               SAFE_FAILURE_CODES=frozenset({'INHERITED_FAILURE'}))
+                self.report = {'limits': {}}
+
+        track = SimpleNamespace(owner_type=lambda *args: Original)
+        owner = run.owner_type(track, None, None, None, self.material, {})()
+        path = run.HERE / 'retained_runtime.py'
+        owner.blobs = {path.relative_to(run.ROOT).as_posix(): path.read_bytes()}
+        with patch.object(run.previous, 'scoped_codes', return_value={'INHERITED_BUSINESS_FAILURE'}):
+            owner.configure_program()
+        self.assertTrue({'INHERITED_STAGE', run.runtime.STAGE} <= owner.program.SAFE_FAILURE_STAGES)
+        self.assertTrue({'INHERITED_FAILURE', 'INHERITED_BUSINESS_FAILURE', 'TRACK_COMPILED_TERMINAL_RECEIPT'}
+                        <= owner.program.SAFE_FAILURE_CODES)
+
     def test_unconfirmed_commit_latches_uncertainty_before_any_followup_sql(self):
         case = run.proof.CASES[0]
         lease = 'a' * 64
