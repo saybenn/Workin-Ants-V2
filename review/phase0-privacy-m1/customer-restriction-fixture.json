@@ -1,0 +1,157 @@
+{
+  "syntheticOnly": true,
+  "qualification": "PROPOSED_RUNTIME_NOT_RUN",
+  "semantics": "Illustrative wire and expected outcomes. Fixture IDs and digests convey no trusted authority or persisted evidence.",
+  "request": {
+    "contract": "SH-095.v1",
+    "requestId": "f0000000-0000-4000-8000-000000000301",
+    "correlationId": "f0000000-0000-4000-8000-000000000303",
+    "input": {
+      "variant": "customer_buyer_profile.executePrivacyInstruction.v1",
+      "instruction": {
+        "requestId": "f0000000-0000-4000-8000-000000000301",
+        "generation": "2",
+        "subjectUserId": "f0000000-0000-4000-8000-000000000304",
+        "target": {
+          "owner": "customer_buyer_profile",
+          "type": "CustomerProfile",
+          "id": "f0000000-0000-4000-8000-000000000302"
+        },
+        "disposition": "restrict",
+        "mappingVersion": "customer-profile-display-name-restriction-fixture.v1",
+        "retentionEvidence": []
+      },
+      "expectedSourceToken": "customer-revision-7",
+      "semanticKey": "customer-restrict-display-name-fixture-301-g2-s7"
+    }
+  },
+  "responses": {
+    "acknowledged": {
+      "contract": "SH-095.v1",
+      "requestId": "f0000000-0000-4000-8000-000000000301",
+      "status": "ok",
+      "value": {
+        "execution": {
+          "target": {
+            "owner": "customer_buyer_profile",
+            "type": "CustomerProfile",
+            "id": "f0000000-0000-4000-8000-000000000302"
+          },
+          "generation": "2",
+          "state": "accepted",
+          "executedActions": [],
+          "remainingActions": [
+            "restrict-display-name"
+          ],
+          "evidence": [],
+          "receipt": null
+        }
+      }
+    },
+    "completed": {
+      "contract": "SH-095.v1",
+      "requestId": "f0000000-0000-4000-8000-000000000301",
+      "status": "ok",
+      "value": {
+        "execution": {
+          "target": {
+            "owner": "customer_buyer_profile",
+            "type": "CustomerProfile",
+            "id": "f0000000-0000-4000-8000-000000000302"
+          },
+          "generation": "2",
+          "state": "completed",
+          "executedActions": [
+            "restrict-display-name"
+          ],
+          "remainingActions": [],
+          "evidence": [
+            {
+              "owner": "customer_buyer_profile",
+              "id": "f0000000-0000-4000-8000-000000000306",
+              "revision": "2",
+              "policyVersion": "first-m1-customer-restriction-fixture.v1"
+            }
+          ],
+          "receipt": {
+            "owner": "customer_buyer_profile",
+            "id": "f0000000-0000-4000-8000-000000000305",
+            "semanticKey": "customer-restrict-display-name-fixture-301-g2-s7",
+            "fingerprint": "77407f811f88ae09e7a1461bd25ec8935439d09c883df41a82e646af65da1fea",
+            "sourceToken": "customer-revision-7",
+            "recordedAt": "2026-12-08T12:00:00Z"
+          }
+        }
+      }
+    },
+    "stale": {
+      "contract": "SH-095.v1",
+      "requestId": "f0000000-0000-4000-8000-000000000301",
+      "status": "stale",
+      "reasonCode": "fixture-stale",
+      "retryable": true,
+      "safeMessageKey": "request_unavailable"
+    },
+    "conflict": {
+      "contract": "SH-095.v1",
+      "requestId": "f0000000-0000-4000-8000-000000000301",
+      "status": "conflict",
+      "reasonCode": "fixture-conflict",
+      "retryable": false,
+      "safeMessageKey": "request_unavailable"
+    },
+    "unavailable": {
+      "contract": "SH-095.v1",
+      "requestId": "f0000000-0000-4000-8000-000000000301",
+      "status": "unavailable",
+      "reasonCode": "fixture-unavailable",
+      "retryable": true,
+      "safeMessageKey": "request_unavailable"
+    }
+  },
+  "cases": [
+    {
+      "id": "accepted",
+      "response": "acknowledged",
+      "finalReceipts": 0,
+      "effects": 0
+    },
+    {
+      "id": "committed",
+      "response": "completed",
+      "finalReceipts": 1,
+      "effects": 1
+    },
+    {
+      "id": "lost-ack-identical-repeat",
+      "response": "completed",
+      "finalReceipts": 1,
+      "effects": 1,
+      "sameReceipt": true
+    },
+    {
+      "id": "changed-meaning-same-semantic-key",
+      "response": "conflict",
+      "newFinalReceipts": 0,
+      "newEffects": 0
+    },
+    {
+      "id": "stale-generation",
+      "response": "stale",
+      "newFinalReceipts": 0,
+      "newEffects": 0
+    },
+    {
+      "id": "stale-source",
+      "response": "stale",
+      "newFinalReceipts": 0,
+      "newEffects": 0
+    },
+    {
+      "id": "missing-required-proof",
+      "response": "unavailable",
+      "newFinalReceipts": 0,
+      "newEffects": 0
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "fixture": "first-m1-customer-sh096-v1",
+  "grade": "DRAFT_FIXTURE",
+  "baseCommit": "9bba4585398b830dbbcf677ddd7f739216efead0",
+  "source8Migration": "prisma/local-f0-runtime-lease-history-v1/migrations/20261117000100_f0_local_initial/migration.sql",
+  "bindings": {
+    "subject": "f1000000-0000-4000-8000-000000000001",
+    "foreignSubject": "f1000000-0000-4000-8000-000000000002",
+    "profile": "f1000000-0000-4000-8000-000000000003",
+    "foreignProfile": "f1000000-0000-4000-8000-000000000004",
+    "lifecycle": "f1000000-0000-4000-8000-000000000005",
+    "receipt": "f1000000-0000-4000-8000-000000000006",
+    "evidence": "f1000000-0000-4000-8000-000000000007",
+    "lifeOutbox": "f1000000-0000-4000-8000-000000000008",
+    "trackOutbox": "f1000000-0000-4000-8000-000000000009",
+    "privacyRequest": "f1000000-0000-4000-8000-00000000000a",
+    "correlation": "f1000000-0000-4000-8000-00000000000b",
+    "foreignChild": "f1000000-0000-4000-8000-00000000000c"
+  },
+  "sampleValuePolicy": "Synthetic literal tokens and timestamps are offline fixture values. For a live proof fix row identities in advance, obtain timestamps and coherent source tokens from independently observed committed source rows, and compare all projected fields after substituting those observed values. The literal sample conveys no authority.",
+  "proposedContext": {
+    "trustedCaller": "privacy_data_erasure WF-11 coordinator",
+    "approvalOwners": [
+      "privacy_data_erasure",
+      "customer_buyer_profile",
+      "role_authority",
+      "platform_integration_owner"
+    ],
+    "requiredRequestStatus": "verified",
+    "privacyPurpose": "export",
+    "runtimeLogin": "wa_app_runtime",
+    "separateGrantLogin": "wa_context_issuer",
+    "owner": "customer_buyer_profile",
+    "action": "SH-096.v1",
+    "databasePurpose": "owner:enumerateSubjectData",
+    "targetKind": "CustomerProfile",
+    "targetId": "f1000000-0000-4000-8000-000000000003",
+    "subjectUserId": "f1000000-0000-4000-8000-000000000001",
+    "expectedSourceRevision": "0",
+    "expectedPrivacyGeneration": "0",
+    "requiredSecurityAndPolicyScope": "Current Role/Identity decision, exact verified Privacy request plus policy and scope, finite row/field grant on the runtime transaction",
+    "purposeLimit": "Inventory discovery only. Approve the serializer and access policy before any delivery."
+  },
+  "tableCoverage": [
+    {
+      "table": "app.customer_profiles",
+      "kind": "CustomerProfile",
+      "relationship": "id = exact profile and user_id = trusted subject",
+      "role": "Customer source",
+      "physicalColumns": [
+        "id",
+        "user_id",
+        "status",
+        "display_name",
+        "avatar_media_id",
+        "city",
+        "state",
+        "country",
+        "created_at",
+        "updated_at",
+        "archived_at",
+        "revision",
+        "privacy_generation",
+        "mutation_transaction_id"
+      ],
+      "exportFields": [
+        "id",
+        "userId",
+        "status",
+        "displayName",
+        "avatarMediaId",
+        "city",
+        "state",
+        "country",
+        "createdAt",
+        "updatedAt",
+        "archivedAt"
+      ],
+      "internalVerificationFields": [
+        "revision",
+        "privacyGeneration"
+      ],
+      "excludedTechnicalColumns": [
+        "mutation_transaction_id"
+      ]
+    },
+    {
+      "table": "app.customer_profile_lifecycle_event",
+      "kind": "CustomerProfileLifecycleEvent",
+      "relationship": "customer_profile_id = exact profile and command_receipt_id = Customer creation receipt",
+      "role": "Customer source",
+      "physicalColumns": [
+        "id",
+        "customer_profile_id",
+        "command_receipt_id",
+        "source_revision",
+        "from_status",
+        "to_status",
+        "name",
+        "actor_user_id",
+        "created_at",
+        "mutation_transaction_id"
+      ],
+      "exportFields": [
+        "id",
+        "customerProfileId",
+        "sourceRevision",
+        "fromStatus",
+        "toStatus",
+        "name",
+        "createdAt"
+      ],
+      "internalVerificationFields": [
+        "commandReceiptId",
+        "actorUserId"
+      ],
+      "excludedTechnicalColumns": [
+        "mutation_transaction_id"
+      ]
+    },
+    {
+      "table": "platform.runtime_command_receipt",
+      "kind": "RuntimeCommandReceipt",
+      "relationship": "id = Customer lifecycle/outbox/evidence command ID, owner_module_id = customer_buyer_profile and subject_scope = CustomerProfile:<id>",
+      "role": "Customer receipt in shared persistence",
+      "physicalColumns": [
+        "id",
+        "owner_module_id",
+        "operation",
+        "subject_scope",
+        "semantic_key",
+        "fingerprint",
+        "state",
+        "source_revision",
+        "result_schema_id",
+        "result_schema_version",
+        "result_digest",
+        "result_body",
+        "created_at",
+        "mutation_transaction_id"
+      ],
+      "exportFields": [
+        "id",
+        "operation",
+        "state",
+        "sourceRevision",
+        "createdAt"
+      ],
+      "internalVerificationFields": [
+        "ownerModuleId",
+        "subjectScope",
+        "semanticKey",
+        "fingerprint",
+        "resultSchemaId",
+        "resultSchemaVersion",
+        "resultDigest",
+        "resultBody"
+      ],
+      "excludedTechnicalColumns": [
+        "mutation_transaction_id"
+      ]
+    },
+    {
+      "table": "platform.owner_mutation_evidence",
+      "kind": "OwnerMutationEvidence",
+      "relationship": "owner/aggregate/command all match the exact Customer profile and creation receipt",
+      "role": "Customer proof in shared persistence",
+      "physicalColumns": [
+        "id",
+        "command_receipt_id",
+        "owner_module_id",
+        "aggregate_kind",
+        "aggregate_id",
+        "previous_revision",
+        "committed_revision",
+        "action",
+        "decision_ref",
+        "evidence_schema_id",
+        "evidence_schema_version",
+        "evidence_digest",
+        "created_at",
+        "evidence_body",
+        "mutation_transaction_id"
+      ],
+      "exportFields": [],
+      "internalVerificationFields": [
+        "id",
+        "commandReceiptId",
+        "ownerModuleId",
+        "aggregateKind",
+        "aggregateId",
+        "previousRevision",
+        "committedRevision",
+        "action",
+        "decisionRef",
+        "evidenceSchemaId",
+        "evidenceSchemaVersion",
+        "evidenceDigest",
+        "createdAt",
+        "evidenceBody"
+      ],
+      "excludedTechnicalColumns": [
+        "mutation_transaction_id"
+      ]
+    },
+    {
+      "table": "platform.runtime_outbox_message",
+      "kind": "RuntimeOutboxMessage",
+      "relationship": "producer/aggregate/command all match the exact Customer profile and creation receipt",
+      "role": "Customer source messages in shared persistence",
+      "physicalColumns": [
+        "id",
+        "command_receipt_id",
+        "kind",
+        "producer_owner",
+        "aggregate_kind",
+        "aggregate_id",
+        "source_revision",
+        "source_generation",
+        "ordinal",
+        "name",
+        "schema_version",
+        "payload_schema_id",
+        "payload_hash",
+        "payload",
+        "correlation_id",
+        "causation_id",
+        "correction_of_id",
+        "occurred_at",
+        "effective_at",
+        "created_at",
+        "mutation_transaction_id"
+      ],
+      "exportFields": [
+        "id",
+        "kind",
+        "name",
+        "sourceRevision",
+        "occurredAt"
+      ],
+      "internalVerificationFields": [
+        "commandReceiptId",
+        "producerOwner",
+        "aggregateKind",
+        "aggregateId",
+        "sourceGeneration",
+        "ordinal",
+        "schemaVersion",
+        "payloadSchemaId",
+        "payloadHash",
+        "payload",
+        "correlationId",
+        "causationId",
+        "correctionOfId",
+        "effectiveAt",
+        "createdAt"
+      ],
+      "excludedTechnicalColumns": [
+        "mutation_transaction_id"
+      ]
+    }
+  ],
+  "jsonProjectionChecks": {
+    "receiptResult": {
+      "schemaId": "SH-004.v1#/$defs/response",
+      "schemaVersion": "1",
+      "rootKeys": [
+        "contract",
+        "requestId",
+        "status",
+        "value"
+      ],
+      "valueKeys": [
+        "customerProfileId",
+        "userId",
+        "lifecycle",
+        "sourceToken",
+        "receipt"
+      ],
+      "nestedReceiptKeys": [
+        "owner",
+        "id",
+        "semanticKey",
+        "fingerprint",
+        "sourceToken",
+        "recordedAt"
+      ]
+    },
+    "ownerEvidence": {
+      "schemaId": "urn:workinants:database-review:owner-evidence:v1#/$defs/CustomerProfile",
+      "schemaVersion": "1",
+      "rootKeys": [
+        "schema",
+        "owner",
+        "model",
+        "primaryKey",
+        "prior",
+        "committed",
+        "decisionRef"
+      ],
+      "primaryKeyKeys": [
+        "id"
+      ],
+      "prior": null,
+      "committedKeys": [
+        "id",
+        "userId",
+        "status",
+        "revision",
+        "privacyGeneration"
+      ]
+    },
+    "lifecycleOutbox": {
+      "schemaId": "urn:workin-ants:types:v1#/$defs/EventPayload_customer_lifecycle_changed_v1",
+      "schemaVersion": "1",
+      "payloadKeys": [
+        "eventName",
+        "customerProfileId",
+        "userId",
+        "lifecycleRevision",
+        "safeState"
+      ]
+    },
+    "defaultFreeIntent": {
+      "schemaId": "urn:workinants:database-review:foundation-payloads:v1#/$defs/assignDefaultFreeTrackCustomerCommand",
+      "schemaVersion": "1",
+      "payloadKeys": [
+        "sourceOwner",
+        "userId",
+        "track",
+        "customerProfileId",
+        "sourceCreationRevision",
+        "sourceCreationReceipt",
+        "semanticKey"
+      ]
+    }
+  },
+  "request": {
+    "contract": "SH-096.v1",
+    "requestId": "f1000000-0000-4000-8000-00000000000a",
+    "correlationId": "f1000000-0000-4000-8000-00000000000b",
+    "input": {
+      "variant": "customer_buyer_profile.enumerateSubjectData.v1",
+      "subjectUserId": "f1000000-0000-4000-8000-000000000001",
+      "purpose": "export",
+      "snapshotToken": "sample.customer.snapshot.v1",
+      "cursor": null,
+      "batchLimit": 1
+    }
+  },
+  "expectedResponse": {
+    "contract": "SH-096.v1",
+    "requestId": "f1000000-0000-4000-8000-00000000000a",
+    "status": "ok",
+    "value": {
+      "inventory": {
+        "subjectUserId": "f1000000-0000-4000-8000-000000000001",
+        "snapshotToken": "sample.customer.snapshot.v1",
+        "targets": [
+          {
+            "target": {
+              "owner": "customer_buyer_profile",
+              "type": "CustomerProfile",
+              "id": "f1000000-0000-4000-8000-000000000003"
+            },
+            "sourceToken": "sample.customer.source.v1",
+            "supportedActions": [],
+            "fieldMapVersion": "customer_buyer_profile.first_m1_field_map.v1",
+            "serializerVersion": "customer_buyer_profile.first_m1_serializer.v1",
+            "categories": [
+              "sensitive"
+            ],
+            "providerRefs": [],
+            "retentionFacts": []
+          }
+        ],
+        "nextCursor": null,
+        "complete": true,
+        "coverageVersion": "customer_buyer_profile.first_m1_coverage.v1"
+      }
+    }
+  },
+  "expectedOwnerContribution": {
+    "profile": {
+      "id": "f1000000-0000-4000-8000-000000000003",
+      "userId": "f1000000-0000-4000-8000-000000000001",
+      "status": "active",
+      "displayName": null,
+      "avatarMediaId": null,
+      "city": null,
+      "state": null,
+      "country": null,
+      "createdAt": "2026-12-01T00:00:00.123456Z",
+      "updatedAt": "2026-12-01T00:00:00.123456Z",
+      "archivedAt": null
+    },
+    "lifecycle": [
+      {
+        "id": "f1000000-0000-4000-8000-000000000005",
+        "customerProfileId": "f1000000-0000-4000-8000-000000000003",
+        "sourceRevision": "0",
+        "fromStatus": null,
+        "toStatus": "active",
+        "name": "customer.lifecycle_changed.v1",
+        "createdAt": "2026-12-01T00:00:00.123456Z"
+      }
+    ],
+    "commandReceipts": [
+      {
+        "id": "f1000000-0000-4000-8000-000000000006",
+        "operation": "SH-004.v1",
+        "state": "committed",
+        "sourceRevision": "0",
+        "createdAt": "2026-12-01T00:00:00.123456Z"
+      }
+    ],
+    "sourceOutbox": [
+      {
+        "id": "f1000000-0000-4000-8000-000000000008",
+        "kind": "event",
+        "name": "customer.lifecycle_changed.v1",
+        "sourceRevision": "0",
+        "occurredAt": "2026-12-01T00:00:00.123456Z"
+      },
+      {
+        "id": "f1000000-0000-4000-8000-000000000009",
+        "kind": "command",
+        "name": "assignDefaultFreeTrack.v1",
+        "sourceRevision": "0",
+        "occurredAt": "2026-12-01T00:00:00.123456Z"
+      }
+    ]
+  },
+  "expectedInternalCoverage": {
+    "profilePrivacyGeneration": "0",
+    "lifecycleActorUserId": "f1000000-0000-4000-8000-000000000001",
+    "mutationEvidenceId": "f1000000-0000-4000-8000-000000000007",
+    "mutationEvidenceCommandId": "f1000000-0000-4000-8000-000000000006",
+    "lifecycleCommandId": "f1000000-0000-4000-8000-000000000006",
+    "lifecycleOutboxOrdinal": 0,
+    "trackIntentOrdinal": 1,
+    "receiptCommandScope": "CustomerProfile:f1000000-0000-4000-8000-000000000003",
+    "outboxCommandId": "f1000000-0000-4000-8000-000000000006",
+    "expectedRowsByTable": {
+      "app.customer_profiles": 1,
+      "app.customer_profile_lifecycle_event": 1,
+      "platform.runtime_command_receipt": 1,
+      "platform.owner_mutation_evidence": 1,
+      "platform.runtime_outbox_message": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "known-synthetic",
+      "change": "Use the complete committed group for the subject and the verified matching request, then repeat under fresh approved transaction scope.",
+      "internalStatus": "ok",
+      "contributionAllowed": true,
+      "complete": true
+    },
+    {
+      "id": "missing-entry-proof",
+      "change": "Present only the accepted physical submitted request, or omit immutable request-bound verification evidence.",
+      "internalStatus": "denied",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "foreign-subject",
+      "change": "Keep approved subject A request/context and substitute the real foreign profile B (or swap the input subject onto B).",
+      "internalStatus": "denied",
+      "contributionAllowed": false,
+      "complete": false,
+      "publicBoundary": "Same safe response as a missing target, with no existence signal"
+    },
+    {
+      "id": "foreign-child",
+      "change": "Supply a child ID from the foreign profile under the approved root.",
+      "internalStatus": "denied",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "stale-source",
+      "change": "Supply a snapshot or root revision superseded by the current recorded owner source, or a prior privacy/security generation.",
+      "internalStatus": "stale",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "unregistered-field",
+      "change": "Ask the closed SH-096 envelope for an extra input field such as fields or request actorUserId or payload outside the registered serializer projection.",
+      "internalStatus": "invalid",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "unsupported-owner-projection",
+      "change": "In trusted server context, require an unsupported Customer serializer projection or a coverage version outside the registration.",
+      "internalStatus": "unsupported",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "missing-required-contribution",
+      "change": "Withhold one required child from the observed projection (run independently per lifecycle, receipt, evidence and either outbox message). Empty/unobservable cannot qualify as a proved absence.",
+      "internalStatus": "unavailable",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "unregistered-cursor",
+      "change": "Supply any non-null cursor on this known one-root path.",
+      "internalStatus": "invalid",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "unavailable-required-audit",
+      "change": "Simulate applicable required Audit acceptance being unavailable before disclosure.",
+      "internalStatus": "unavailable",
+      "contributionAllowed": false,
+      "complete": false
+    },
+    {
+      "id": "no-identity-display-name-fallback",
+      "change": "Keep Customer.displayName null or restricted and populate a distinct synthetic linked User.displayName. Assert Customer serialization contains only an approved null or redacted Customer value and performs no Identity lookup.",
+      "internalStatus": "ok",
+      "contributionAllowed": true,
+      "complete": true
+    }
+  ],
+  "verification": {
+    "expectedCustomerOwnerWrites": 0,
+    "trackedSeparately": [
+      "issuer grants",
+      "durable Audit access evidence where required"
+    ],
+    "retentionMutationAuthorized": false,
+    "externalProvidersUsed": false
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "fixtureStatus": "PROPOSED_SYNTHETIC_TEST_ORACLE_NOT_AUTHORITY",
+  "baseCommit": "9bba4585398b830dbbcf677ddd7f739216efead0",
+  "note": "IDs are deterministic fixture choices. Use the real compiled producer for synthetic rows. Replace the schema-valid snapshot placeholder with a token issued by the trusted registered context. Capture generated timestamps from an independent expected source observation. Keys in stableValues and captureFields are the exact expected candidate serializer keys.",
+  "request": {
+    "contract": "SH-096.v1",
+    "requestId": "f1000000-0000-4000-8000-00000000000a",
+    "correlationId": "f1000000-0000-4000-8000-00000000000b",
+    "input": {
+      "variant": "track_subscription_entitlement.enumerateSubjectData.v1",
+      "subjectUserId": "f1000000-0000-4000-8000-000000000001",
+      "purpose": "export",
+      "snapshotToken": "fixture-track-snapshot-v1",
+      "cursor": null,
+      "batchLimit": 2
+    }
+  },
+  "trustedContextProposal": {
+    "principalOwner": "privacy_data_erasure",
+    "dbLogin": "wa_app_runtime",
+    "action": "SH-096.v1",
+    "owner": "track_subscription_entitlement",
+    "purpose": "owner:enumerateSubjectData",
+    "coverageVersion": "track.m1-free-inventory.v1",
+    "fieldMapVersion": "track.m1-free-inventory.v1",
+    "serializerVersion": "track.m1-free-export.v1",
+    "expectedCustomerSourceRevision": "0",
+    "sharedCustomerProfileId": "f1000000-0000-4000-8000-000000000003",
+    "customerCreationCommandReceiptId": "f1000000-0000-4000-8000-000000000006",
+    "customerIntentOutboxId": "f1000000-0000-4000-8000-000000000009"
+  },
+  "positive": {
+    "subjectCategory": "sensitive",
+    "wireProviderRefs": [],
+    "wireSupportedActions": [],
+    "targetPages": [
+      {
+        "targetModels": [
+          "TrackSubscription",
+          "TrackEntitlementGrant"
+        ],
+        "targetIds": [
+          "f2000000-0000-4000-8000-000000000001",
+          "f2000000-0000-4000-8000-000000000003"
+        ],
+        "complete": false,
+        "nextCursor": "required"
+      },
+      {
+        "targetModels": [
+          "TrackSubscriptionEvent"
+        ],
+        "targetIds": [
+          "f2000000-0000-4000-8000-000000000004"
+        ],
+        "complete": true,
+        "nextCursor": null
+      }
+    ],
+    "requiredSubscriptionChildren": [
+      "TrackBaseSelection",
+      "TrackEnrollmentReceipt"
+    ],
+    "expectedSourceFields": {
+      "TrackSubscription": {
+        "table": "app.track_subscriptions",
+        "stableValues": {
+          "id": "f2000000-0000-4000-8000-000000000001",
+          "user_id": "f1000000-0000-4000-8000-000000000001",
+          "track": "customer",
+          "customer_profile_id": "f1000000-0000-4000-8000-000000000003",
+          "plan_id": "f2000000-0000-4000-8000-000000000006",
+          "status": "active",
+          "provider": "none",
+          "current_period_start": null,
+          "current_period_end": null,
+          "trial_ends_at": null,
+          "cancelled_at": null,
+          "ended_at": null,
+          "revision": "0"
+        },
+        "captureFields": [
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "TrackBaseSelection": {
+        "table": "app.track_base_selection",
+        "stableValues": {
+          "id": "f2000000-0000-4000-8000-000000000002",
+          "user_id": "f1000000-0000-4000-8000-000000000001",
+          "track": "customer",
+          "customer_profile_id": "f1000000-0000-4000-8000-000000000003",
+          "subscription_id": "f2000000-0000-4000-8000-000000000001",
+          "revision": "0",
+          "source_generation": "0"
+        },
+        "captureFields": [
+          "created_at"
+        ]
+      },
+      "TrackEntitlementGrant": {
+        "table": "app.track_entitlement_grants",
+        "stableValues": {
+          "id": "f2000000-0000-4000-8000-000000000003",
+          "user_id": "f1000000-0000-4000-8000-000000000001",
+          "track": "customer",
+          "customer_profile_id": "f1000000-0000-4000-8000-000000000003",
+          "subscription_id": "f2000000-0000-4000-8000-000000000001",
+          "entitlement_id": "f2000000-0000-4000-8000-000000000007",
+          "status": "active",
+          "value_type": "boolean",
+          "boolean_value": true,
+          "expires_at": null,
+          "revoked_at": null,
+          "source_plan_id": "f2000000-0000-4000-8000-000000000006",
+          "source_event_id": "f2000000-0000-4000-8000-000000000004",
+          "revision": "0"
+        },
+        "captureFields": [
+          "starts_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "TrackSubscriptionEvent": {
+        "table": "app.track_subscription_events",
+        "stableValues": {
+          "id": "f2000000-0000-4000-8000-000000000004",
+          "subscription_id": "f2000000-0000-4000-8000-000000000001",
+          "plan_id": "f2000000-0000-4000-8000-000000000006",
+          "user_id": "f1000000-0000-4000-8000-000000000001",
+          "name": "synthetic-default-free-enrolled.v1",
+          "from_status": null,
+          "to_status": "active",
+          "provider": "none"
+        },
+        "captureFields": [
+          "created_at"
+        ]
+      },
+      "TrackEnrollmentReceipt": {
+        "table": "app.track_enrollment_receipt",
+        "stableValues": {
+          "id": "f2000000-0000-4000-8000-000000000005",
+          "user_id": "f1000000-0000-4000-8000-000000000001",
+          "track": "customer",
+          "profile_id": "f1000000-0000-4000-8000-000000000003",
+          "source_owner": "customer_buyer_profile",
+          "source_creation_revision": "0",
+          "selection_id": "f2000000-0000-4000-8000-000000000002",
+          "selection_revision": "0",
+          "result_code": "enrolled"
+        },
+        "captureFields": [
+          "created_at"
+        ]
+      }
+    },
+    "namedNullPredicates": {
+      "TrackSubscription": [
+        "candidate_profile_id",
+        "professional_profile_id",
+        "provider_customer_id",
+        "provider_subscription_id",
+        "provider_price_id"
+      ],
+      "TrackBaseSelection": [
+        "candidate_profile_id",
+        "professional_profile_id"
+      ],
+      "TrackEntitlementGrant": [
+        "candidate_profile_id",
+        "professional_profile_id",
+        "int_value",
+        "decimal_value",
+        "string_value",
+        "json_value",
+        "revoke_reason"
+      ],
+      "TrackSubscriptionEvent": [
+        "provider_event_id",
+        "metadata"
+      ]
+    },
+    "catalog": {
+      "planId": "f2000000-0000-4000-8000-000000000006",
+      "planRevision": "0",
+      "track": "customer",
+      "isActive": true,
+      "billingModel": "free",
+      "definitionId": "f2000000-0000-4000-8000-000000000007",
+      "definitionRevision": "0",
+      "definitionTrack": "customer",
+      "entitlementMembershipId": "f2000000-0000-4000-8000-000000000008",
+      "membershipRevision": "0",
+      "valueType": "boolean",
+      "booleanValue": true,
+      "usagePeriod": null
+    },
+    "evidence": {
+      "RuntimeOutboxMessage": {
+        "owner": "customer_buyer_profile",
+        "id": "f1000000-0000-4000-8000-000000000009",
+        "commandReceiptId": "f1000000-0000-4000-8000-000000000006"
+      },
+      "RuntimeCommandReceipt": {
+        "owner": "track_subscription_entitlement",
+        "id": "f2000000-0000-4000-8000-00000000000b",
+        "outcome": "enrolled",
+        "selectionRevision": "0",
+        "receipt": "f2000000-0000-4000-8000-000000000005"
+      },
+      "RuntimeEffectReceipt": {
+        "owner": "track_subscription_entitlement",
+        "id": "f2000000-0000-4000-8000-00000000000c",
+        "commandReceiptId": "f2000000-0000-4000-8000-00000000000b"
+      },
+      "RuntimeInboxReceipt": {
+        "consumerOwner": "track_subscription_entitlement",
+        "id": "f2000000-0000-4000-8000-00000000000d",
+        "outboxMessageId": "f1000000-0000-4000-8000-000000000009",
+        "effectReceiptId": "f2000000-0000-4000-8000-00000000000c"
+      },
+      "TrackEnrollmentReceipt": {
+        "id": "f2000000-0000-4000-8000-000000000005",
+        "effectReceiptId": "f2000000-0000-4000-8000-00000000000c"
+      },
+      "OwnerMutationEvidence": [
+        {
+          "id": "f2000000-0000-4000-8000-00000000000e",
+          "aggregateKind": "TrackSubscription",
+          "aggregateId": "f2000000-0000-4000-8000-000000000001",
+          "commandReceiptId": "f2000000-0000-4000-8000-00000000000b"
+        },
+        {
+          "id": "f2000000-0000-4000-8000-00000000000f",
+          "aggregateKind": "TrackBaseSelection",
+          "aggregateId": "f2000000-0000-4000-8000-000000000002",
+          "commandReceiptId": "f2000000-0000-4000-8000-00000000000b"
+        },
+        {
+          "id": "f2000000-0000-4000-8000-000000000010",
+          "aggregateKind": "TrackEntitlementGrant",
+          "aggregateId": "f2000000-0000-4000-8000-000000000003",
+          "commandReceiptId": "f2000000-0000-4000-8000-00000000000b"
+        }
+      ],
+      "RuntimeWorkItem": {
+        "owner": "platform_integration_owner",
+        "id": "f2000000-0000-4000-8000-000000000009",
+        "outboxMessageId": "f1000000-0000-4000-8000-000000000009",
+        "effectReceiptId": "f2000000-0000-4000-8000-00000000000c"
+      },
+      "RuntimeAttempt": {
+        "owner": "platform_integration_owner",
+        "id": "f2000000-0000-4000-8000-00000000000a",
+        "workItemId": "f2000000-0000-4000-8000-000000000009",
+        "result": "committed"
+      }
+    },
+    "requiredSubjectAbsenceAttestations": [
+      "app.track_usage_counters",
+      "app.track_usage_events",
+      "app.track_usage_reservation"
+    ]
+  },
+  "negatives": [
+    {
+      "case": "foreign_subject",
+      "subjectUserId": "f1000000-0000-4000-8000-000000000002",
+      "customerProfileId": "f1000000-0000-4000-8000-000000000004",
+      "setup": "Provision unrelated subject B with its own actual Free enrollment.",
+      "foreignRows": {
+        "subscriptionId": "f2000000-0000-4000-8000-000000000029",
+        "selectionId": "f2000000-0000-4000-8000-00000000002a",
+        "grantId": "f2000000-0000-4000-8000-00000000002b",
+        "eventId": "f2000000-0000-4000-8000-00000000002c",
+        "receiptId": "f2000000-0000-4000-8000-00000000002d"
+      },
+      "expectedInternalStatus": "denied",
+      "noContribution": true,
+      "sameSafeResponseAsMissingPrivateSubject": true
+    },
+    {
+      "case": "stale_source",
+      "presentedSource": "older than current trusted snapshot",
+      "expectedInternalStatus": "stale",
+      "noContribution": true
+    },
+    {
+      "case": "extra_wire_field",
+      "inputAddition": {
+        "fields": [
+          "metadata"
+        ]
+      },
+      "expectedInternalStatus": "invalid",
+      "noContribution": true
+    },
+    {
+      "case": "unregistered_trusted_projection_field",
+      "attemptedField": "TrackSubscriptionEvent.metadata",
+      "expectedInternalStatus": "unsupported",
+      "noContribution": true
+    },
+    {
+      "case": "wrong_owner_variant",
+      "variant": "identity_access.enumerateSubjectData.v1",
+      "expectedInternalStatus": "unsupported",
+      "noContribution": true
+    },
+    {
+      "case": "missing_required_child_contribution",
+      "omittedModel": "TrackBaseSelection",
+      "expectedInternalStatus": "unavailable",
+      "noContribution": true,
+      "complete": false
+    },
+    {
+      "case": "missing_required_owner_proof",
+      "omittedModel": "RuntimeInboxReceipt",
+      "expectedInternalStatus": "unavailable",
+      "noContribution": true,
+      "complete": false
+    },
+    {
+      "case": "missing_required_absence_attestation",
+      "omittedTable": "app.track_usage_reservation",
+      "expectedInternalStatus": "unavailable",
+      "noContribution": true,
+      "complete": false
+    },
+    {
+      "case": "cursor_other_snapshot",
+      "expectedInternalStatus": "stale",
+      "noContribution": true
+    },
+    {
+      "case": "cursor_malformed",
+      "expectedInternalStatus": "invalid",
+      "noContribution": true
+    }
+  ]
+}

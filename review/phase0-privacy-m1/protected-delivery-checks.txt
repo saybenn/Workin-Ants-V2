@@ -1,0 +1,37 @@
+Python 3.12.14
+$ python3 -B review/phase0-privacy-m1/check-export-byte-fixture.py
+PASS exact disk bytes and manifest
+PASS identical bytes replay
+PASS same-length byte change
+PASS truncated archive
+PASS manifest change
+PASS missing required owner despite valid archive hash
+PASS changed owner section despite valid archive hash
+PASS extra field despite valid archive hash
+PASS stale generation binding despite valid archive hash
+archive bytes=198 sha256=bede3bc013ad7cceee9aeaf0401967afec2ecd6d47cd91b76a26830e576be240
+manifest bytes=953 sha256=5fddec3f64236b5306a32deb0dc850581e1d672e24af445b72ac7bf1c5fa85c3
+PASS exact temporary fixture directory removed
+
+$ python3 -B scripts/check-shared-contracts.py
+{
+  "errors": [],
+  "metrics": {
+    "contracts": 132,
+    "schemas": 133,
+    "consumer_bindings": 907,
+    "event_payloads": 47,
+    "positive_wire_cases": 924,
+    "negative_wire_cases": 792,
+    "source_variant_wire_cases": 758,
+    "bilateral_expectation_checks": 907,
+    "common_type_smoke_cases": 385,
+    "semantic_shape_cases": 16,
+    "cross_field_request_cases": 1,
+    "dispositions": {
+      "EVOLVABLE_COMPATIBLY": 119,
+      "EXTERNALLY_GATED": 13
+    }
+  },
+  "scope": "Executable schema/wire and declared consumer expectations. These are not tests of real owner implementations, database concurrency, RLS, providers or full Privacy field/action coverage."
+}
